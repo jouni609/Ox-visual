@@ -1,0 +1,133 @@
+.th-ox-haven-03 {
+  --oxh03-page: #efe7dc;
+  --oxh03-ox: #1e3a30;
+  --oxh03-ox-line: #4a6052;
+  --oxh03-beam: #b35c2e;
+  --oxh03-ink: #3c2a10;
+  --oxh03-selection: #a68a62;
+  --oxh03-selection-text: #100904;
+
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  font-family: 'Fraunces', serif;
+  background: var(--oxh03-page);
+  color: var(--oxh03-ink);
+}
+
+.th-ox-haven-03::selection {
+  background: var(--oxh03-selection);
+  color: var(--oxh03-selection-text);
+}
+
+.th-ox-haven-03:focus-visible {
+  outline: 2px solid var(--oxh03-beam);
+  outline-offset: 4px;
+}
+
+.ox-haven-03-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.ox-haven-03-headline {
+  margin: 0;
+  font-family: 'Vollkorn', serif;
+  font-size: clamp(3.4rem, 11vw, 7rem);
+  line-height: 0.88;
+}
+
+.ox-haven-03-subline {
+  margin: 0;
+  font-family: 'Fraunces', serif;
+  font-size: clamp(0.85rem, 1.4vw, 1.05rem);
+  font-style: italic;
+  line-height: 1.5;
+  max-width: 52ch;
+  text-align: center;
+  color: var(--oxh03-ox-line);
+}
+
+.ox-haven-03-oxen {
+  display: block;
+  width: clamp(500px, 70vw, 820px);
+  height: auto;
+}
+
+.ox-haven-03-ox,
+.ox-haven-03-leg {
+  fill: var(--oxh03-ox);
+}
+
+.ox-haven-03-horn {
+  fill: var(--oxh03-beam);
+}
+
+.ox-haven-03-plough {
+  display: block;
+  width: clamp(520px, 74vw, 880px);
+  height: auto;
+  position: absolute;
+  top: 38%;
+}
+
+.ox-haven-03-beam {
+  fill: var(--oxh03-beam);
+  opacity: 0.85;
+}
+
+.ox-haven-03-share {
+  fill: var(--oxh03-beam);
+}
+
+.ox-haven-03-furrow {
+  fill: none;
+  stroke: var(--oxh03-page);
+  stroke-width: 1.1;
+  opacity: 0.5;
+  stroke-linecap: round;
+}
+
+.ox-haven-03-signature {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.ox-haven-03-stamp {
+  display: block;
+  width: clamp(70px, 8.5vw, 110px);
+  height: auto;
+}
+
+.ox-haven-03-stamp-ring {
+  fill: var(--oxh03-page);
+  stroke: var(--oxh03-beam);
+  stroke-width: 2;
+}
+
+.ox-haven-03-stamp-text {
+  fill: var(--oxh03-ink);
+  font-family: 'Fraunces', serif;
+  font-size: clamp(5px, 0.65vw, 8px);
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 375px) {
+  .ox-haven-03-headline {
+    font-size: clamp(2.2rem, 18vw, 3rem);
+  }
+  .ox-haven-03-oxen,
+  .ox-haven-03-plough {
+    width: 88vw;
+  }
+}

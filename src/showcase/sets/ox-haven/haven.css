@@ -1,0 +1,146 @@
+.th-ox-haven-02 {
+  --oxh02-page: #e6e1d5;
+  --oxh02-sky: #4a8c7c;
+  --oxh02-mountain: #1f3f36;
+  --oxh02-yak: #e5d0a4;
+  --oxh02-yak-line: #5c4a28;
+  --oxh02-accent: #8b4f34;
+  --oxh02-ink: #122016;
+  --oxh02-selection: #6b9c8f;
+  --oxh02-selection-text: #0d120c;
+
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  font-family: 'Work Sans', sans-serif;
+  background: var(--oxh02-page);
+  color: var(--oxh02-ink);
+}
+
+.th-ox-haven-02::selection {
+  background: var(--oxh02-selection);
+  color: var(--oxh02-selection-text);
+}
+
+.th-ox-haven-02:focus-visible {
+  outline: 2px solid var(--oxh02-accent);
+  outline-offset: 4px;
+}
+
+.ox-haven-02-sky {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 45%;
+  background: var(--oxh02-sky);
+}
+
+.ox-haven-02-mountains {
+  position: absolute;
+  inset: 0 0 0 0;
+  height: 46%;
+  display: block;
+}
+
+.ox-haven-02-mountain-a,
+.ox-haven-02-mountain-b,
+.ox-haven-02-mountain-c {
+  fill: var(--oxh02-mountain);
+}
+
+.ox-haven-02-yak {
+  display: block;
+  width: clamp(520px, 68vw, 810px);
+  height: auto;
+  margin-top: clamp(0.5rem, 2vw, 1.25rem);
+}
+
+.ox-haven-02-sil {
+  fill: var(--oxh02-yak);
+  stroke: var(--oxh02-yak-line);
+  stroke-width: 1.8;
+}
+
+.ox-haven-02-horn {
+  fill: var(--oxh02-yak-line);
+}
+
+.ox-haven-02-leg,
+.ox-haven-02-backleg,
+.ox-haven-02-tail {
+  fill: var(--oxh02-yak-line);
+}
+
+.ox-haven-02-eye {
+  fill: var(--oxh02-mountain);
+}
+
+.ox-haven-02-headline {
+  margin: 0;
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(3.2rem, 10vw, 6.4rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.ox-haven-02-subline {
+  margin: 0;
+  font-family: 'Work Sans', sans-serif;
+  font-size: clamp(0.9rem, 1.4vw, 1.05rem);
+  line-height: 1.5;
+  max-width: 48ch;
+  text-align: center;
+}
+
+.ox-haven-02-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.ox-haven-02-signature {
+  position: absolute;
+  top: clamp(0.75rem, 2vw, 1.5rem);
+  right: clamp(0.75rem, 2vw, 1.5rem);
+  transform: rotate(5deg);
+}
+
+.ox-haven-02-badge {
+  display: block;
+  width: clamp(78px, 8.5vw, 105px);
+  height: auto;
+}
+
+.ox-haven-02-rope {
+  fill: none;
+  stroke: var(--oxh02-yak-line);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.ox-haven-02-badge-ring {
+  fill: var(--oxh02-page);
+  stroke: var(--oxh02-accent);
+  stroke-width: 2.2;
+}
+
+.ox-haven-02-badge-text {
+  fill: var(--oxh02-yak-line);
+  font-family: 'Work Sans', sans-serif;
+  font-size: clamp(5px, 0.65vw, 8px);
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 375px) {
+  .ox-haven-02-headline {
+    font-size: clamp(2.4rem, 22vw, 3.1rem);
+  }
+  .ox-haven-02-yak {
+    width: 86vw;
+  }
+}

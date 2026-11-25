@@ -19,7 +19,8 @@ import oxWaymark from './ox-waymark/manifest.js'
 import oxCanon from './ox-canon/manifest.js'
 import oxStance from './ox-stance/manifest.js'
 import oxVantage from './ox-vantage/manifest.js'
+import oxHaven from './ox-haven/manifest.js'
 
-export const SETS = [oxAtlas, oxMasque, oxHours, oxVesper, oxVita, oxMythos, oxYoke, oxEpoch, oxLexicon, oxMeridian, oxSpan, oxTale, oxApparatus, oxClimates, oxAttention, oxPrism, oxLantern, oxWaymark, oxCanon, oxStance, oxVantage]
+export const SETS = [oxAtlas, oxMasque, oxHours, oxVesper, oxVita, oxMythos, oxYoke, oxEpoch, oxLexicon, oxMeridian, oxSpan, oxTale, oxApparatus, oxClimates, oxAttention, oxPrism, oxLantern, oxWaymark, oxCanon, oxStance, oxVantage, oxHaven]
 import oxRecord from './ox-record/manifest.js'; SETS.push(oxRecord)
 import oxHeft from './ox-heft/manifest.js'; SETS.push(oxHeft)
