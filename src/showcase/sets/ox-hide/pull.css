@@ -1,0 +1,32 @@
+.th-ox-hide-pull {
+  --paper:#f9edbf;
+  --ink:#004a39;
+  --clay:#df4f23;
+  min-height:100vh;
+  position:relative;
+  overflow-x:hidden;
+  background:var(--ink);
+  color:var(--ink);
+  padding:4vw 5vw 130px;
+  display:grid;
+  place-items:center;
+  font:600 16px 'Karla',sans-serif;
+}
+.th-ox-hide-pull ::selection {background:var(--ink);color:var(--paper)}
+.ox-hide-sheet {background:var(--paper);display:grid;grid-template-columns:63% 37%;align-items:center;width:min(100%,1600px);outline:2px solid var(--paper);outline-offset:8px}
+.ox-hide-sheet section {padding:2vw;position:relative;border-right:4px solid}
+.ox-hide-sheet span {letter-spacing:.1em;position:absolute;top:6%;font-size:clamp(10px,1vw,17px)}
+.ox-hide-sheet b {display:block;width:fit-content;background:var(--ink);color:var(--paper);padding:7px 12px;font-size:clamp(10px,1vw,18px);transform:rotate(-3deg);margin:0 auto}
+.ox-hide-sheet article {padding:3vw}
+.ox-hide-sheet h1 {font:normal clamp(75px,9vw,162px)/.93 'Alfa Slab One',Georgia,serif;letter-spacing:-.06em;text-transform:uppercase}
+.ox-hide-sheet h2 {border-block:4px solid var(--clay);margin:1.6em 0 1em;padding:.6em 0;text-transform:uppercase;font-size:clamp(16px,1.7vw,32px)}
+.ox-hide-sheet p {font-size:clamp(16px,1.45vw,26px);line-height:1.4}
+@media(max-width:850px){
+  .th-ox-hide-pull {padding:32px 6vw 145px}
+  .ox-hide-sheet {display:block;max-width:530px}
+  .ox-hide-sheet section {border:0;padding:4vw}
+  .ox-hide-sheet article {padding:4vw 5vw 6vw}
+  .ox-hide-sheet h1 {font-size:min(12vw,76px)}
+  .ox-hide-sheet br {display:none}
+  .ox-hide-sheet h2 {margin:1em 0}
+}

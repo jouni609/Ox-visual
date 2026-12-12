@@ -24,3 +24,4 @@ import oxHaven from './ox-haven/manifest.js'
 export const SETS = [oxAtlas, oxMasque, oxHours, oxVesper, oxVita, oxMythos, oxYoke, oxEpoch, oxLexicon, oxMeridian, oxSpan, oxTale, oxApparatus, oxClimates, oxAttention, oxPrism, oxLantern, oxWaymark, oxCanon, oxStance, oxVantage, oxHaven]
 import oxRecord from './ox-record/manifest.js'; SETS.push(oxRecord)
 import oxHeft from './ox-heft/manifest.js'; SETS.push(oxHeft)
+import oxHide from './ox-hide/manifest.js'; SETS.push(oxHide)

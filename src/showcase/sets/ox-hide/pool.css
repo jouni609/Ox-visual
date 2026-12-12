@@ -1,0 +1,28 @@
+.th-ox-hide-pool {
+  --blue:#102855;
+  --mist:#e1ffff;
+  min-height:100vh;
+  position:relative;
+  overflow-x:hidden;
+  text-align:center;
+  font:500 16px 'DM Sans',sans-serif;
+  color:var(--blue);
+  background:linear-gradient(#99d7fe,var(--mist) 48%,#84e3e5 48%,#379cc2);
+  padding:4vh 5vw 125px;
+}
+.th-ox-hide-pool ::selection {background:var(--blue);color:var(--mist)}
+.th-ox-hide-pool header {display:flex;justify-content:space-between;align-items:center}
+.th-ox-hide-pool span {font-size:clamp(10px,1vw,16px);border-bottom:4px double;padding:5px 0}
+.th-ox-hide-pool button {display:flex;align-items:center;gap:8px;background:var(--mist);padding:10px 18px;border-radius:28px;font-size:15px}
+.th-ox-hide-pool button:is(:hover,[aria-pressed=true]) {color:var(--mist);background:var(--blue)}
+.th-ox-hide-pool button:focus-visible {outline:3px solid;outline-offset:4px}
+.th-ox-hide-pool h1 {font:italic 400 clamp(70px,9vw,162px)/1 'Instrument Serif',serif;letter-spacing:-.04em;margin:2vh 0}
+.th-ox-hide-pool p {margin:auto;max-width:39ch;line-height:1.55;font-size:clamp(16px,1.3vw,24px)}
+.ox-hide-pond {width:min(88vw,106vh);margin:1vh auto 0}
+.ox-hide-rain {position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.ox-hide-rain i {position:absolute;top:0;width:1px;height:26px;background:white;opacity:.7}
+@media(max-width:700px){
+  .th-ox-hide-pool h1 {margin-top:9vh}
+  .ox-hide-pond {max-width:none;width:123vw;margin:6vh 0 0 -16.5vw}
+  .th-ox-hide-pool button {padding:8px 11px;font-size:13px}
+}

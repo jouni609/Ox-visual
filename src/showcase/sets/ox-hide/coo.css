@@ -1,0 +1,41 @@
+.th-ox-hide-coo {
+  --pink:#ffbfd1;
+  --plum:#481522;
+  --jam:#b11c38;
+  --milk:#fff9e6;
+  min-height:100vh;
+  position:relative;
+  overflow-x:hidden;
+  color:var(--plum);
+  background:var(--pink);
+  font:700 18px 'Nunito Sans',sans-serif;
+  padding:4vh 6vw 125px;
+  display:flex;
+  flex-direction:column;
+}
+.th-ox-hide-coo ::selection {background:var(--jam);color:var(--milk)}
+.th-ox-hide-coo header,.th-ox-hide-coo header div,.th-ox-hide-coo button {display:flex;align-items:center;gap:12px}
+.th-ox-hide-coo header {justify-content:space-between}
+.th-ox-hide-coo header div {font:clamp(20px,2.2vw,40px) Shrikhand,Georgia,serif;letter-spacing:-.05em}
+.th-ox-hide-coo header svg {width:1.55em}
+.th-ox-hide-coo small {font-size:clamp(9px,.85vw,14px);border:2px solid;padding:8px 14px;border-radius:30px;letter-spacing:.07em}
+.th-ox-hide-coo section {display:grid;grid-template-columns:39% 61%;align-items:center;flex:1}
+.th-ox-hide-coo h1 {font:clamp(96px,12vw,232px)/.79 Shrikhand,Georgia,serif;letter-spacing:-.065em;color:var(--jam);transform:rotate(-6deg);text-shadow:0 .04em var(--milk);width:fit-content}
+.th-ox-hide-coo p {max-width:35ch;line-height:1.5;margin:2.4em 0 1.4em;font-size:clamp(16px,1.35vw,23px)}
+.th-ox-hide-coo button {background:#ffcf37;border:3px solid;border-radius:50px;box-shadow:0 5px;padding:14px 26px;font-weight:900}
+.th-ox-hide-coo button:hover {background:var(--milk)}
+.th-ox-hide-coo button:active {transform:translateY(4px);box-shadow:none}
+.th-ox-hide-coo button:focus-visible {outline:4px solid var(--jam);outline-offset:7px}
+.th-ox-hide-coo figure {position:relative;transform:rotate(5deg)}
+.th-ox-hide-coo aside {position:absolute;width:14%;top:20%;right:29%}
+@media(max-width:800px){
+  .th-ox-hide-coo section {display:flex;flex-direction:column;justify-content:center;text-align:center;gap:20px}
+  .th-ox-hide-coo article {display:contents}
+  .th-ox-hide-coo h1 {font-size:15vw;margin-top:35px}
+  .th-ox-hide-coo br {display:none}
+  .th-ox-hide-coo h1::first-line {word-spacing:.14em}
+  .th-ox-hide-coo figure {order:1;width:min(95vw,470px)}
+  .th-ox-hide-coo p {order:2;margin:-12px 0 0}
+  .th-ox-hide-coo button {order:3}
+  .th-ox-hide-coo small {padding:6px;letter-spacing:0}
+}

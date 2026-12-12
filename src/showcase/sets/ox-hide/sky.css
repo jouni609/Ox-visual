@@ -1,0 +1,30 @@
+.th-ox-hide-sky {
+  --void:#180f37;
+  --gold:#ffda8b;
+  --light:#f6e5ff;
+  min-height:100vh;
+  position:relative;
+  overflow-x:hidden;
+  background:radial-gradient(ellipse at 32% 46%,#4a2d84,transparent 52%),var(--void);
+  color:var(--light);
+  display:flex;
+  align-items:center;
+  padding:4vh 5vw 130px;
+  font:500 16px Cinzel,serif;
+}
+.th-ox-hide-sky ::selection {background:var(--gold);color:var(--void)}
+.th-ox-hide-sky svg {width:55%;max-height:80vh}
+.th-ox-hide-sky article {text-align:center;flex:1}
+.th-ox-hide-sky article div {letter-spacing:.35em;color:var(--gold);font-size:clamp(11px,1vw,20px)}
+.th-ox-hide-sky h1 {font:400 8vw/1.2 'Cinzel Decorative',serif;letter-spacing:-.06em;margin-top:.25em}
+.th-ox-hide-sky h2 {font:italic 400 clamp(30px,3vw,60px) 'Cormorant Garamond',serif;color:var(--gold)}
+.th-ox-hide-sky p {font:400 clamp(19px,1.65vw,32px)/1.4 'Cormorant Garamond',serif;max-width:33ch;margin:1.3em auto 2em}
+.th-ox-hide-sky small {display:inline-flex;align-items:center;gap:14px;color:var(--gold);font-size:clamp(10px,.8vw,15px);letter-spacing:.18em}
+.th-ox-hide-sky small::before,.th-ox-hide-sky small::after {content:'';width:8px;height:8px;border:1px solid;transform:rotate(45deg)}
+@media(max-width:800px){
+  .th-ox-hide-sky {flex-direction:column;justify-content:center;gap:16px}
+  .th-ox-hide-sky article {flex:none}
+  .th-ox-hide-sky svg {width:min(90vw,410px)}
+  .th-ox-hide-sky h1 {font-size:16vw}
+  .th-ox-hide-sky p {margin:14px auto 22px}
+}
