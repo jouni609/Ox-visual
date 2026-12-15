@@ -1,0 +1,249 @@
+.th-ox-meridian-oxbow {
+  --oxm-oxb-blue: #0f3554;
+  --oxm-oxb-deep: #09243b;
+  --oxm-oxb-chalk: #f4f8fc;
+  --oxm-oxb-brass: #f0b43c;
+  --oxm-oxb-vermilion: #f25c43;
+  --oxm-oxb-rule: rgba(244, 248, 252, 0.32);
+}
+
+.th-ox-meridian-oxbow ::selection {
+  background: var(--oxm-oxb-brass);
+  color: var(--oxm-oxb-deep);
+}
+
+.ox-meridian-oxbow-root {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background: var(--oxm-oxb-deep);
+  color: var(--oxm-oxb-chalk);
+  font-family: 'Karla', sans-serif;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  padding-bottom: clamp(5.5rem, 9vw, 6.8rem);
+}
+
+.ox-meridian-oxbow-sheet {
+  max-width: 1380px;
+  margin: 0 auto;
+  border: 2px solid var(--oxm-oxb-chalk);
+  outline: 1px solid var(--oxm-oxb-rule);
+  outline-offset: -7px;
+  background: var(--oxm-oxb-blue);
+  display: flex;
+  flex-direction: column;
+}
+
+.ox-meridian-oxbow-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem 2rem;
+  padding: clamp(1rem, 2.5vw, 1.8rem) clamp(1.1rem, 3vw, 2.2rem);
+  border-bottom: 1.5px solid var(--oxm-oxb-rule);
+}
+
+.ox-meridian-oxbow-title-block {
+  max-width: 640px;
+}
+
+.ox-meridian-oxbow-code {
+  margin: 0;
+  font-family: 'Red Hat Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--oxm-oxb-brass);
+}
+
+.ox-meridian-oxbow-title {
+  margin: 0.25rem 0 0;
+  font-family: 'Alfa Slab One', serif;
+  font-weight: 400;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: var(--oxm-oxb-chalk);
+}
+
+.ox-meridian-oxbow-sub {
+  margin: 0.6rem 0 0;
+  font-size: clamp(0.88rem, 1.1vw, 0.98rem);
+  line-height: 1.55;
+  color: #dceaf7;
+}
+
+.ox-meridian-oxbow-stamp {
+  border: 1.5px solid var(--oxm-oxb-chalk);
+  font-family: 'Red Hat Mono', monospace;
+  min-width: 240px;
+  background: rgba(9, 36, 59, 0.55);
+}
+
+.ox-meridian-oxbow-stamp-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--oxm-oxb-rule);
+  color: #c8e0f4;
+}
+
+.ox-meridian-oxbow-stamp-sig {
+  padding: 0.5rem 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--oxm-oxb-brass);
+}
+
+.ox-meridian-oxbow-diagram-wrap {
+  border-bottom: 1.5px solid var(--oxm-oxb-rule);
+  background: var(--oxm-oxb-blue);
+}
+
+.ox-meridian-oxbow-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 54vh;
+}
+
+@keyframes ox-meridian-oxbow-pull {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 30;
+  }
+}
+
+.ox-meridian-oxbow-chain {
+  animation: ox-meridian-oxbow-pull 2.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ox-meridian-oxbow-chain {
+    animation: none;
+  }
+}
+
+.ox-meridian-oxbow-panel {
+  padding: clamp(1rem, 2.5vw, 1.6rem) clamp(1.1rem, 3vw, 2.2rem);
+  padding-right: clamp(1.1rem, 24vw, 20rem);
+  display: grid;
+  grid-template-columns: minmax(280px, 1.35fr) minmax(240px, 1fr);
+  gap: clamp(1rem, 3vw, 2.2rem);
+  align-items: start;
+}
+
+.ox-meridian-oxbow-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.ox-meridian-oxbow-implements {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ox-meridian-oxbow-btn {
+  font-family: 'Red Hat Mono', monospace;
+  font-size: 0.76rem;
+  padding: 0.5rem 0.85rem;
+  border: 1.5px solid var(--oxm-oxb-chalk);
+  background: transparent;
+  color: var(--oxm-oxb-chalk);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ox-meridian-oxbow-btn.is-active {
+  background: var(--oxm-oxb-brass);
+  border-color: var(--oxm-oxb-brass);
+  color: var(--oxm-oxb-deep);
+  font-weight: 700;
+}
+
+.ox-meridian-oxbow-btn:focus-visible,
+.ox-meridian-oxbow-range:focus-visible {
+  outline: 3px solid var(--oxm-oxb-vermilion);
+  outline-offset: 2px;
+}
+
+.ox-meridian-oxbow-grade {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ox-meridian-oxbow-grade label {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Red Hat Mono', monospace;
+  font-size: 0.78rem;
+  color: #dceaf7;
+}
+
+.ox-meridian-oxbow-range {
+  width: 100%;
+  accent-color: var(--oxm-oxb-brass);
+  cursor: pointer;
+}
+
+.ox-meridian-oxbow-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #c8e0f4;
+}
+
+.ox-meridian-oxbow-specs {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.ox-meridian-oxbow-specs div {
+  border-left: 2px solid var(--oxm-oxb-brass);
+  padding-left: 0.7rem;
+  min-width: 0;
+}
+
+.ox-meridian-oxbow-specs dt {
+  font-family: 'Red Hat Mono', monospace;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #b7d3ea;
+  overflow-wrap: break-word;
+}
+
+.ox-meridian-oxbow-specs dd {
+  margin: 0.25rem 0 0;
+  font-family: 'Red Hat Mono', monospace;
+  font-weight: 500;
+  font-size: clamp(1rem, 1.45vw, 1.38rem);
+  white-space: nowrap;
+  color: var(--oxm-oxb-chalk);
+}
+
+@media (max-width: 960px) {
+  .ox-meridian-oxbow-panel {
+    grid-template-columns: 1fr;
+    padding-right: clamp(1.1rem, 3vw, 2.2rem);
+  }
+}
+
+@media (max-width: 600px) {
+  .ox-meridian-oxbow-root {
+    padding-bottom: 7.5rem;
+  }
+
+  .ox-meridian-oxbow-specs {
+    grid-template-columns: 1fr;
+  }
+}

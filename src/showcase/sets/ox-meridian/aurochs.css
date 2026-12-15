@@ -1,0 +1,231 @@
+.th-ox-meridian-aurochs {
+  --oxm-aur-stone: #ece1cc;
+  --oxm-aur-paper: #f6efe0;
+  --oxm-aur-manganese: #1b1613;
+  --oxm-aur-ochre: #a63a24;
+  --oxm-aur-goethite: #c98a2e;
+  --oxm-aur-slate: #433a32;
+}
+
+.th-ox-meridian-aurochs ::selection {
+  background: var(--oxm-aur-ochre);
+  color: var(--oxm-aur-paper);
+}
+
+.ox-meridian-aurochs-root {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background: var(--oxm-aur-paper);
+  color: var(--oxm-aur-manganese);
+  font-family: 'Barlow Condensed', sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+.ox-meridian-aurochs-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem 2rem;
+  padding: clamp(1rem, 2.5vw, 1.8rem) clamp(1rem, 3.5vw, 2.8rem) 1rem;
+  border-bottom: 2px solid var(--oxm-aur-manganese);
+}
+
+.ox-meridian-aurochs-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ox-meridian-aurochs-pill {
+  align-self: flex-start;
+  padding: 0.2rem 0.65rem;
+  background: var(--oxm-aur-ochre);
+  color: var(--oxm-aur-paper);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ox-meridian-aurochs-title {
+  margin: 0;
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: clamp(2.4rem, 5.4vw, 4.4rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--oxm-aur-manganese);
+}
+
+.ox-meridian-aurochs-plaque {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.95rem;
+  background: var(--oxm-aur-manganese);
+  color: var(--oxm-aur-paper);
+  border: 2px solid var(--oxm-aur-goethite);
+}
+
+.ox-meridian-aurochs-rivet {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--oxm-aur-goethite);
+  flex-shrink: 0;
+}
+
+.ox-meridian-aurochs-plaque-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.84rem;
+  letter-spacing: 0.08em;
+}
+
+.ox-meridian-aurochs-cat {
+  font-size: 0.72rem;
+  color: var(--oxm-aur-stone);
+}
+
+.ox-meridian-aurochs-wall-wrap {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 52vh;
+  border-bottom: 2px solid var(--oxm-aur-manganese);
+  background: var(--oxm-aur-stone);
+  overflow: hidden;
+}
+
+.ox-meridian-aurochs-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 52vh;
+}
+
+.ox-meridian-aurochs-footer {
+  padding: clamp(1rem, 2.5vw, 1.6rem) clamp(1rem, 3.5vw, 2.8rem) clamp(6rem, 9vw, 7.2rem);
+  padding-right: clamp(1rem, 25vw, 21rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.ox-meridian-aurochs-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.ox-meridian-aurochs-epoch-btn {
+  text-align: left;
+  padding: 0.65rem 0.8rem;
+  border: 1.5px solid var(--oxm-aur-manganese);
+  background: transparent;
+  color: var(--oxm-aur-manganese);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ox-meridian-aurochs-epoch-btn.is-active {
+  background: var(--oxm-aur-manganese);
+  color: var(--oxm-aur-paper);
+}
+
+.ox-meridian-aurochs-epoch-btn:focus-visible,
+.ox-meridian-aurochs-light-btn:focus-visible {
+  outline: 3px solid var(--oxm-aur-ochre);
+  outline-offset: 2px;
+}
+
+.ox-meridian-aurochs-era {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--oxm-aur-ochre);
+}
+
+.ox-meridian-aurochs-epoch-btn.is-active .ox-meridian-aurochs-era {
+  color: var(--oxm-aur-goethite);
+}
+
+.ox-meridian-aurochs-ep-title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.ox-meridian-aurochs-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 1.8rem;
+}
+
+.ox-meridian-aurochs-copy {
+  max-width: 560px;
+}
+
+.ox-meridian-aurochs-detail {
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.45;
+  color: var(--oxm-aur-manganese);
+}
+
+.ox-meridian-aurochs-pigment {
+  margin: 0.3rem 0 0;
+  font-size: 0.94rem;
+  color: var(--oxm-aur-slate);
+}
+
+.ox-meridian-aurochs-lights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.ox-meridian-aurochs-light-btn {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.45rem 0.9rem;
+  border: 1.5px solid var(--oxm-aur-manganese);
+  background: var(--oxm-aur-stone);
+  color: var(--oxm-aur-manganese);
+  cursor: pointer;
+}
+
+.ox-meridian-aurochs-light-btn.is-active {
+  background: var(--oxm-aur-ochre);
+  border-color: var(--oxm-aur-ochre);
+  color: var(--oxm-aur-paper);
+}
+
+@media (max-width: 960px) {
+  .ox-meridian-aurochs-footer {
+    padding-right: clamp(1rem, 3.5vw, 2.8rem);
+    padding-bottom: 8rem;
+  }
+
+  .ox-meridian-aurochs-timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .ox-meridian-aurochs-timeline {
+    grid-template-columns: 1fr;
+  }
+}
