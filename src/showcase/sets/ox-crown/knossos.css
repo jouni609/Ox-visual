@@ -1,0 +1,211 @@
+.th-ox-crown-knossos {
+  --ox-crown-knossos-sea: #0e4b80;
+  --ox-crown-knossos-plaster: #f5ede0;
+  --ox-crown-knossos-terracotta: #c83e2b;
+  --ox-crown-knossos-ochre: #e5a93b;
+  --ox-crown-knossos-ink: #141923;
+}
+
+.th-ox-crown-knossos ::selection {
+  background: var(--ox-crown-knossos-ochre);
+  color: var(--ox-crown-knossos-ink);
+}
+
+.ox-crown-knossos-page {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background: var(--ox-crown-knossos-sea);
+  color: var(--ox-crown-knossos-plaster);
+  font-family: 'Archivo', sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+.ox-crown-knossos-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ox-crown-knossos-frieze {
+  position: relative;
+  z-index: 3;
+  height: 18px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    #c83e2b 0px,
+    #c83e2b 24px,
+    #f5ede0 24px,
+    #f5ede0 30px,
+    #e5a93b 30px,
+    #e5a93b 54px,
+    #141923 54px,
+    #141923 60px
+  );
+  border-top: 3px solid #141923;
+  border-bottom: 3px solid #141923;
+}
+
+.ox-crown-knossos-shell {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: clamp(16px, 2vw, 26px) clamp(20px, 3.6vw, 48px) clamp(16px, 2vw, 26px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ox-crown-knossos-top {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.ox-crown-knossos-plate {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 14px;
+  background: var(--ox-crown-knossos-plaster);
+  color: var(--ox-crown-knossos-ink);
+  border: 2px solid var(--ox-crown-knossos-ink);
+  box-shadow: 4px 4px 0 var(--ox-crown-knossos-terracotta);
+}
+
+.ox-crown-knossos-plate-cat {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #8f291c;
+  padding-right: 12px;
+  border-right: 1.5px solid rgba(20, 25, 35, 0.28);
+}
+
+.ox-crown-knossos-plate-sig {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.ox-crown-knossos-stage {
+  margin: -10px auto -6px;
+  width: min(100%, 840px);
+}
+
+.ox-crown-knossos-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.ox-crown-knossos-leap {
+  transform-origin: 620px 290px;
+  animation: ox-crown-knossos-float 4.8s ease-in-out infinite;
+}
+
+@keyframes ox-crown-knossos-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(8px, -10px, 0) rotate(-0.8deg);
+  }
+}
+
+.ox-crown-knossos-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 520px;
+}
+
+.ox-crown-knossos-eyebrow {
+  margin: 0 0 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #f6d48a;
+}
+
+.ox-crown-knossos-greek {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 1.06rem;
+  letter-spacing: 0.04em;
+  color: #f5ede0;
+}
+
+.ox-crown-knossos-title {
+  margin: 0;
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-style: italic;
+  font-size: clamp(3rem, 5.6vw, 4.8rem);
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  color: var(--ox-crown-knossos-plaster);
+  text-shadow: 4px 5px 0 var(--ox-crown-knossos-terracotta);
+}
+
+.ox-crown-knossos-copy {
+  margin: 0;
+  max-width: 470px;
+  font-size: clamp(0.88rem, 1vw, 0.96rem);
+  line-height: 1.54;
+  color: #f5ede0;
+  background: rgba(9, 44, 79, 0.76);
+  border-left: 4px solid var(--ox-crown-knossos-ochre);
+  padding: 10px 14px;
+}
+
+@media (max-width: 860px) {
+  .ox-crown-knossos-shell {
+    padding-bottom: 146px;
+  }
+
+  .ox-crown-knossos-stage {
+    margin: 10px auto;
+  }
+
+  .ox-crown-knossos-bottom {
+    max-width: 100%;
+  }
+
+  .ox-crown-knossos-copy {
+    max-width: 100%;
+  }
+
+  .ox-crown-knossos-plate {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .ox-crown-knossos-plate-cat {
+    border-right: none;
+    padding-right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ox-crown-knossos-leap {
+    animation: none;
+  }
+}
