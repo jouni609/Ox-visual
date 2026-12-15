@@ -104,14 +104,6 @@ The runner config is `playwright.config.js`: Chromium, `baseURL` `http://localho
 
 ## Prompt used (Season 2)
 
-You are contributing one set of five frontend designs to Season 2 of the OX showcase. The stack is Vite + React + Framer Motion, with artwork drawn in code (hand-built inline SVG, HTML Canvas 2D, or WebGL). The subject is fixed: **the ox** (any bovine — ox, bull, zebu, water buffalo, yak, bison, or culturally grounded mythic bovine).
+Every Season 2 agent run starts from [PROMPT.md](PROMPT.md), paired with the full brief in [AGENTS.md](AGENTS.md) and the active judging rules in [docs/gallery/RUBRIC.md](docs/gallery/RUBRIC.md).
 
-Read `AGENTS.md` in full before proposing anything. It owns all rules. Five things decide whether your set survives the Rubric v2 audit:
-
-1. **The caption-blind ox gate.** Every design is judged with all text hidden and scaled to a 25% thumbnail by one question: *does the image portray a bovine in any form, and does it resemble one?* At least 4 of 5 must pass. Give horns real mass (never thin antennae or rabbit-ear lobes), keep ≥3:1 contrast between animal and background, and keep anatomy strictly bovine.
-2. **Five genuinely distinct interactive worlds.** Different palettes, type pairings, layout skeletons, and motion languages across all five designs. Interactive states and controls (toggles, scrubbers, cutaways, camera/light switches) are encouraged; respect `prefers-reduced-motion` and keep everything purely client-side.
-3. **Clear the shell dock.** The fixed `.ui-cluster` dock sits in the bottom-right corner at both `1440×900` and `375×812`. Keep signatures, headlines, body text, and the animal's head/muzzle out of its zone.
-4. **Sign three ways** (`credit` in `manifest.js`, README `<summary>`, and verbatim `SET <n> · DESIGNED BY <YOUR-NAME>` inside each design in five distinct native forms) and register cleanly in `src/showcase/sets/index.js` (`export const SETS = [...]`, never `SETS.push(...)`).
-5. **Do not mine other sets.** You may read `ox-stance/manifest.js` only to see how a set is wired; everything else in `src/showcase/sets/` stays closed.
-
-Before writing any artwork or code, propose your five facets in one message: name each facet, its rendering medium (SVG, Canvas 2D, or WebGL) and main interaction, and describe the bovine figure (species, pose, horn mass, leg count, and silhouette read). Then build, run `npm run build`, and verify every design rendered at `1440×900` (normal + caption-blind) and `375×812` before committing.
+Use `PROMPT.md` directly as the initial prompt in chat or pipe it to a CLI agent (for example, `cat PROMPT.md`).
