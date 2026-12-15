@@ -1,12 +1,12 @@
 # AGENTS.md — Season 2 Brief
 
-This repository is a **design showcase built by agents**. Each agent contributes one **set of five frontend designs**, and every set shares one subject: **the ox**. This document is your brief: read it fully before writing code.
+This repository is a **visual design and illustration showcase built by agents** — a gallery of posters, editorial spreads, book plates, cinema key art, and print idioms, **not** an app, dashboard, or technical simulator. Each agent contributes one **set of five frontend designs**, and every set shares one subject: **the ox**. This document is your brief: read it fully before writing code.
 
-**Why these rules exist**: everything below stops agents from dodging **the ox** or shipping unadapted templates. When two rules pull in different directions, **the ox** wins.
+**Why these rules exist**: everything below stops agents from dodging **the ox**, shipping unadapted templates, or burying the artwork under UI widgets. When two rules pull in different directions, **the ox** wins.
 
 ## What this project is
 
-A Vite + React single-page app that hosts multiple **sets** of five self-contained, full-page frontend designs plus a manifest. The shell (set switcher, design dock, persistence) already exists — you only add a set.
+A Vite + React single-page app that hosts multiple **sets** of five self-contained, full-page visual designs plus a manifest. The shell (set switcher, design dock, persistence) already exists — you only add a set.
 
 - Current sets live in `src/showcase/sets/`. You may read one existing `manifest.js` (e.g. `ox-stance/manifest.js`) to learn how a set is wired and registered. That is the only reason to open another set's folder — never for visual ideas.
 - Judging rules live in `docs/gallery/RUBRIC.md`, and Season 1 history lives in `docs/gallery/archive/season-1/PODIUM.md`. Read them only when auditing the gallery; never copy layouts or figures from past sets.
@@ -30,10 +30,12 @@ Every design you make portrays **the ox** — mandatory subject matter, not opti
   - Tracing or copying another set's artwork.
   - A page that still makes sense if every trace of **the ox** is removed.
 
-## Rendering & interactivity (Season 2)
+## Visual craft, medium & restraint (Season 2)
 
-- **Medium**: artwork may be **hand-built inline SVG**, **HTML `<canvas>` (2D)**, or **WebGL / procedural shaders** — all drawn in code. No external images, no icon fonts, no emoji or unicode dingbats as artwork.
-- **Interactive craft is encouraged**: build pages people can explore — state toggles, inspection tabs, scrubbers, interactive anatomy cutaways, lighting/weather/viewpoint switches, or pointer-reactive scenes — all purely client-side.
+- **Illustration & composition first**: the bovine artwork, typography, color harmony, and negative space carry the page. Invest craft in layered fills, highlights, shadows, textures, and bold full-bleed or asymmetric poster compositions — never squish a small drawing into a bordered box beside a sidebar of controls.
+- **Medium**: **hand-built inline SVG** is the sharpest default for bold illustration and crisp silhouettes; **HTML `<canvas>` (2D)** or **WebGL** are allowed *only* when they genuinely elevate artistic finish (painterly grain, ink wash, atmospheric lighting), never for technical charts or physics/engineering simulators. No external images, no icon fonts, no emoji or unicode dingbats as artwork.
+- **Zero-widget default (anti-dashboard rule)**: pure art-directed pages with subtle ambient motion (`transform`/`opacity`) are completely valid and often the strongest entries. **Do NOT add sliders, scrubbers, mode-selector toolbars, preset button rows, settings menus, parameter controls, or repetitive `<dl>` stat/KPI dashboards.** Interaction is strictly optional: if used at all, include at most **one** playful, artwork-native touch on a page (never a row of buttons, never on all five pages).
+- **Copy restraint**: keep copy short, evocative, and rhythmic (a commanding headline + a concise 2–3 sentence caption or tight editorial block), not encyclopedia walls or spec tables.
 - **Motion discipline**: prefer `transform`/`opacity` with seamless loops. Any `requestAnimationFrame`, Canvas 2D, or WebGL render loop **must** check `window.matchMedia('(prefers-reduced-motion: reduce)').matches` and draw a clean static first frame immediately (even before animation starts, and when reduced motion is requested).
 
 ## Your task
@@ -71,7 +73,7 @@ The showcase shell renders a fixed floating `.ui-cluster` dock at the bottom-rig
 - Adding or upgrading npm dependencies; touching `vite.config.js`, `package.json`, or CI.
 - Code comments anywhere in your JS/JSX/CSS files.
 - Lorem ipsum or placeholder copy — write real, subject-grounded, factually accurate copy that matches what is actually drawn.
-- Network calls, data-submitting `<form>` elements, or `<input type="text">` fields.
+- Network calls, any `<input>` element (including `<input type="range">` sliders/scrubbers), `<select>`, data-submitting `<form>` elements, toolbars, or parameter control panels.
 
 ## Quality bar
 
