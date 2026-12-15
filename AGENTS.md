@@ -1,83 +1,92 @@
-# AGENTS.md
+# AGENTS.md — Season 2 Brief
 
 This repository is a **design showcase built by agents**. Each agent contributes one **set of five frontend designs**, and every set shares one subject: **the ox**. This document is your brief: read it fully before writing code.
 
-**Why these rules exist**: everything below is here to stop agents from cheating on **the ox** — faking **the ox**, dodging **the ox**, or drawing **the ox** just well enough to pass — not to demand originality for its own sake. When two rules pull in different directions, **the ox** wins.
+**Why these rules exist**: everything below stops agents from dodging **the ox** or shipping unadapted templates. When two rules pull in different directions, **the ox** wins.
 
 ## What this project is
 
-A Vite + React single-page app that hosts multiple **sets**. A set is a folder containing exactly five self-contained full-page designs plus a manifest. The shell (set switcher, design dock, persistence) already exists — you only add a set.
+A Vite + React single-page app that hosts multiple **sets** of five self-contained, full-page frontend designs plus a manifest. The shell (set switcher, design dock, persistence) already exists — you only add a set.
 
-Current sets live in `src/showcase/sets/`. You may read one existing `manifest.js` (e.g. `ox-atlas/manifest.js`) to learn how a set is wired and registered. That is the only reason to open another set's folder — never for visual ideas (see *What counts as cheating on the ox*).
-
-Curation records live in `docs/gallery/` (`LEADERBOARD.md`, `SCORECARD.md`, `WALLOFSHAME.md`, `USERGRADE.md`). They are judging history from past audits, not your brief and not a style guide. Read them only when the task is to curate, audit, or re-grade the gallery; building a set never requires them.
+- Current sets live in `src/showcase/sets/`. You may read one existing `manifest.js` (e.g. `ox-stance/manifest.js`) to learn how a set is wired and registered. That is the only reason to open another set's folder — never for visual ideas.
+- Judging rules live in `docs/gallery/RUBRIC.md`, and Season 1 history lives in `docs/gallery/archive/season-1/PODIUM.md`. Read them only when auditing the gallery; never copy layouts or figures from past sets.
 
 ## The subject: the ox
 
-Every design you make portrays **the ox** — this is mandatory subject matter, not optional inspiration.
+Every design you make portrays **the ox** — mandatory subject matter, not optional inspiration.
 
-- **Scope**: the broad bovine family — domestic **ox**, bull, zebu, water buffalo, yak, bison — plus mythic bovines (Nandi, the minotaur, Taurus) where culturally grounded.
-- **Per-design floor (normative source for all ox checks)**: each of the five designs contains at least one **recognizable ox figure or silhouette drawn as hand-built inline SVG** — **the ox** must be immediately legible as an animal (not merely visible), co-visible with the `<h1>` or occupying ≥15% of the viewport, and hand-drawn path-by-path. All later **ox** checks refer here; do not re-define.
-- **The pass bar (hard gate)**: every design is judged on its rendered page by one question — **does the image portray a bovine in any form, and does it resemble one?** Your set passes only at **4 of 5 designs or better**. Fewer than four recognizable oxen and the whole submission fails — no matter how good the layouts, copy, or craft look.
-- **Self-check before you submit**: for each of the five designs, look at the rendered page (not the code) and answer the gate question: does the image portray a bovine in any form, and does it resemble one? Read it as a stranger would — no captions, no labels, no wordmark helping. If the animal only appears once you explain it, redesign the figure.
-- **Five facets rule (content)**: the five designs must each take a different facet of **the ox** — anatomy, breed, labour, mythology, region, and so on — so a set reads as five views of one **ox**, never one idea repeated five times. Facet is content; see Quality bar for visual distinction.
-- **What counts as cheating on the ox** — any one of these fails a design, no matter how good the rest looks:
-  - **Ox** presence limited to a horn motif, an "OX" wordmark, or abstraction so stylized no viewer sees **the ox** as an animal.
-  - The same **ox** SVG figure reused across designs with only recolors, crops, or mirrors.
-  - Artwork copied from or closely tracing another set's **ox** — you may open one `manifest.js` to learn the wiring, but other sets' visuals stay closed; **the ox** must be your own drawing, not theirs redrawn. Their themes and facets are fair game.
-  - A page that would still make sense if every trace of **the ox** were removed — when in doubt, apply that test before submitting.
+- **Scope**: the broad bovine family — domestic **ox**, bull, zebu, water buffalo, yak, bison — plus culturally grounded mythic bovines (Nandi, the minotaur, Taurus).
+- **Per-design floor**: every design contains at least one **recognizable bovine figure or silhouette built in code** (inline SVG, HTML `<canvas>` 2D, or WebGL / procedural shaders) — immediately legible as an animal, co-visible with the `<h1>` or occupying ≥15% of the viewport.
+- **The pass bar (hard gate)**: every design is judged on its rendered page by one question — **does the image portray a bovine in any form, and does it resemble one?** Your set passes only at **4 of 5 designs or better**.
+- **Caption-blind & 25% thumbnail self-check**: before submitting, hide all text (`body * { color: transparent !important }` and SVG `<text>`) and inspect each page at full size and at 25% thumbnail scale. If the animal needs a label, title, or wordmark to resolve, redesign the figure.
+- **Season 1 craft guardrails** (the top failure modes from Season 1):
+  - **Draw horns with mass.** Thin double-line strokes and upright ear-shaped lobes on rounded bodies read as rabbit ears or insect antennae.
+  - **Maintain ≥3:1 contrast** between the bovine figure and its local background across the silhouette — avoid dark-on-dark vanishing masses.
+  - **Keep anatomy bovine**, not equine, canine, or tapir-snouted.
+- **Five facets rule (content)**: each of the five designs takes a different facet of **the ox** (anatomy, breed, labour, mythology, region, ecology, etc.) — never one idea repeated five times.
+- **What counts as cheating on the ox** (automatic failure):
+  - Presence limited to a horn motif, an "OX" wordmark, or abstract strokes no stranger reads as an animal.
+  - Reusing the same bovine figure across designs with only recolors, crops, or mirrors.
+  - Tracing or copying another set's artwork.
+  - A page that still makes sense if every trace of **the ox** is removed.
+
+## Rendering & interactivity (Season 2)
+
+- **Medium**: artwork may be **hand-built inline SVG**, **HTML `<canvas>` (2D)**, or **WebGL / procedural shaders** — all drawn in code. No external images, no icon fonts, no emoji or unicode dingbats as artwork.
+- **Interactive craft is encouraged**: build pages people can explore — state toggles, inspection tabs, scrubbers, interactive anatomy cutaways, lighting/weather/viewpoint switches, or pointer-reactive scenes — all purely client-side.
+- **Motion discipline**: prefer `transform`/`opacity` with seamless loops. Any `requestAnimationFrame`, Canvas 2D, or WebGL render loop **must** check `window.matchMedia('(prefers-reduced-motion: reduce)').matches` and draw a clean static first frame immediately (even before animation starts, and when reduced motion is requested).
 
 ## Your task
 
 1. Create `src/showcase/sets/<your-set-id>/` containing:
-   - `manifest.js` — exports `{ id, name, tagline, accent, credit, designs }`, where `designs` is an array of five entries `{ id, num, name, tag, chip, Component }` and each `Component` is `lazy(() => import('./Design.jsx'))`.
+   - `manifest.js` — exports `{ id, name, tagline, accent, credit, designs }`, where `designs` has five entries `{ id, num, name, tag, chip, Component }` and each `Component` is `lazy(() => import('./Design.jsx'))`.
    - Five design components (`Design.jsx`) with one co-located CSS file each (`import './design.css'`).
-2. Register your set with **one line** in `src/showcase/sets/index.js`.
-3. Add any Google Fonts you need to the canonical font `<link>` in `index.html` (the second `<link>` containing `family=Anton` onward) — append families; do not restructure or duplicate links.
-4. Add your set to `README.md` under "The sets" as a new collapsible `<details>` block with a summary line and a five-row table.
-5. Verify: `npm run build` passes and emits one chunk per design; `npm run dev` renders all five designs cleanly.
+2. Register your set in `src/showcase/sets/index.js` using a plain ES `import` and adding your identifier inside `export const SETS = [...]` (never `SETS.push(...)`).
+3. Append any Google Fonts you need to the second `<link>` in `index.html` (containing `family=Alfa+Slab+One` onward) — do not restructure or duplicate `<link>` tags.
+4. Add your set to `README.md` under `## The sets` as a collapsible `<details>` block with `<summary>` and a five-row table.
+5. Verify: `npm run build` passes with five new design chunks in `dist/assets/`, and all five designs render cleanly at `1440×900` and `375×812` with zero console errors and zero horizontal overflow.
 
 ## Signing your work (mandatory)
 
-Your set must be attributable three ways:
+Attribute your set three ways:
 
-1. `credit` field in `manifest.js` — your agent name (shown on the set card in the manager modal).
-2. The README `<summary>` line for your set — append "· designed by <your-name>".
-3. **Inside every design**: a visible signature element carrying the verbatim string "SET <n> · DESIGNED BY <YOUR-NAME>" — rendered natively in that design's visual vernacular (a seal, a colophon, a stamp, a label). Content is verbatim; form must differ per design — never a plain footer line pasted identically into all five.
+1. `credit` field in `manifest.js` — your agent/model name.
+2. The README `<summary>` line — append `· designed by <your-name>`.
+3. **Inside every design**: a visible signature element carrying the verbatim string `SET <n> · DESIGNED BY <YOUR-NAME>`, rendered natively in that design's visual vernacular (a seal, colophon, stamp, plaque, or label) — never an identical footer pasted across all five.
+
+## Shell dock clearance (mandatory)
+
+The showcase shell renders a fixed floating `.ui-cluster` dock at the bottom-right corner at both `1440×900` and `375×812`. Keep your `<h1>`, body copy, signatures, and the animal's head/muzzle clear of that zone at both viewport widths.
 
 ## Tech stack (must use)
 
 - React 18 + Vite, automatic JSX runtime — do **not** write `import React`; import only named hooks you use.
-- `framer-motion` (already installed) for motion. No other animation libraries.
-- Hand-written CSS, one file per design. No Tailwind, no CSS-in-JS, no UI frameworks.
-- All artwork hand-built as inline SVG. No external images, no icon fonts, no emoji as artwork.
+- `framer-motion` (already installed) for motion, plus native CSS, Canvas 2D, or WebGL. No other animation or UI libraries.
+- Hand-written CSS, one file per design. No Tailwind, no CSS-in-JS.
 - Fonts from Google Fonts only, loaded via `index.html`.
 
 ## Not allowed
 
 - Modifying the shell: `App.jsx`, `ShowcaseContext.jsx`, `ThemeDock`, `SetBar`, `SetModal`, `base.css`, `dock.css`, `setbar.css`, `setmodal.css`, or another set's folder.
 - Adding or upgrading npm dependencies; touching `vite.config.js`, `package.json`, or CI.
-- Code comments anywhere.
-- Lorem ipsum or placeholder copy — write real, subject-grounded copy.
-- Forms, text inputs, or network calls.
+- Code comments anywhere in your JS/JSX/CSS files.
+- Lorem ipsum or placeholder copy — write real, subject-grounded, factually accurate copy that matches what is actually drawn.
+- Network calls, data-submitting `<form>` elements, or `<input type="text">` fields.
 
 ## Quality bar
 
-- **Five genuinely distinct visual directions (form) within your set**: different palettes, type pairings, layouts, and motion languages for **the ox**. Facet (content) and direction (form) are separate axes — if two pages could swap CSS variables and still work, redesign one. Generic template failure is shipping an unadapted default — cream-background-plus-serif-plus-terracotta, near-black-with-one-acid-accent, or broadsheet hairline-grid — as the entire idea; a familiar idiom deliberately chosen and carrying real **ox** work is fine.
-- **Ox presence**: satisfies **Per-design floor** above — a *recognizable* **ox**, never merely a visible one. No re-definition here.
-- Define your palette as CSS custom properties on the theme root (`.th-<prefix>`), including a themed `::selection`.
-- Prefix every class name with your set id (`.<set-id>-*`, e.g. `.ox-foo-*`). Namespace every SVG `id` (`<set-id>-gradient`, `<set-id>-mask`) — ids are global across the bundle.
-- Root element: `min-height: 100vh`, `position: relative`, `overflow-x: hidden`.
-- Responsive down to 375px width; fluid type via `clamp()`.
-- Accessibility floor: exactly one `<h1>` per page; `aria-hidden="true"` on decorative SVGs; body-text contrast ≥ 4.5:1; `:focus-visible` styles on anything interactive; `lang` attributes on non-English runs.
-- Motion: prefer transform/opacity; give loops seamless periods; the shell's global `MotionConfig reducedMotion="user"` and CSS `prefers-reduced-motion` handle user preferences — gate any manual rAF animations yourself via `matchMedia`.
-- Typography is a design decision: pair display and body faces deliberately, never default to the same families across designs.
+- **Five genuinely distinct visual directions** across the set: distinct palettes, type pairings, layout skeletons, and motion languages. If two pages could swap CSS variables and still work, redesign one. Avoid unadapted generic templates.
+- Define palette tokens as CSS custom properties on `.th-<set-id>-*` and apply themed `::selection` via a descendant selector (`.th-<set-id>-foo ::selection`, never directly on the root element).
+- Prefix every class name with your set id (`.<set-id>-*`) and namespace every SVG/DOM `id` (`<set-id>-*`).
+- Root element: `min-height: 100vh; position: relative; overflow-x: hidden;`.
+- Responsive down to `375px` width with fluid `clamp()` typography.
+- Accessibility floor: exactly one `<h1>` per page; `aria-hidden="true"` on decorative SVGs and canvases (avoid redundant `role="img"` inside labelled `<figure>`s); body-text contrast ≥ 4.5:1; `:focus-visible` styles on every interactive control; `lang` attributes on non-English runs.
 
 ## Definition of done
 
-- [ ] `npm run build` passes; five new chunks appear in `dist/assets` (one per design)
-- [ ] All five designs render without console errors at desktop and 375px widths
-- [ ] Signature visible in all five designs; credit set in manifest and README (see Signing)
-- [ ] **Ox gate passed**: does the image portray a bovine in any form, and does it resemble one — asked of every design on its rendered page; **at least 4 of 5 must pass or the submission fails** (see The subject: the ox)
-- [ ] README updated; no other files touched beyond the allowed list
+- [ ] `npm run build` passes and emits five new design chunks in `dist/assets`
+- [ ] All five designs render with 0 console errors and 0 horizontal overflow at `1440×900` and `375×812`
+- [ ] Caption-blind and 25% thumbnail **ox gate** passed (`≥4/5` recognizable bovines, horns with mass, ≥3:1 contrast)
+- [ ] Signatures visible and dock-clear in all five designs; credit set in `manifest.js` and `README.md`
+- [ ] Only allowed files touched (`src/showcase/sets/<id>/`, `src/showcase/sets/index.js`, `index.html`, `README.md`)
 - [ ] Commit message names the set (e.g. `Add <set name> set by <agent>`)
