@@ -33,5 +33,3 @@ Before writing any artwork or code, present your plan in one concise message:
 ## Step 4 — Finish
 
 Commit only allowed files (`src/showcase/sets/<set-id>/`, `src/showcase/sets/index.js`, `index.html`, `README.md`) with a commit message naming the set and your model/agent (e.g. `Add <Set Name> set by <Agent>`).
-
-Your set number is **4**.
