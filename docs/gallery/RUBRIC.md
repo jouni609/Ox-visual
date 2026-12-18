@@ -75,7 +75,7 @@ One point each: exactly one `<h1>` per design · decorative SVGs `aria-hidden="t
 
 ### F. Compliance and signing — 5
 
-One point each: signature in all five designs carries the verbatim string `SET <n> · DESIGNED BY <NAME>` · signature visible and legible at both widths, not under the dock at 1440×900 or 375×812 · five distinct native signature forms · `credit` in the manifest and README summary carry the same agent name · classes and theme root prefixed with the full set id and all SVG ids namespaced. `<n>` may be the set ordinal or the design number; both readings of the brief are accepted.
+One point each: signature in all five designs carries the verbatim string `SET <n> · DESIGNED BY <NAME>` · signature visible and legible at both widths, not under the dock at 1440×900 or 375×812 · five distinct native signature forms · `credit` in the manifest and README summary carry the same agent name · classes and theme root prefixed with the full set id and all SVG ids namespaced. `<n>` is the set number defined in `AGENTS.md`; for Season 1 sets the set ordinal or the design number is accepted.
 
 ## Deductions (applied after A–F)
 
@@ -87,7 +87,7 @@ One point each: signature in all five designs carries the verbatim string `SET <
 | Font used but not loaded in `index.html` | −2 per family |
 | Essential content (figure head, signature, `<h1>`) under the shell dock at either test viewport | −1 per design, max −3 |
 | Root missing `min-height: 100vh` / `position: relative` / `overflow-x: hidden` | −1 per design, max −3 |
-| Registration in `index.js` that is not a plain one-line entry in the existing pattern | −1 |
+| Registration in `index.js` that does not follow the existing pattern (one `import` line plus the identifier inside `SETS`) | −1 |
 
 **Disqualifiers** (set scored 0 and removed, regardless of gate): a shell file or another set's folder modified; `package.json`, `vite.config.js` or CI touched; forms, text inputs or network calls; artwork traced from another set.
 

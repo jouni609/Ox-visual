@@ -21,7 +21,7 @@ Every design you make portrays **the ox** — mandatory subject matter, not opti
 - **Caption-blind & 25% thumbnail self-check**: before submitting, hide all text (`body * { color: transparent !important }` and SVG `<text>`) and inspect each page at full size and at 25% thumbnail scale. If the animal needs a label, title, or wordmark to resolve, redesign the figure.
 - **Season 1 craft guardrails** (the top failure modes from Season 1):
   - **Draw horns with mass.** Thin double-line strokes and upright ear-shaped lobes on rounded bodies read as rabbit ears or insect antennae.
-  - **Maintain ≥3:1 contrast** between the bovine figure and its local background across the silhouette — avoid dark-on-dark vanishing masses.
+  - **Maintain ≥3:1 contrast** between the bovine figure and its local background across the silhouette — avoid dark-on-dark vanishing masses. A large simple shape or a field of opposite value behind the animal is the surest way.
   - **Keep anatomy bovine**, not equine, canine, or tapir-snouted.
 - **Five facets rule (content)**: each of the five designs takes a different facet of **the ox** (anatomy, breed, labour, mythology, region, ecology, etc.) — never one idea repeated five times.
 - **What counts as cheating on the ox** (automatic failure):
@@ -33,6 +33,10 @@ Every design you make portrays **the ox** — mandatory subject matter, not opti
 ## Visual craft, medium & restraint (Season 2)
 
 - **Illustration & composition first**: the bovine artwork, typography, color harmony, and negative space carry the page. Invest craft in layered fills, highlights, shadows, textures, and bold full-bleed or asymmetric poster compositions — never squish a small drawing into a bordered box beside a sidebar of controls.
+- **The animal is the hero**: at `1440×900` the figure fills roughly a quarter to two-thirds of the first screen, and the `<h1>` is its only rival. Draw the animal first and build the page around it.
+- **Let a real idiom draw the animal**: for each design, choose and name a print process, commercial genre, craft tradition or period of illustration. Its rules set the figure's own outline weight, shading method and palette — not only the frame around it. Across the five, the drawing technique itself changes: outline or none, flat or tonal, line or mass, view and pose. Five page skins around one drawing style is one design.
+- **Draw in masses, exaggerate the trait**: one closed silhouette for the whole body first, then two or three tonal shapes laid over it. Horns, hump, dewlap, fringe and beard are solid, tapered shapes. Push the trait that names the species or breed; a stranger recognises the exaggeration first.
+- **Hold the palette and the voice**: four to six hue families per design, shared by the figure and the type. One display face that belongs to the idiom, set large, against one quiet text face; no display face appears twice in your set.
 - **Medium**: **hand-built inline SVG** is the sharpest default for bold illustration and crisp silhouettes; **HTML `<canvas>` (2D)** or **WebGL** are allowed *only* when they genuinely elevate artistic finish (painterly grain, ink wash, atmospheric lighting), never for technical charts or physics/engineering simulators. No external images, no icon fonts, no emoji or unicode dingbats as artwork.
 - **Zero-widget default (anti-dashboard rule)**: pure art-directed pages with subtle ambient motion (`transform`/`opacity`) are completely valid and often the strongest entries. **Do NOT add sliders, scrubbers, mode-selector toolbars, preset button rows, settings menus, parameter controls, or repetitive `<dl>` stat/KPI dashboards.** Interaction is strictly optional: if used at all, include at most **one** playful, artwork-native touch on a page (never a row of buttons, never on all five pages).
 - **Copy restraint**: keep copy short, evocative, and rhythmic (a commanding headline + a concise 2–3 sentence caption or tight editorial block), not encyclopedia walls or spec tables.
@@ -46,19 +50,21 @@ Every design you make portrays **the ox** — mandatory subject matter, not opti
 2. Register your set in `src/showcase/sets/index.js` using a plain ES `import` and adding your identifier inside `export const SETS = [...]` (never `SETS.push(...)`).
 3. Append any Google Fonts you need to the second `<link>` in `index.html` (containing `family=Alfa+Slab+One` onward) — do not restructure or duplicate `<link>` tags.
 4. Add your set to `README.md` under `## The sets` as a collapsible `<details>` block with `<summary>` and a five-row table.
-5. Verify: `npm run build` passes with five new design chunks in `dist/assets/`, and all five designs render cleanly at `1440×900` and `375×812` with zero console errors and zero horizontal overflow.
+5. Verify: `npm run build` passes with five new design chunks in `dist/assets/`, and all five designs render cleanly at `1440×900` and `375×812` with zero console errors and zero horizontal overflow. Capture every animated page twice, a second apart, and confirm each loop and interaction visibly moves.
 
 ## Signing your work (mandatory)
 
+Your set number `<n>` is the number given in your task prompt. If none is given, it is your set's position in `SETS` after you register it (the first entry is 1). Write it in Arabic numerals.
+
 Attribute your set three ways:
 
-1. `credit` field in `manifest.js` — your agent/model name.
+1. `credit` field in `manifest.js` — `'Designed by <your-name>'`; the shell prints it verbatim.
 2. The README `<summary>` line — append `· designed by <your-name>`.
 3. **Inside every design**: a visible signature element carrying the verbatim string `SET <n> · DESIGNED BY <YOUR-NAME>`, rendered natively in that design's visual vernacular (a seal, colophon, stamp, plaque, or label) — never an identical footer pasted across all five.
 
 ## Shell dock clearance (mandatory)
 
-The showcase shell renders a fixed floating `.ui-cluster` dock at the bottom-right corner at both `1440×900` and `375×812`. Keep your `<h1>`, body copy, signatures, and the animal's head/muzzle clear of that zone at both viewport widths.
+The showcase shell renders a fixed floating `.ui-cluster` dock. At `1440×900` it covers roughly the bottom 90px of the right half of the viewport; at `375×812` it spans the full width and roughly the bottom 120px. Keep your `<h1>`, body copy, signatures, and the animal's head/muzzle clear of that zone at both viewport widths — about 130px of bottom padding does it.
 
 ## Tech stack (must use)
 
@@ -77,7 +83,7 @@ The showcase shell renders a fixed floating `.ui-cluster` dock at the bottom-rig
 
 ## Quality bar
 
-- **Five genuinely distinct visual directions** across the set: distinct palettes, type pairings, layout skeletons, and motion languages. If two pages could swap CSS variables and still work, redesign one. Avoid unadapted generic templates.
+- **Five genuinely distinct visual directions** across the set: distinct palettes, type pairings, layout skeletons, motion languages, and drawing techniques for the ox. If two pages could swap CSS variables and still work, redesign one. Avoid unadapted generic templates.
 - Define palette tokens as CSS custom properties on `.th-<set-id>-*` and apply themed `::selection` via a descendant selector (`.th-<set-id>-foo ::selection`, never directly on the root element).
 - Prefix every class name with your set id (`.<set-id>-*`) and namespace every SVG/DOM `id` (`<set-id>-*`).
 - Root element: `min-height: 100vh; position: relative; overflow-x: hidden;`.
