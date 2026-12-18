@@ -1,0 +1,264 @@
+.th-ox-reliquary-puszta {
+  --pu-paper: #eae0c8;
+  --pu-light: #f4ebd7;
+  --pu-ink: #161412;
+  --pu-red: #c9281c;
+  --pu-red-deep: #a51d13;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background: var(--pu-paper);
+  color: var(--pu-ink);
+  font-family: 'Jost', system-ui, sans-serif;
+  padding-bottom: clamp(126px, 14vh, 150px);
+}
+
+.th-ox-reliquary-puszta ::selection {
+  background: var(--pu-red);
+  color: var(--pu-light);
+}
+
+.ox-reliquary-puszta-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ox-reliquary-puszta-ticks {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ox-reliquary-puszta-spin 46s linear infinite;
+}
+
+.ox-reliquary-puszta-inner {
+  position: relative;
+  z-index: 3;
+  padding: 26px clamp(20px, 4vw, 56px) 0;
+}
+
+.ox-reliquary-puszta-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+}
+
+.ox-reliquary-puszta-chip {
+  background: var(--pu-ink);
+  color: var(--pu-paper);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  padding: 6px 12px 5px;
+  border-radius: 2px;
+}
+
+.ox-reliquary-puszta-place {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+.ox-reliquary-puszta-head {
+  position: relative;
+}
+
+.ox-reliquary-puszta-title {
+  display: inline-block;
+  font-family: 'Russo One', sans-serif;
+  font-weight: 400;
+  font-size: clamp(4.2rem, 11.4vw, 10.4rem);
+  line-height: 0.9;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: var(--pu-ink);
+  text-shadow: 7px 7px 0 var(--pu-red);
+  transform: rotate(-3deg);
+  transform-origin: 0 100%;
+  margin: 20px 0 0 2px;
+}
+
+.ox-reliquary-puszta-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.ox-reliquary-puszta-square {
+  width: 12px;
+  height: 12px;
+  background: var(--pu-ink);
+  flex: none;
+}
+
+.ox-reliquary-puszta-hu {
+  background: var(--pu-red);
+  color: var(--pu-light);
+  padding: 3px 8px 2px;
+  letter-spacing: 0.14em;
+  font-size: 11.5px;
+}
+
+.ox-reliquary-puszta-art {
+  position: absolute;
+  top: 118px;
+  right: clamp(0px, 2.2vw, 36px);
+  width: min(63vw, 900px);
+  z-index: 2;
+}
+
+.ox-reliquary-puszta-art svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ox-reliquary-puszta-copy {
+  position: relative;
+  z-index: 4;
+  max-width: 356px;
+  margin-top: clamp(30px, 26vh, 236px);
+}
+
+.ox-reliquary-puszta-body {
+  font-size: 16.5px;
+  line-height: 1.62;
+  font-weight: 500;
+  color: var(--pu-ink);
+  margin-bottom: 20px;
+  text-wrap: pretty;
+}
+
+.ox-reliquary-puszta-sig {
+  display: inline-block;
+  transform: rotate(-2.5deg);
+  border: 2px solid var(--pu-red);
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1.5px var(--pu-paper), inset 0 0 0 3px var(--pu-red);
+  color: var(--pu-red-deep);
+  padding: 9px 13px 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  line-height: 1.2;
+  max-width: 100%;
+}
+
+@keyframes ox-reliquary-puszta-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 920px) {
+  .th-ox-reliquary-puszta {
+    padding-bottom: 132px;
+  }
+
+  .ox-reliquary-puszta-backdrop {
+    display: none;
+  }
+
+  .ox-reliquary-puszta-inner {
+    padding: 16px 20px 0;
+  }
+
+  .ox-reliquary-puszta-chip {
+    font-size: 9px;
+    padding: 5px 9px 4px;
+  }
+
+  .ox-reliquary-puszta-place {
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+  }
+
+  .ox-reliquary-puszta-title {
+    font-size: clamp(3.4rem, 20.5vw, 6.4rem);
+    text-shadow: 4px 4px 0 var(--pu-red);
+    margin-top: 14px;
+  }
+
+  .ox-reliquary-puszta-kicker {
+    margin-top: 14px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    gap: 7px 8px;
+  }
+
+  .ox-reliquary-puszta-hu {
+    font-size: 9.5px;
+    padding: 2px 6px 1px;
+  }
+
+  .ox-reliquary-puszta-art {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: auto;
+    margin: 8px -12px 0;
+    z-index: 1;
+  }
+
+  .ox-reliquary-puszta-art::before {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    width: 216px;
+    height: 216px;
+    border-radius: 50%;
+    background: var(--pu-ink);
+    top: 4px;
+    right: -36px;
+  }
+
+  .ox-reliquary-puszta-art::after {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    left: -30px;
+    right: -30px;
+    top: 58%;
+    height: 86px;
+    background: var(--pu-red);
+    transform: rotate(-19deg);
+  }
+
+  .ox-reliquary-puszta-art svg {
+    position: relative;
+    z-index: 1;
+  }
+
+  .ox-reliquary-puszta-copy {
+    margin-top: 14px;
+    max-width: none;
+  }
+
+  .ox-reliquary-puszta-body {
+    font-size: 15.5px;
+    line-height: 1.58;
+    margin-bottom: 18px;
+  }
+
+  .ox-reliquary-puszta-sig {
+    font-size: 9.8px;
+    letter-spacing: 0.09em;
+    padding: 8px 11px 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ox-reliquary-puszta-ticks {
+    animation: none;
+  }
+}

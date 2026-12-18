@@ -1,0 +1,353 @@
+.th-ox-reliquary-nguni {
+  --ng-chalk: #f7f3ea;
+  --ng-ink: #171512;
+  --ng-marigold: #f2b01e;
+  --ng-turq: #1ca7a0;
+  --ng-coral: #e1542f;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background: var(--ng-chalk);
+  color: var(--ng-ink);
+  font-family: 'Epilogue', system-ui, sans-serif;
+  padding-bottom: clamp(120px, 13vh, 160px);
+}
+
+.th-ox-reliquary-nguni ::selection {
+  background: var(--ng-marigold);
+  color: var(--ng-ink);
+}
+
+.ox-reliquary-nguni-frieze {
+  height: 64px;
+  border-bottom: 0;
+  background: var(--ng-chalk);
+}
+
+.ox-reliquary-nguni-frieze svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ox-reliquary-nguni-march {
+  animation: ox-reliquary-nguni-march 13s linear infinite;
+}
+
+.ox-reliquary-nguni-inner {
+  padding: 18px clamp(20px, 4vw, 56px) 0;
+}
+
+.ox-reliquary-nguni-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.ox-reliquary-nguni-chip {
+  display: inline-block;
+  background: var(--ng-ink);
+  color: var(--ng-chalk);
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  padding: 6px 12px 5px;
+  border-radius: 999px;
+}
+
+.ox-reliquary-nguni-place {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.ox-reliquary-nguni-head {
+  position: relative;
+  z-index: 2;
+}
+
+.ox-reliquary-nguni-title {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 900;
+  font-size: clamp(4.2rem, 10.6vw, 10.2rem);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  margin-left: -0.04em;
+  color: var(--ng-ink);
+}
+
+.ox-reliquary-nguni-zig {
+  position: absolute;
+  right: 0;
+  bottom: 30px;
+  width: min(300px, 22vw);
+  height: auto;
+  overflow: visible;
+}
+
+.ox-reliquary-nguni-zig polyline {
+  fill: none;
+  stroke-width: 9;
+  stroke-linejoin: miter;
+  stroke-linecap: square;
+}
+
+.ox-reliquary-nguni-zig polyline:nth-child(1) {
+  stroke: var(--ng-coral);
+}
+
+.ox-reliquary-nguni-zig polyline:nth-child(2) {
+  stroke: var(--ng-ink);
+}
+
+.ox-reliquary-nguni-zig polyline:nth-child(3) {
+  stroke: var(--ng-turq);
+}
+
+.ox-reliquary-nguni-bars {
+  display: flex;
+  gap: 6px;
+  height: 14px;
+  margin-top: 12px;
+}
+
+.ox-reliquary-nguni-bars span:nth-child(1) {
+  flex: 5.4;
+  background: var(--ng-marigold);
+  border-radius: 3px;
+}
+
+.ox-reliquary-nguni-bars span:nth-child(2) {
+  flex: 2.3;
+  background: var(--ng-ink);
+  border-radius: 3px;
+}
+
+.ox-reliquary-nguni-bars span:nth-child(3) {
+  flex: 1.8;
+  background: var(--ng-turq);
+  border-radius: 3px;
+}
+
+.ox-reliquary-nguni-bars span:nth-child(4) {
+  flex: 1;
+  background: var(--ng-coral);
+  border-radius: 3px;
+}
+
+.ox-reliquary-nguni-stage {
+  display: grid;
+  grid-template-columns: minmax(250px, 318px) minmax(0, 1fr);
+  column-gap: clamp(16px, 2.6vw, 40px);
+  align-items: end;
+  margin-top: 2px;
+}
+
+.ox-reliquary-nguni-copy {
+  padding-bottom: clamp(24px, 5vh, 52px);
+  position: relative;
+  z-index: 2;
+}
+
+.ox-reliquary-nguni-kicker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  margin-bottom: 12px;
+}
+
+.ox-reliquary-nguni-kicker-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--ng-coral);
+  box-shadow: 0 0 0 3px var(--ng-marigold);
+  flex: none;
+}
+
+.ox-reliquary-nguni-body {
+  font-size: clamp(0.96rem, 1.15vw, 1.08rem);
+  line-height: 1.62;
+  font-weight: 500;
+  margin-bottom: 22px;
+  text-wrap: pretty;
+}
+
+.ox-reliquary-nguni-sig {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 100%;
+  background: var(--ng-ink);
+  color: var(--ng-chalk);
+  border-radius: 999px;
+  padding: 9px 15px 8px 11px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  line-height: 1.3;
+}
+
+.ox-reliquary-nguni-sig-beads {
+  display: inline-flex;
+  gap: 3px;
+  flex: none;
+}
+
+.ox-reliquary-nguni-sig-beads i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: block;
+}
+
+.ox-reliquary-nguni-sig-beads i:nth-child(1) {
+  background: var(--ng-marigold);
+}
+
+.ox-reliquary-nguni-sig-beads i:nth-child(2) {
+  background: var(--ng-turq);
+}
+
+.ox-reliquary-nguni-sig-beads i:nth-child(3) {
+  background: var(--ng-coral);
+}
+
+.ox-reliquary-nguni-art {
+  min-width: 0;
+  line-height: 0;
+  align-self: end;
+}
+
+.ox-reliquary-nguni-art svg {
+  width: 100%;
+  height: clamp(280px, 51vh, 480px);
+  display: block;
+}
+
+.ox-reliquary-nguni-tail {
+  transform-box: fill-box;
+  transform-origin: 96% 6%;
+  animation: ox-reliquary-nguni-swish 3.8s ease-in-out infinite;
+}
+
+.ox-reliquary-nguni-beads {
+  margin-top: 10px;
+  height: 28px;
+  overflow: hidden;
+  position: relative;
+}
+
+.ox-reliquary-nguni-beads svg {
+  width: max(1472px, 100%);
+  height: 28px;
+  display: block;
+  animation: ox-reliquary-nguni-beads 9s linear infinite;
+}
+
+@keyframes ox-reliquary-nguni-march {
+  to {
+    transform: translateX(-512px);
+  }
+}
+
+@keyframes ox-reliquary-nguni-beads {
+  to {
+    transform: translateX(-128px);
+  }
+}
+
+@keyframes ox-reliquary-nguni-swish {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@media (max-width: 1100px) {
+  .ox-reliquary-nguni-zig {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .ox-reliquary-nguni-frieze {
+    height: 44px;
+  }
+
+  .ox-reliquary-nguni-inner {
+    padding: 14px 20px 0;
+  }
+
+  .ox-reliquary-nguni-chip {
+    font-size: 8.5px;
+    padding: 5px 10px 4px;
+  }
+
+  .ox-reliquary-nguni-place {
+    font-size: 8.5px;
+    letter-spacing: 0.13em;
+  }
+
+  .ox-reliquary-nguni-title {
+    font-size: clamp(3.2rem, 15.4vw, 5.6rem);
+    margin-top: 8px;
+  }
+
+  .ox-reliquary-nguni-bars {
+    height: 11px;
+    margin-top: 10px;
+  }
+
+  .ox-reliquary-nguni-stage {
+    grid-template-columns: 1fr;
+    margin-top: 0;
+  }
+
+  .ox-reliquary-nguni-art {
+    order: -1;
+    margin: 4px -14px 0;
+  }
+
+  .ox-reliquary-nguni-art svg {
+    height: auto;
+    width: 100%;
+  }
+
+  .ox-reliquary-nguni-copy {
+    padding-bottom: 0;
+    margin-top: 6px;
+  }
+
+  .ox-reliquary-nguni-body {
+    font-size: 0.98rem;
+    margin-bottom: 18px;
+  }
+
+  .ox-reliquary-nguni-beads {
+    margin-top: 10px;
+    height: 24px;
+  }
+
+  .ox-reliquary-nguni-beads svg {
+    height: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ox-reliquary-nguni-march,
+  .ox-reliquary-nguni-tail,
+  .ox-reliquary-nguni-beads svg {
+    animation: none;
+  }
+}
