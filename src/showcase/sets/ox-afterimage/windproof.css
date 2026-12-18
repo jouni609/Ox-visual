@@ -1,0 +1,105 @@
+.th-ox-afterimage-wind {
+  --indigo: #201f3c;
+  --blue: #464264;
+  --gold: #e99825;
+  --brick: #b6381b;
+  --oat: #f9dfae;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background: var(--oat);
+  color: var(--indigo);
+  font-family: Karla, sans-serif;
+}
+.th-ox-afterimage-wind ::selection {
+  color: var(--oat);
+  background: var(--indigo);
+}
+.th-ox-afterimage-wind::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, #1d07081e 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(0deg, #42070718 0 1px, #fff4d924 1px 2px, transparent 2px 4px),
+    repeating-linear-gradient(120deg, #fffada20 0 1px, transparent 1px 4px);
+}
+.ox-afterimage-brocade {
+  position: absolute;
+  inset: 0;
+}
+.ox-afterimage-throw {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: center;
+  align-items: center;
+  gap: 2vh;
+  width: min(91%, 146vh);
+  margin: auto;
+  min-height: max(100vh, 640px);
+  padding: 82px 0 116px;
+}
+.ox-afterimage-throw h1 {
+  font: 400 clamp(70px, min(11.45vw, 16.8vh), 235px)/1 Bungee, Impact, sans-serif;
+  letter-spacing: -.05em;
+  color: var(--brick);
+  grid-column: 1/-1;
+  text-align: center;
+  text-shadow: 0 .035em var(--oat), 0 .07em var(--gold);
+}
+.ox-afterimage-yak {
+  grid-column: 1/-1;
+  width: 100%;
+  height: min(47vh, 39vw);
+}
+.ox-afterimage-throw p {
+  justify-self: center;
+  font-size: clamp(17px, min(1.75vw, 2.65vh), 32px);
+  line-height: 1.15;
+  font-weight: 700;
+}
+.ox-afterimage-throw span {
+  justify-self: center;
+  font-size: clamp(11px, 1vw, 17px);
+  letter-spacing: .13em;
+  font-weight: 700;
+  padding: 1em 1.8em;
+  background: var(--indigo);
+  border: 2px dashed var(--oat);
+  outline: 5px solid var(--indigo);
+  color: var(--oat);
+  transform: rotate(-2deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ox-afterimage-fringe {
+    transform-origin: 50% 64%;
+    animation: ox-afterimage-gust 4s ease-in-out infinite;
+  }
+}
+@keyframes ox-afterimage-gust {
+  50% { transform: skewX(-6deg); }
+}
+@media (max-aspect-ratio: 11/10), (max-width: 760px) {
+  .ox-afterimage-throw {
+    grid-template-columns: 1fr;
+    width: 100%;
+    padding: 80px 0 150px;
+    gap: 5vh;
+    justify-items: center;
+  }
+  .ox-afterimage-throw h1 {
+    font-size: 14vw;
+    transform: scaleY(1.48);
+  }
+  .ox-afterimage-yak {
+    width: 99%;
+    max-width: none;
+    height: auto;
+    transform: scaleY(1.21);
+  }
+  .ox-afterimage-throw p {
+    text-align: center;
+    font-size: clamp(18px, 4vw, 24px);
+  }
+}

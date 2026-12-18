@@ -1,0 +1,99 @@
+.th-ox-afterimage-garden {
+  --lead: #120f29;
+  --night: #201d42;
+  --amber: #ffce81;
+  --pearl: #fff3da;
+  --lilac: #e3d6fd;
+  min-height: 100vh;
+  height: max(100vh, 590px);
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  color: var(--pearl);
+  background: radial-gradient(ellipse at 29% 42%, #34295a, var(--night) 53%, var(--lead));
+  font-family: Manrope, sans-serif;
+}
+.th-ox-afterimage-garden ::selection {
+  color: var(--lead);
+  background: var(--amber);
+}
+.ox-afterimage-patina, .ox-afterimage-glass {
+  width: 68%;
+  height: auto;
+  position: absolute;
+  right: -1%;
+  bottom: 0;
+  mask-image: linear-gradient(90deg, transparent, black 9%), linear-gradient(transparent, black 6%);
+  mask-composite: intersect;
+}
+.ox-afterimage-patina {
+  width: 100%;
+  height: 100%;
+  right: 0;
+  opacity: .33;
+  mask-image: linear-gradient(90deg, transparent, black 40%);
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+.ox-afterimage-nocturne {
+  position: absolute;
+  width: 36%;
+  top: 48%;
+  left: 1.5%;
+  transform: translateY(-50%);
+  text-align: center;
+}
+.ox-afterimage-nocturne svg {
+  margin: 0 auto 2vh;
+  width: 55%;
+  fill: var(--amber);
+}
+.ox-afterimage-nocturne h1 {
+  font: 400 min(11vw, 18vh)/.79 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: -.075em;
+}
+.ox-afterimage-nocturne i {
+  display: block;
+  color: var(--amber);
+}
+.ox-afterimage-nocturne p {
+  margin: 6vh auto;
+  font-size: clamp(16px, 1.3vw, 26px);
+  line-height: 1.65;
+  color: var(--lilac);
+}
+.ox-afterimage-nocturne small {
+  display: inline-block;
+  padding: .8em 1.9em;
+  color: var(--amber);
+  font-size: clamp(10px, .75vw, 16px);
+  letter-spacing: .16em;
+  border-block: 1px solid;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ox-afterimage-light { animation: ox-afterimage-shine 4.7s ease infinite; }
+}
+@keyframes ox-afterimage-shine {
+  50% { opacity: .21; }
+}
+@media (min-aspect-ratio: 17/10) {
+  .ox-afterimage-glass { height: 102%; }
+}
+@media (max-aspect-ratio: 6/5), (max-width: 760px) {
+  .th-ox-afterimage-garden { height: max(100vh, 745px); }
+  .ox-afterimage-glass {
+    width: 100%;
+    height: 57%;
+    right: 0;
+    top: 23%;
+    mask-composite: add;
+    mask-image: linear-gradient(transparent 8%, black 21%, black 76%, transparent 92%);
+  }
+  .ox-afterimage-nocturne { width: 100%; left: 0; transform: none; top: 4%; }
+  .ox-afterimage-nocturne h1 { font-size: min(16vw, 12vh); }
+  .ox-afterimage-nocturne i { display: inline; }
+  .ox-afterimage-nocturne svg { width: 34%; }
+  .ox-afterimage-nocturne p { margin: 2.6vh auto; font-size: 15px; line-height: 1.4; }
+  .ox-afterimage-nocturne small { background: var(--night); position: absolute; top: max(72vh, 532px); left: 50%; transform: translateX(-50%); white-space: nowrap; }
+}

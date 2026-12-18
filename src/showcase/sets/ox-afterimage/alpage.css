@@ -1,0 +1,110 @@
+.th-ox-afterimage-alpage {
+  --sky: #69bce9;
+  --mist: #fffada;
+  --alpine: #0c3951;
+  --red: #d82c24;
+  min-height: 100vh;
+  height: max(100vh, 590px);
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  background: linear-gradient(var(--sky), #bce7ee 36%, var(--mist) 61%);
+  color: var(--alpine);
+  font-family: 'DM Sans', sans-serif;
+}
+.th-ox-afterimage-alpage ::selection {
+  color: var(--mist);
+  background: var(--alpine);
+}
+.ox-afterimage-valley, .ox-afterimage-simmental, .ox-afterimage-mist {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 62%;
+  max-width: none;
+}
+.ox-afterimage-simmental {
+  right: -1%;
+  width: 59%;
+  overflow: visible;
+  height: auto;
+  max-height: 98%;
+}
+.ox-afterimage-mist {
+  height: 100%;
+  opacity: .31;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+.ox-afterimage-tour {
+  position: absolute;
+  top: 7%;
+  left: 6%;
+}
+.ox-afterimage-tour div, .ox-afterimage-imprint {
+  display: flex;
+  align-items: center;
+  font-size: clamp(13px, 1.15vw, 23px);
+  font-weight: 700;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  gap: 1em;
+}
+.ox-afterimage-tour i {
+  display: inline-block;
+  background: linear-gradient(white,white) center / 61% 19% no-repeat,
+    linear-gradient(white,white) center / 19% 61% no-repeat, var(--red);
+  width: 2em;
+  height: 2em;
+}
+.ox-afterimage-tour h1 {
+  font: 400 clamp(100px, min(13.6vw, 21vh), 260px)/1 'DM Serif Display', Georgia, serif;
+  margin: .02em 0 .16em -.04em;
+  letter-spacing: -.063em;
+}
+.ox-afterimage-tour p {
+  font-size: clamp(16px, min(1.45vw, 2.45vh), 26px);
+  font-weight: 500;
+  width: min(20em, 37vw);
+  text-wrap: balance;
+  line-height: 1.42;
+}
+.ox-afterimage-imprint {
+  position: absolute;
+  bottom: 3%;
+  left: 2%;
+  font-size: clamp(10px, .82vw, 16px);
+  color: var(--mist);
+  letter-spacing: .16em;
+  background: #134d44;
+  padding: .5em 1em;
+}
+.ox-afterimage-swifts {
+  position: absolute;
+  width: 10%;
+  top: 3%;
+  left: 36%;
+  fill: var(--alpine);
+}
+@media (min-aspect-ratio: 17/10) {
+  .ox-afterimage-simmental { width: 61%; height: 96%; }
+}
+@media (min-aspect-ratio: 13/10) and (max-width: 1030px) {
+  .ox-afterimage-imprint { bottom: 13%; }
+}
+@media (max-aspect-ratio: 13/10), (max-width: 760px) {
+  .ox-afterimage-tour { top: 5%; }
+  .ox-afterimage-tour h1 { font-size: clamp(85px, 22vw, 15vh); }
+  .ox-afterimage-tour p { width: min(81vw, 24em); font-size: clamp(15px, 2.4vw, 20px); }
+  .ox-afterimage-swifts { left: 76%; width: 19%; top: 6%; }
+  .ox-afterimage-simmental { right: -12%; width: 104%; max-height: 68%; }
+  .ox-afterimage-valley { width: 175%; height: 56%; }
+  .ox-afterimage-imprint { top: 2%; bottom: auto; right: 3%; left: auto; writing-mode: vertical-rl; color: var(--alpine); background: none; padding: 0; }
+}
+@media (max-width: 550px) {
+  .th-ox-afterimage-alpage { height: max(100vh, 730px); }
+  .ox-afterimage-simmental { width: 116%; right: -21%; bottom: 16%; max-height: 56%; }
+  .ox-afterimage-valley { height: 69%; width: 201%; }
+  .ox-afterimage-swifts { top: 4%; left: 63%; }
+  .ox-afterimage-imprint { top: 4%; font-size: 9px; }
+}
