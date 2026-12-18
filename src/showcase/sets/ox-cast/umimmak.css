@@ -1,0 +1,333 @@
+.th-ox-cast-umimmak {
+  --ox-cast-um-paper: #f2ece0;
+  --ox-cast-um-ice: #c5dce4;
+  --ox-cast-um-slate: #2e495c;
+  --ox-cast-um-ink: #162a36;
+  --ox-cast-um-sun: #e85b3f;
+  --ox-cast-um-ochre: #b8924a;
+  --ox-cast-um-bone: #ede3cd;
+  --ox-cast-um-muted: #3d525f;
+}
+
+.th-ox-cast-umimmak ::selection {
+  background: #e85b3f;
+  color: #f2ece0;
+}
+
+.ox-cast-um-root {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background: var(--ox-cast-um-paper);
+  color: var(--ox-cast-um-ink);
+  font-family: 'IBM Plex Sans', sans-serif;
+  padding: clamp(16px, 2.2vw, 26px);
+  display: flex;
+  flex-direction: column;
+}
+
+.ox-cast-um-frame {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 2px solid var(--ox-cast-um-ink);
+  padding: clamp(18px, 2.6vw, 34px);
+  background: linear-gradient(180deg, #f5f0e5 0%, #ede6d6 68%, #e6decc 100%);
+  overflow: hidden;
+}
+
+.ox-cast-um-frame::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(22, 42, 54, 0.28);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ox-cast-um-paper-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0.08;
+  background-image:
+    radial-gradient(circle at 20% 28%, rgba(22, 42, 54, 0.45) 0.7px, transparent 0.9px),
+    radial-gradient(circle at 76% 62%, rgba(22, 42, 54, 0.35) 0.6px, transparent 0.85px),
+    radial-gradient(circle at 48% 82%, rgba(184, 146, 74, 0.45) 0.8px, transparent 1px);
+  background-size: 17px 17px, 23px 23px, 29px 29px;
+}
+
+.ox-cast-um-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: clamp(16px, 3vw, 40px);
+}
+
+.ox-cast-um-title-block {
+  max-width: 720px;
+}
+
+.ox-cast-um-kicker {
+  margin: 0 0 8px;
+  font-size: clamp(0.72rem, 1vw, 0.84rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ox-cast-um-muted);
+}
+
+.ox-cast-um-title {
+  margin: 0;
+  font-family: 'Schibsted Grotesk', sans-serif;
+  font-weight: 900;
+  font-size: clamp(3.3rem, 9.6vw, 7.8rem);
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+  color: var(--ox-cast-um-ink);
+}
+
+.ox-cast-um-copy {
+  max-width: 340px;
+  padding-top: 8px;
+  border-top: 3px solid var(--ox-cast-um-sun);
+}
+
+.ox-cast-um-copy p {
+  margin: 12px 0 10px;
+  font-size: clamp(0.92rem, 1.15vw, 1.02rem);
+  line-height: 1.54;
+  font-weight: 400;
+  color: var(--ox-cast-um-ink);
+}
+
+.ox-cast-um-coords {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--ox-cast-um-muted);
+}
+
+.ox-cast-um-stage {
+  position: relative;
+  z-index: 1;
+  margin: -34px -12px 0;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: clamp(260px, 46vh, 520px);
+}
+
+.ox-cast-um-svg {
+  width: min(100%, 1120px);
+  height: auto;
+  max-height: 58vh;
+  display: block;
+}
+
+.ox-cast-um-sun-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ox-cast-um-halo 6.5s ease-in-out infinite;
+}
+
+.ox-cast-um-skirt {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: ox-cast-um-sway 5.2s ease-in-out infinite;
+}
+
+.ox-cast-um-breath {
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+  animation: ox-cast-um-exhale 4.4s ease-in-out infinite;
+}
+
+.ox-cast-um-mote-a {
+  animation: ox-cast-um-drift-a 3.8s ease-in-out infinite;
+}
+
+.ox-cast-um-mote-b {
+  animation: ox-cast-um-drift-b 4.6s ease-in-out infinite;
+}
+
+.ox-cast-um-mote-c {
+  animation: ox-cast-um-drift-c 3.2s ease-in-out infinite;
+}
+
+@keyframes ox-cast-um-halo {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.14;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.25;
+  }
+}
+
+@keyframes ox-cast-um-sway {
+  0%, 100% {
+    transform: skewX(0deg) translateX(0px);
+  }
+  50% {
+    transform: skewX(-2.2deg) translateX(-5px);
+  }
+}
+
+@keyframes ox-cast-um-exhale {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(0.84);
+    opacity: 0.35;
+  }
+  45% {
+    transform: translate(16px, -6px) scale(1.12);
+    opacity: 0.92;
+  }
+  80% {
+    transform: translate(28px, -12px) scale(1.22);
+    opacity: 0.28;
+  }
+}
+
+@keyframes ox-cast-um-drift-a {
+  0%, 100% {
+    transform: translate(0px, 0px);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate(24px, 32px);
+    opacity: 0.98;
+  }
+}
+
+@keyframes ox-cast-um-drift-b {
+  0%, 100% {
+    transform: translate(0px, 0px);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate(-18px, 28px);
+    opacity: 0.45;
+  }
+}
+
+@keyframes ox-cast-um-drift-c {
+  0%, 100% {
+    transform: translate(0px, 0px);
+    opacity: 0.62;
+  }
+  50% {
+    transform: translate(32px, 18px);
+    opacity: 0.95;
+  }
+}
+
+.ox-cast-um-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 20px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1.5px solid rgba(22, 42, 54, 0.24);
+}
+
+.ox-cast-um-chop {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 12px 6px 6px;
+  background: var(--ox-cast-um-ink);
+  color: var(--ox-cast-um-paper);
+}
+
+.ox-cast-um-chop-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  background: var(--ox-cast-um-sun);
+  color: #162a36;
+  font-family: 'Schibsted Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+.ox-cast-um-chop-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #162a36;
+}
+
+.ox-cast-um-sig {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--ox-cast-um-paper);
+}
+
+.ox-cast-um-colophon {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--ox-cast-um-muted);
+}
+
+@media (max-width: 760px) {
+  .ox-cast-um-root {
+    padding: 12px 12px 134px;
+  }
+
+  .ox-cast-um-frame {
+    padding: 18px 16px 20px;
+  }
+
+  .ox-cast-um-stage {
+    margin: 10px -8px 4px;
+    min-height: 0;
+    align-items: center;
+  }
+
+  .ox-cast-um-copy {
+    max-width: 100%;
+  }
+
+  .ox-cast-um-colophon {
+    display: none;
+  }
+
+  .ox-cast-um-chop {
+    max-width: 100%;
+  }
+
+  .ox-cast-um-sig {
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ox-cast-um-sun-halo,
+  .ox-cast-um-skirt,
+  .ox-cast-um-breath,
+  .ox-cast-um-mote-a,
+  .ox-cast-um-mote-b,
+  .ox-cast-um-mote-c {
+    animation: none;
+  }
+}

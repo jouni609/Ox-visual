@@ -1,0 +1,276 @@
+.th-ox-cast-delft {
+  --ox-cast-dl-wall: #ebe6db;
+  --ox-cast-dl-glaze: #f8f5ee;
+  --ox-cast-dl-cobalt: #103b7e;
+  --ox-cast-dl-cerulean: #2c62b0;
+  --ox-cast-dl-sky: #79a4d8;
+  --ox-cast-dl-gold: #c59a38;
+  --ox-cast-dl-kiln: #a83b28;
+  --ox-cast-dl-ink: #122a4e;
+}
+
+.th-ox-cast-delft ::selection {
+  background: #103b7e;
+  color: #f8f5ee;
+}
+
+.ox-cast-dl-root {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 72% 38%, #f4f0e7 0%, #e8e2d5 60%, #ddd6c7 100%);
+  color: var(--ox-cast-dl-ink);
+  font-family: 'Albert Sans', sans-serif;
+  display: flex;
+  align-items: center;
+  padding: clamp(24px, 4vw, 56px);
+  padding-bottom: clamp(44px, 5vw, 68px);
+}
+
+.ox-cast-dl-grid {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(260px, 0.42fr) minmax(360px, 1fr);
+  align-items: center;
+  gap: clamp(28px, 4.5vw, 64px);
+}
+
+.ox-cast-dl-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 2.8vw, 34px);
+}
+
+.ox-cast-dl-kicker {
+  margin: 0 0 10px;
+  font-size: clamp(0.74rem, 0.95vw, 0.84rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ox-cast-dl-cobalt);
+}
+
+.ox-cast-dl-title {
+  margin: 0;
+  font-family: 'IM Fell English', serif;
+  font-weight: 400;
+  font-size: clamp(3.8rem, 7.6vw, 6.4rem);
+  line-height: 0.9;
+  color: var(--ox-cast-dl-cobalt);
+}
+
+.ox-cast-dl-sub {
+  margin: 10px 0 0;
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  color: #26416b;
+}
+
+.ox-cast-dl-copy {
+  padding-top: 16px;
+  border-top: 1.5px solid rgba(16, 59, 126, 0.3);
+}
+
+.ox-cast-dl-copy p {
+  margin: 0 0 12px;
+  font-size: clamp(0.95rem, 1.15vw, 1.04rem);
+  line-height: 1.62;
+  color: var(--ox-cast-dl-ink);
+}
+
+.ox-cast-dl-tip {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ox-cast-dl-cobalt);
+}
+
+.ox-cast-dl-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--ox-cast-dl-glaze);
+  border: 1.5px solid rgba(168, 59, 40, 0.48);
+  box-shadow: 0 6px 18px rgba(18, 42, 78, 0.07);
+  width: fit-content;
+}
+
+.ox-cast-dl-kiln {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.ox-cast-dl-mark-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ox-cast-dl-mark-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--ox-cast-dl-kiln);
+}
+
+.ox-cast-dl-sig {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--ox-cast-dl-ink);
+}
+
+.ox-cast-dl-panel-wrap {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.ox-cast-dl-panel {
+  position: relative;
+  width: min(100%, 820px);
+  padding: 12px;
+  border: none;
+  border-radius: 3px;
+  background: #dfd8ca;
+  box-shadow:
+    0 24px 54px rgba(16, 40, 74, 0.18),
+    0 4px 12px rgba(16, 40, 74, 0.12),
+    inset 0 0 0 2px #c8bfae;
+  cursor: pointer;
+  overflow: hidden;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.ox-cast-dl-panel:hover {
+  transform: translateY(-2px);
+}
+
+.ox-cast-dl-panel:focus-visible {
+  outline: 3px solid var(--ox-cast-dl-cobalt);
+  outline-offset: 6px;
+}
+
+.ox-cast-dl-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 2px;
+}
+
+.ox-cast-dl-sheen-sweep {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    118deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.34) 48%,
+    rgba(255, 255, 255, 0.08) 54%,
+    transparent 64%
+  );
+  animation: ox-cast-dl-glint 6.4s ease-in-out infinite;
+}
+
+.ox-cast-dl-sheen-1 .ox-cast-dl-sheen-sweep {
+  background: linear-gradient(
+    62deg,
+    transparent 28%,
+    rgba(218, 236, 255, 0.42) 46%,
+    transparent 62%
+  );
+}
+
+.ox-cast-dl-sheen-2 .ox-cast-dl-sheen-sweep {
+  background: linear-gradient(
+    144deg,
+    transparent 36%,
+    rgba(255, 244, 214, 0.38) 50%,
+    transparent 64%
+  );
+}
+
+.ox-cast-dl-sails {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ox-cast-dl-spin 14s linear infinite;
+}
+
+.ox-cast-dl-tulips {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: ox-cast-dl-nod 4.2s ease-in-out infinite;
+}
+
+@keyframes ox-cast-dl-glint {
+  0%, 100% {
+    transform: translateX(-28%);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateX(28%);
+    opacity: 0.92;
+  }
+}
+
+@keyframes ox-cast-dl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ox-cast-dl-nod {
+  0%, 100% {
+    transform: skewX(0deg);
+  }
+  50% {
+    transform: skewX(2.4deg);
+  }
+}
+
+@media (max-width: 960px) {
+  .ox-cast-dl-root {
+    padding: 24px 18px 136px;
+    align-items: flex-start;
+  }
+
+  .ox-cast-dl-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .ox-cast-dl-panel-wrap {
+    order: 2;
+  }
+
+  .ox-cast-dl-sidebar {
+    order: 1;
+    gap: 14px;
+  }
+
+  .ox-cast-dl-sig {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ox-cast-dl-sheen-sweep,
+  .ox-cast-dl-sails,
+  .ox-cast-dl-tulips {
+    animation: none;
+  }
+}

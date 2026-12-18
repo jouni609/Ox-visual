@@ -1,0 +1,196 @@
+.th-ox-cast-lascaux {
+  --ox-cast-la-stone: #e2c598;
+  --ox-cast-la-cream: #f4e5c8;
+  --ox-cast-la-charcoal: #1d1410;
+  --ox-cast-la-ochre: #8f2d15;
+  --ox-cast-la-sienna: #c4792f;
+  --ox-cast-la-umber: #4d3020;
+}
+
+.th-ox-cast-lascaux ::selection {
+  background: #8f2d15;
+  color: #f4e5c8;
+}
+
+.ox-cast-la-root {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background: var(--ox-cast-la-stone);
+  color: var(--ox-cast-la-charcoal);
+  font-family: 'Source Sans 3', sans-serif;
+  cursor: pointer;
+}
+
+.ox-cast-la-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ox-cast-la-layout {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(16px, 2.2vw, 28px) clamp(24px, 4vw, 56px) clamp(24px, 3vw, 34px);
+}
+
+.ox-cast-la-figure {
+  margin: 0 auto;
+  width: min(100%, 1080px);
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(240px, 46vh, 470px);
+}
+
+.ox-cast-la-svg {
+  width: 100%;
+  height: auto;
+  max-height: 55vh;
+  display: block;
+}
+
+.ox-cast-la-bull {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ox-cast-la-breathe 7.2s ease-in-out infinite;
+}
+
+@keyframes ox-cast-la-breathe {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.012);
+  }
+}
+
+.ox-cast-la-editorial {
+  display: grid;
+  grid-template-columns: minmax(220px, auto) minmax(240px, 390px);
+  align-items: end;
+  gap: clamp(14px, 2.8vw, 38px);
+  max-width: 710px;
+}
+
+.ox-cast-la-heading-group {
+  grid-column: 1 / 2;
+}
+
+.ox-cast-la-kicker {
+  margin: 0 0 4px;
+  font-size: clamp(0.7rem, 0.92vw, 0.8rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #462312;
+}
+
+.ox-cast-la-title {
+  margin: 0;
+  font-family: 'Bellefair', serif;
+  font-weight: 400;
+  font-size: clamp(3.3rem, 7.6vw, 5.8rem);
+  line-height: 0.86;
+  letter-spacing: -0.015em;
+  color: var(--ox-cast-la-charcoal);
+}
+
+.ox-cast-la-latin {
+  margin: 6px 0 0;
+  font-size: clamp(0.9rem, 1.15vw, 1.02rem);
+  font-style: italic;
+  color: #462312;
+}
+
+.ox-cast-la-note {
+  grid-column: 2 / 3;
+}
+
+.ox-cast-la-note p {
+  margin: 0 0 6px;
+  font-size: clamp(0.9rem, 1.08vw, 0.98rem);
+  line-height: 1.48;
+  color: var(--ox-cast-la-charcoal);
+}
+
+.ox-cast-la-hint {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5b2010;
+}
+
+.ox-cast-la-plaque {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  padding: 8px 14px;
+  background: rgba(29, 20, 16, 0.9);
+  border-bottom: 3px solid var(--ox-cast-la-sienna);
+}
+
+.ox-cast-la-plaque-bar {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ox-cast-la-sienna);
+  flex-shrink: 0;
+}
+
+.ox-cast-la-sig {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--ox-cast-la-cream);
+}
+
+@media (max-width: 760px) {
+  .ox-cast-la-layout {
+    padding: 18px 18px 136px;
+    gap: 14px;
+  }
+
+  .ox-cast-la-figure {
+    min-height: 240px;
+  }
+
+  .ox-cast-la-editorial {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+    gap: 12px;
+  }
+
+  .ox-cast-la-heading-group,
+  .ox-cast-la-note {
+    grid-column: 1 / -1;
+  }
+
+  .ox-cast-la-plaque {
+    padding: 7px 10px;
+  }
+
+  .ox-cast-la-sig {
+    font-size: 0.64rem;
+    letter-spacing: 0.11em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ox-cast-la-bull {
+    animation: none;
+  }
+}
