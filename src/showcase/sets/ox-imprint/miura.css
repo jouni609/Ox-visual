@@ -1,0 +1,243 @@
+.th-ox-imprint-miura {
+  --ox-imprint-miura-sand: #f2b84b;
+  --ox-imprint-miura-sand-deep: #de9927;
+  --ox-imprint-miura-vermilion: #c92d1e;
+  --ox-imprint-miura-obsidian: #16141a;
+  --ox-imprint-miura-cobalt: #1f3361;
+  --ox-imprint-miura-ivory: #faf2e4;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background-color: var(--ox-imprint-miura-sand);
+  color: var(--ox-imprint-miura-ivory);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.th-ox-imprint-miura ::selection {
+  background: var(--ox-imprint-miura-obsidian);
+  color: var(--ox-imprint-miura-sand);
+}
+
+.ox-imprint-miura-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ox-imprint-miura-canopy {
+  position: absolute;
+  top: -12%;
+  left: -8%;
+  width: 72%;
+  height: 54%;
+  background: var(--ox-imprint-miura-vermilion);
+  clip-path: polygon(0 0, 100% 0, 62% 78%, 0 100%);
+  transform-origin: top left;
+  animation: ox-imprint-miura-canopy-wave 7.5s ease-in-out infinite;
+}
+
+.ox-imprint-miura-sand-ring {
+  position: absolute;
+  right: -12%;
+  top: 8%;
+  width: 82vw;
+  height: 82vw;
+  max-width: 960px;
+  max-height: 960px;
+  border-radius: 50%;
+  border: 26px solid rgba(250, 242, 228, 0.34);
+  opacity: 0.72;
+}
+
+.ox-imprint-miura-shadow-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36%;
+  background: var(--ox-imprint-miura-cobalt);
+  clip-path: polygon(0 28%, 68% 12%, 100% 44%, 100% 100%, 0 100%);
+}
+
+.ox-imprint-miura-stage {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: clamp(20px, 3vw, 38px) clamp(20px, 3.8vw, 52px) 138px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  box-sizing: border-box;
+}
+
+.ox-imprint-miura-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.ox-imprint-miura-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ox-imprint-miura-kicker {
+  margin: 0;
+  font-size: clamp(0.72rem, 1vw, 0.85rem);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ox-imprint-miura-ivory);
+}
+
+.ox-imprint-miura-title {
+  margin: 0;
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-size: clamp(4.2rem, 10.2vw, 8.6rem);
+  font-weight: 900;
+  line-height: 0.84;
+  letter-spacing: 0.04em;
+  color: var(--ox-imprint-miura-ivory);
+  text-shadow: 6px 6px 0 var(--ox-imprint-miura-obsidian);
+}
+
+.ox-imprint-miura-stamp {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 10px 14px;
+  background: var(--ox-imprint-miura-ivory);
+  color: var(--ox-imprint-miura-obsidian);
+  border: 3px solid var(--ox-imprint-miura-obsidian);
+  box-shadow: 5px 5px 0 var(--ox-imprint-miura-cobalt);
+  transform: rotate(2deg);
+  flex-shrink: 0;
+}
+
+.ox-imprint-miura-stamp-top {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--ox-imprint-miura-vermilion);
+}
+
+.ox-imprint-miura-stamp-main {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ox-imprint-miura-obsidian);
+}
+
+.ox-imprint-miura-arena {
+  margin: -22px 0 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ox-imprint-miura-svg {
+  width: 100%;
+  max-width: 1020px;
+  max-height: 57vh;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.ox-imprint-miura-bull {
+  transform-origin: 540px 410px;
+  animation: ox-imprint-miura-charge 4.2s ease-in-out infinite;
+}
+
+.ox-imprint-miura-tail {
+  transform-origin: 836px 264px;
+  animation: ox-imprint-miura-tail-whip 3.6s ease-in-out infinite;
+}
+
+.ox-imprint-miura-footer {
+  max-width: 46ch;
+  padding: 6px 0 6px 18px;
+  border-left: 5px solid var(--ox-imprint-miura-sand);
+}
+
+.ox-imprint-miura-copy {
+  margin: 0;
+  font-size: clamp(0.92rem, 1.15vw, 1.04rem);
+  line-height: 1.58;
+  color: var(--ox-imprint-miura-ivory);
+}
+
+@keyframes ox-imprint-miura-canopy-wave {
+  0%,
+  100% {
+    transform: skewY(0deg);
+  }
+  50% {
+    transform: skewY(-1.4deg);
+  }
+}
+
+@keyframes ox-imprint-miura-charge {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(-5px, -3px) rotate(-0.6deg);
+  }
+}
+
+@keyframes ox-imprint-miura-tail-whip {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-6deg);
+  }
+}
+
+@media (max-width: 720px) {
+  .ox-imprint-miura-stage {
+    padding: 18px 16px 136px;
+    gap: 14px;
+  }
+
+  .ox-imprint-miura-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ox-imprint-miura-stamp {
+    align-items: flex-start;
+    transform: rotate(0deg);
+  }
+
+  .ox-imprint-miura-arena {
+    margin: 0;
+  }
+
+  .ox-imprint-miura-svg {
+    max-height: none;
+  }
+
+  .ox-imprint-miura-footer {
+    background: rgba(31, 51, 97, 0.92);
+    padding: 12px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ox-imprint-miura-canopy,
+  .ox-imprint-miura-bull,
+  .ox-imprint-miura-tail {
+    animation: none;
+  }
+}
