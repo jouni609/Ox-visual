@@ -1,0 +1,125 @@
+.th-ox-echo-europa {
+  --clay: #d98155;
+  --char: #211914;
+  --slip: #fff0c8;
+  --ochre: #a44127;
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: Spectral, serif;
+  isolation: isolate;
+  color: var(--char);
+  background: var(--char);
+}
+
+.th-ox-echo-europa ::selection {
+  color: var(--clay);
+  background: var(--char);
+}
+
+.ox-echo-krater {
+  position: relative;
+  height: max(100vh, 55vw, 680px);
+  overflow: hidden;
+  background: linear-gradient(90deg, #82341466, transparent 20% 81%, #74271477), radial-gradient(ellipse at 42% 52%, #efac71, var(--clay) 70%, #b45734);
+}
+
+.ox-echo-meander {
+  position: absolute;
+  height: 65px;
+  padding-block: 8px;
+  border-bottom: 4px double var(--clay);
+  background: var(--char);
+  box-shadow: 0 5px var(--char);
+}
+
+.ox-echo-myth {
+  position: absolute;
+  left: 5.3%;
+  top: 16%;
+  width: 37%;
+  z-index: 1;
+}
+
+.ox-echo-myth h1 {
+  margin-left: -.048em;
+  font: 400 clamp(70px, 8.7vw, 230px)/1 Marcellus, Georgia, serif;
+  text-transform: uppercase;
+  letter-spacing: -.042em;
+}
+
+.ox-echo-myth p {
+  margin-top: .9em;
+  width: 83%;
+  font-size: clamp(17px, 1.55vw, 32px);
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+.ox-echo-amphora {
+  position: absolute;
+  width: 100%;
+  bottom: 0;
+  height: 100%;
+}
+
+.ox-echo-tide {
+  position: absolute;
+  width: 100%;
+  bottom: 0;
+  height: 19%;
+  overflow: visible;
+  background: linear-gradient(transparent 60%, var(--char) 60%);
+}
+
+.ox-echo-swell { animation: ox-echo-crossing 5s linear infinite; }
+
+@keyframes ox-echo-crossing {
+  to { transform: translateX(-120px); }
+}
+
+.ox-echo-inscription {
+  position: absolute;
+  bottom: 2.4%;
+  left: 5.3%;
+  display: flex;
+  gap: 1.5em;
+  align-items: center;
+  font: 400 clamp(12px, 1vw, 24px)/1 Marcellus, serif;
+  letter-spacing: .18em;
+  color: var(--slip);
+}
+
+.ox-echo-kiln {
+  position: absolute;
+  inset: 0;
+  opacity: .43;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+}
+
+@media (max-width: 1010px) and (min-aspect-ratio: 6/5) {
+  .ox-echo-inscription { font-size: 11px; gap: .8em; letter-spacing: .08em; }
+}
+
+@media (max-aspect-ratio: 6/5), (max-width: 930px) {
+  .ox-echo-krater { height: max(100svh, 92vw, 780px); }
+  .ox-echo-myth { width: 85%; top: 12%; }
+  .ox-echo-myth h1 { font-size: 12vw; }
+  .ox-echo-myth p { width: 75%; font-size: clamp(17px, 2.3vw, 24px); margin-top: .5em; }
+  .ox-echo-amphora { bottom: 13%; height: 59%; }
+  .ox-echo-krater::after { content: ''; position: absolute; inset: 86% 0 0; background-color: var(--char); }
+  .ox-echo-tide { height: 12%; bottom: 13%; }
+  .ox-echo-inscription { bottom: max(11%, 100px); z-index: 1; }
+}
+
+@media (max-width: 716px) {
+  .ox-echo-krater { height: max(100svh, 65vw + 488px); }
+  .ox-echo-myth { top: 12%; left: 0; width: 100%; text-align: center; }
+  .ox-echo-myth h1 { font-size: min(21vw, 115px); }
+  .ox-echo-myth p { margin: 1.1em auto 0; width: min(84%, 38ch); text-wrap: balance; }
+  .ox-echo-amphora { bottom: 201px; height: calc(100% - 512px); max-width: none; width: 111%; left: -5.5%; }
+  .ox-echo-tide { height: 76px; bottom: 163px; width: 172%; max-width: none; }
+  .ox-echo-krater::after { inset: auto 0 0; height: 194px; }
+  .ox-echo-inscription { left: 0; right: 0; justify-content: center; bottom: 153px; font-size: 11px; }
+}

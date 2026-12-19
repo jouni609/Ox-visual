@@ -1,0 +1,150 @@
+.th-ox-echo-buttercup {
+  --ink: #113b72;
+  --sky: #97d7ef;
+  --milk: #fffae5;
+  --gold: #ffbe39;
+  --toffee: #b85428;
+  --leaf: #378563;
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: 'Nunito Sans', sans-serif;
+  isolation: isolate;
+  color: var(--ink);
+  background-color: var(--sky);
+  background-image: linear-gradient(90deg, #fff8 50%, transparent 50%), linear-gradient(#fff8 50%, transparent 50%);
+  background-size: clamp(32px, 4vw, 82px) clamp(32px, 4vw, 82px);
+}
+
+.th-ox-echo-buttercup ::selection {
+  color: var(--ink);
+  background: var(--sky);
+}
+
+.ox-echo-wrapper {
+  background: var(--milk);
+  position: relative;
+  margin: 0 8%;
+  height: max(100vh, 55vw, 704px);
+  text-align: center;
+}
+
+.ox-echo-wrapper::before,
+.ox-echo-wrapper::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  width: 4.2vw;
+  background: radial-gradient(circle closest-side, var(--milk) 98%, transparent 100%) center top / 100% 4.2vw repeat-y;
+}
+
+.ox-echo-wrapper::before { left: -2vw; }
+.ox-echo-wrapper::after { right: -2vw; }
+
+.ox-echo-brand {
+  position: relative;
+  width: fit-content;
+  margin-inline: auto;
+  padding-top: clamp(28px, 4vh, 4vw);
+}
+
+.ox-echo-brand div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1em;
+  font-size: clamp(13px, 1.15vw, 30px);
+  font-weight: 800;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
+
+.ox-echo-brand div::before,
+.ox-echo-brand div::after {
+  content: '';
+  width: 3.2em;
+  height: .3em;
+  border-block: 1px solid;
+}
+
+.ox-echo-brand h1 {
+  position: relative;
+  transform: rotate(-4deg);
+  font: 400 clamp(96px, 12.1vw, 370px)/1.12 Lobster, Georgia, serif;
+  letter-spacing: -.038em;
+  -webkit-text-stroke: .047em var(--milk);
+  paint-order: stroke fill;
+  text-shadow: .027em .046em var(--gold), .033em .05em var(--ink);
+}
+
+.ox-echo-jersey {
+  position: absolute;
+  width: min(91%, 120vh);
+  top: 54.5%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-height: 52.5%;
+  overflow: visible;
+}
+
+.ox-echo-stems { transform: translate(-43px, 0) scale(1.13, 1); }
+
+.ox-echo-bouquet {
+  transform-origin: 296px 502px;
+  animation: ox-echo-wind 4.2s ease-in-out infinite alternate;
+}
+
+@keyframes ox-echo-wind {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(4deg); }
+}
+
+.ox-echo-wrappress {
+  position: absolute;
+  width: clamp(108px, 10.7vw, 220px);
+  top: 13%;
+  left: 9%;
+  transform: rotate(-15deg);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.ox-echo-wrapper p {
+  position: absolute;
+  bottom: max(103px, 12%);
+  width: min(86%, 48ch);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(17px, 1.38vw, 32px);
+  font-weight: 700;
+  line-height: 1.38;
+  text-wrap: balance;
+}
+
+@media (min-aspect-ratio: 5/3) {
+  .ox-echo-jersey { top: 53.5%; max-height: 48%; }
+  .ox-echo-brand { padding-top: 2.8vh; }
+  .ox-echo-brand h1 { font-size: 11.6vw; }
+}
+
+@media (max-aspect-ratio: 1/1), (max-width: 760px) {
+  .ox-echo-wrapper { margin-inline: 5%; height: max(100svh, 735px); }
+  .ox-echo-jersey { width: 97%; max-width: none; top: 48%; }
+  .ox-echo-brand { padding-top: 4vh; }
+  .ox-echo-brand h1 { font-size: min(17vw, 14vh); }
+  .ox-echo-wrappress { top: auto; bottom: 17%; left: 2%; width: 15vw; }
+  .ox-echo-wrapper p { bottom: 20%; width: 63%; left: 57%; }
+}
+
+@media (max-width: 570px) {
+  .ox-echo-wrapper { margin-inline: 6%; }
+  .ox-echo-brand { padding-top: 5vh; }
+  .ox-echo-brand div { font-size: 11px; gap: .75em; letter-spacing: .22em; }
+  .ox-echo-brand div::before, .ox-echo-brand div::after { width: 2.4em; }
+  .ox-echo-brand h1 { font-size: 20vw; margin-top: .16em; }
+  .ox-echo-jersey { top: 38%; width: 95%; max-height: 26%; transform: translate(-50%, -50%) scale(1.32); }
+  .ox-echo-wrapper figure { overflow: clip; position: absolute; inset: 0 -4vw; z-index: 1; pointer-events: none; }
+  .ox-echo-stems { transform: translate(146px, 123px) scale(.71); }
+  .ox-echo-wrapper p { bottom: auto; top: 57%; width: 88%; font-size: 16px; left: 50%; }
+  .ox-echo-wrappress { width: 120px; left: calc(50% - 60px); bottom: 16.8%; }
+}

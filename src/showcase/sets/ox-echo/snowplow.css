@@ -1,0 +1,129 @@
+.th-ox-echo-snowplow {
+  --snow: #f3f5ef;
+  --mist: #bed8e3;
+  --indigo: #202945;
+  --plum: #6c455f;
+  --seal: #ab3b36;
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: 'Source Sans 3', sans-serif;
+  isolation: isolate;
+  background: var(--snow);
+  color: var(--indigo);
+}
+
+.th-ox-echo-snowplow ::selection {
+  color: var(--snow);
+  background: var(--mist);
+}
+
+.ox-echo-print {
+  position: relative;
+  height: max(100vh, 55vw, 695px);
+  overflow: hidden;
+  background: radial-gradient(circle at 42.6% 27.5%, #ec896d 6.4vw, transparent 6.5vw), linear-gradient(#829fbd, #cadce0 18%, #ffe4cf 47%);
+  border: clamp(8px, 1.25vw, 35px) solid var(--snow);
+}
+
+.ox-echo-distance,
+.ox-echo-bison,
+.ox-echo-flakes,
+.ox-echo-washi {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+}
+
+.ox-echo-bison {
+  top: auto;
+  height: auto;
+  bottom: -2%;
+}
+
+.ox-echo-washi {
+  mix-blend-mode: multiply;
+  opacity: .23;
+}
+
+.ox-echo-winter {
+  position: absolute;
+  top: 5.5%;
+  right: 9%;
+  width: 41%;
+  text-align: right;
+}
+
+.ox-echo-winter h1 {
+  font: italic 500 clamp(62px, 8.9vw, 240px)/1.07 'Bodoni Moda', Georgia, serif;
+  letter-spacing: -.075em;
+}
+
+.ox-echo-winter p {
+  margin: 1.1em 0 0 auto;
+  width: min(94%, 39ch);
+  font-size: clamp(17px, 1.42vw, 32px);
+  line-height: 1.36;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.ox-echo-hanko {
+  position: absolute;
+  top: 7%;
+  right: 3.7%;
+  padding: .8em .38em;
+  background: var(--seal);
+  color: var(--snow);
+  writing-mode: vertical-rl;
+  line-height: 1;
+  font-size: clamp(12px, .96vw, 23px);
+  font-weight: 600;
+  letter-spacing: .13em;
+  border: 1px solid;
+  outline: 3px solid var(--seal);
+  transform: rotate(1deg);
+}
+
+.ox-echo-flakes g {
+  fill: var(--snow);
+  animation: ox-echo-fall 10s linear infinite;
+}
+
+.ox-echo-flakes g:nth-child(2) { animation-duration: 7.5s; animation-delay: -5s; }
+.ox-echo-flakes g:nth-child(3) { animation-duration: 5.5s; animation-delay: -1s; }
+
+@keyframes ox-echo-fall {
+  from { transform: translate(3%, -4%); opacity: 0; }
+  20%, 76% { opacity: .84; }
+  to { transform: translate(-5%, 22%); opacity: 0; }
+}
+
+@media (min-aspect-ratio: 5/3) {
+  .ox-echo-bison { width: 94%; left: 3%; bottom: -1%; }
+  .ox-echo-winter { top: 3%; }
+  .ox-echo-winter h1 { font-size: 8.3vw; }
+  .ox-echo-winter p { margin-top: .8em; }
+}
+
+@media (max-aspect-ratio: 7/5), (max-width: 930px) {
+  .ox-echo-print { height: max(100svh, 750px); }
+  .ox-echo-winter { top: 6%; width: 52%; right: 10%; }
+  .ox-echo-winter h1 { font-size: 10vw; }
+  .ox-echo-bison { width: 120%; left: -13%; bottom: 3%; }
+  .ox-echo-distance { width: 120%; left: -20%; }
+}
+
+@media (max-aspect-ratio: 4/5), (max-width: 640px) {
+  .ox-echo-distance { height: 78%; width: 162%; left: -47%; top: auto; }
+  .ox-echo-print { background: radial-gradient(circle at 28% 42%, #ec896d 11vw, transparent 11.2vw), linear-gradient(#c0d7e5, #b3cde0 27%, #ffe4cf 58%); }
+  .ox-echo-bough { transform: translate(-78px, 84px) scale(1, .7); }
+  .ox-echo-winter { top: 4%; left: 5%; width: 80%; text-align: left; }
+  .ox-echo-winter h1 { font-size: 16vw; }
+  .ox-echo-winter p { margin: .7em 0 0; font-size: clamp(16px, 3.9vw, 21px); width: 98%; }
+  .ox-echo-hanko { top: 5.2%; right: 5.5%; font-size: 10px; }
+  .ox-echo-bison { width: 135%; left: -21%; bottom: 13%; }
+}
