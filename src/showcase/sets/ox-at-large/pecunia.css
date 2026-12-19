@@ -1,0 +1,242 @@
+.th-ox-at-large-pecunia {
+  --ox-at-large-paper: #e6ecdf;
+  --ox-at-large-ink: #123f33;
+  --ox-at-large-mid: #3c7a64;
+  --ox-at-large-rose: #c0667a;
+  --ox-at-large-h: max(100vh, 640px);
+  --ox-at-large-k: min(100vw / 1440, var(--ox-at-large-h) / 900, (var(--ox-at-large-h) - 90px) / 810);
+  min-height: 100vh;
+  min-height: var(--ox-at-large-h);
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: clip;
+  background: var(--ox-at-large-paper);
+  color: var(--ox-at-large-ink);
+  font-family: 'Old Standard TT', Georgia, serif;
+  isolation: isolate;
+}
+
+.th-ox-at-large-pecunia ::selection {
+  background: var(--ox-at-large-ink);
+  color: var(--ox-at-large-paper);
+}
+
+.ox-at-large-pecunia-ground {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.34;
+}
+
+.ox-at-large-pecunia-scene {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(650 * var(--ox-at-large-k));
+  overflow: hidden;
+}
+
+.ox-at-large-pecunia-medallion,
+.ox-at-large-pecunia-bull {
+  position: absolute;
+  max-width: none;
+  overflow: visible;
+}
+
+.ox-at-large-pecunia-medallion {
+  left: calc(50% + 142 * var(--ox-at-large-k));
+  top: calc(300 * var(--ox-at-large-k));
+  width: calc(1040 * var(--ox-at-large-k));
+  margin: calc(-520 * var(--ox-at-large-k)) 0 0 calc(-520 * var(--ox-at-large-k));
+}
+
+.ox-at-large-pecunia-bull {
+  left: calc(50% - 374 * var(--ox-at-large-k));
+  top: calc(-72 * var(--ox-at-large-k));
+  width: calc(1200 * var(--ox-at-large-k));
+}
+
+.ox-at-large-pecunia-ink { fill: var(--ox-at-large-ink); }
+.ox-at-large-pecunia-paper { fill: var(--ox-at-large-paper); }
+
+.ox-at-large-pecunia-hair,
+.ox-at-large-pecunia-edge,
+.ox-at-large-pecunia-fold,
+.ox-at-large-pecunia-rim,
+.ox-at-large-pecunia-lace-green,
+.ox-at-large-pecunia-lace-rose,
+.ox-at-large-pecunia-lace-paper,
+.ox-at-large-pecunia-lace-ground {
+  fill: none;
+  stroke: var(--ox-at-large-ink);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.ox-at-large-pecunia-hair { stroke-width: 2; }
+.ox-at-large-pecunia-edge { stroke-width: 4.4; }
+.ox-at-large-pecunia-fold { stroke-width: 5; }
+.ox-at-large-pecunia-rim { stroke-width: 3; }
+.ox-at-large-pecunia-lace-green { stroke: var(--ox-at-large-mid); stroke-width: 0.9; }
+.ox-at-large-pecunia-lace-rose { stroke: var(--ox-at-large-rose); stroke-width: 0.8; }
+.ox-at-large-pecunia-lace-paper { stroke: var(--ox-at-large-paper); stroke-width: 0.8; }
+.ox-at-large-pecunia-lace-ground { stroke: var(--ox-at-large-rose); stroke-width: 0.6; }
+
+.ox-at-large-pecunia-spin { animation: ox-at-large-pecunia-turn 150s linear infinite; }
+.ox-at-large-pecunia-spin-back { animation: ox-at-large-pecunia-turn 110s linear infinite reverse; }
+
+.ox-at-large-pecunia-blink {
+  opacity: 0;
+  animation: ox-at-large-pecunia-blink 6.4s linear infinite;
+}
+
+.ox-at-large-pecunia-counter {
+  position: absolute;
+  left: calc(50% - 664 * var(--ox-at-large-k));
+  top: calc(40 * var(--ox-at-large-k));
+  width: calc(300 * var(--ox-at-large-k));
+}
+
+.ox-at-large-pecunia-rosette {
+  width: 100%;
+  overflow: visible;
+}
+
+.ox-at-large-pecunia-counter p {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: var(--ox-at-large-paper);
+  font-size: calc(17 * var(--ox-at-large-k));
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.ox-at-large-pecunia-counter b {
+  font-family: 'Diplomata SC', serif;
+  font-weight: 400;
+  font-size: calc(58 * var(--ox-at-large-k));
+  letter-spacing: 0;
+}
+
+.ox-at-large-pecunia-copy {
+  position: absolute;
+  left: calc(50% - 664 * var(--ox-at-large-k));
+  top: calc(376 * var(--ox-at-large-k));
+  width: calc(272 * var(--ox-at-large-k));
+  font-size: max(12.5px, calc(17 * var(--ox-at-large-k)));
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+.ox-at-large-pecunia-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(644 * var(--ox-at-large-k));
+  height: calc(162 * var(--ox-at-large-k));
+  background: var(--ox-at-large-paper);
+  border-block: calc(6 * var(--ox-at-large-k)) double var(--ox-at-large-ink);
+  display: grid;
+  place-items: center;
+}
+
+.ox-at-large-pecunia-title {
+  font-family: 'Diplomata SC', 'Bodoni MT', serif;
+  font-weight: 400;
+  font-size: calc(158 * var(--ox-at-large-k));
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.ox-at-large-pecunia-imprint {
+  position: absolute;
+  left: calc(50% - 664 * var(--ox-at-large-k));
+  top: calc(832 * var(--ox-at-large-k));
+  font-size: max(11.5px, calc(14 * var(--ox-at-large-k)));
+  letter-spacing: 0.22em;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .th-ox-at-large-pecunia {
+    --ox-at-large-m: min(1vw, 0.465vh);
+    --ox-at-large-k: calc(var(--ox-at-large-m) * 0.1486);
+    min-height: max(100vh, calc(182 * var(--ox-at-large-m) + 126px));
+  }
+
+  .ox-at-large-pecunia-medallion {
+    left: calc(50% + 16 * var(--ox-at-large-k));
+  }
+
+  .ox-at-large-pecunia-bull {
+    left: calc(50% - 500 * var(--ox-at-large-k));
+  }
+
+  .ox-at-large-pecunia-band {
+    height: calc(25 * var(--ox-at-large-m));
+  }
+
+  .ox-at-large-pecunia-title {
+    font-size: calc(11.2 * var(--ox-at-large-m));
+    transform: scaleY(1.8);
+  }
+
+  .ox-at-large-pecunia-copy,
+  .ox-at-large-pecunia-counter,
+  .ox-at-large-pecunia-imprint {
+    left: calc(50% - 45 * var(--ox-at-large-m));
+  }
+
+  .ox-at-large-pecunia-copy {
+    top: calc(125.5 * var(--ox-at-large-m));
+    width: calc(90 * var(--ox-at-large-m));
+    font-size: calc(4 * var(--ox-at-large-m));
+    line-height: 1.36;
+  }
+
+  .ox-at-large-pecunia-counter {
+    top: calc(153 * var(--ox-at-large-m));
+    width: calc(29 * var(--ox-at-large-m));
+  }
+
+  .ox-at-large-pecunia-counter p {
+    font-size: calc(2.6 * var(--ox-at-large-m));
+    letter-spacing: 0.06em;
+  }
+
+  .ox-at-large-pecunia-counter b {
+    font-size: calc(6 * var(--ox-at-large-m));
+  }
+
+  .ox-at-large-pecunia-imprint {
+    top: calc(162 * var(--ox-at-large-m));
+    margin-left: calc(34 * var(--ox-at-large-m));
+    width: calc(56 * var(--ox-at-large-m));
+    font-size: calc(3.4 * var(--ox-at-large-m));
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+  }
+}
+
+@keyframes ox-at-large-pecunia-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ox-at-large-pecunia-blink {
+  0%,
+  93%,
+  97.5%,
+  100% {
+    opacity: 0;
+  }
+
+  94%,
+  96.5% {
+    opacity: 1;
+  }
+}

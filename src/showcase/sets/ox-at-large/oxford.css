@@ -1,0 +1,243 @@
+.th-ox-at-large-oxford {
+  --ox-at-large-argent: #f3f1ea;
+  --ox-at-large-diaper: #e6e3d8;
+  --ox-at-large-gules: #c3122b;
+  --ox-at-large-or: #e3a31b;
+  --ox-at-large-old-gold: #8f5c08;
+  --ox-at-large-azure: #1b4f9c;
+  --ox-at-large-sable: #17120f;
+  --ox-at-large-h: max(100vh, 640px);
+  --ox-at-large-k: min(100vw / 1440, var(--ox-at-large-h) / 900, (var(--ox-at-large-h) - 90px) / 810);
+  --ox-at-large-u: calc(14.4 * var(--ox-at-large-k));
+  --ox-at-large-ford: calc(100% - 207 * var(--ox-at-large-k) - max(0px, 90px - 90 * var(--ox-at-large-k)));
+  min-height: 100vh;
+  min-height: var(--ox-at-large-h);
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: clip;
+  background: var(--ox-at-large-argent);
+  color: var(--ox-at-large-sable);
+  font-family: 'Alegreya', Georgia, serif;
+  isolation: isolate;
+}
+
+.th-ox-at-large-oxford ::selection {
+  background: var(--ox-at-large-gules);
+  color: var(--ox-at-large-argent);
+}
+
+.ox-at-large-oxford-diaper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.ox-at-large-oxford-damask {
+  fill: var(--ox-at-large-diaper);
+}
+
+.ox-at-large-oxford-vein {
+  stroke: var(--ox-at-large-argent);
+  stroke-width: 1.6;
+  fill: none;
+}
+
+.ox-at-large-oxford-gules {
+  fill: var(--ox-at-large-gules);
+}
+
+.ox-at-large-oxford-or {
+  fill: var(--ox-at-large-or);
+  stroke: var(--ox-at-large-old-gold);
+  stroke-width: 7;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.ox-at-large-oxford-void {
+  fill: none;
+  stroke: var(--ox-at-large-argent);
+  stroke-width: 18;
+  stroke-linejoin: round;
+}
+
+.ox-at-large-oxford-azure {
+  fill: var(--ox-at-large-azure);
+}
+
+.ox-at-large-oxford-argent {
+  fill: var(--ox-at-large-argent);
+}
+
+.ox-at-large-oxford-sable {
+  fill: var(--ox-at-large-sable);
+}
+
+.ox-at-large-oxford-voided {
+  stroke: var(--ox-at-large-argent);
+  stroke-width: 10;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.ox-at-large-oxford-tail {
+  transform-box: fill-box;
+  transform-origin: 52% 92%;
+  animation: ox-at-large-oxford-sway 5.2s ease-in-out infinite;
+}
+
+.ox-at-large-oxford-title {
+  position: absolute;
+  top: calc(var(--ox-at-large-ford) - 48.4 * var(--ox-at-large-u));
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'UnifrakturCook', 'Old English Text MT', serif;
+  font-weight: 700;
+  font-size: calc(29 * var(--ox-at-large-u));
+  line-height: 0.86;
+  white-space: nowrap;
+}
+
+.ox-at-large-oxford-ox {
+  position: absolute;
+  left: calc(50% + 0.9 * var(--ox-at-large-u));
+  top: calc(var(--ox-at-large-ford) - 38.6 * var(--ox-at-large-u));
+  transform: translateX(-50%);
+  width: calc(52 * var(--ox-at-large-u));
+  max-width: none;
+  overflow: visible;
+}
+
+.ox-at-large-oxford-water {
+  position: absolute;
+  left: 0;
+  top: calc(var(--ox-at-large-ford) - 40px);
+  width: 100%;
+  height: calc(100% - var(--ox-at-large-ford) + 40px);
+}
+
+.ox-at-large-oxford-blazon,
+.ox-at-large-oxford-plain {
+  position: absolute;
+  top: calc(var(--ox-at-large-ford) - 22 * var(--ox-at-large-u));
+  width: calc(17 * var(--ox-at-large-u));
+}
+
+.ox-at-large-oxford-blazon {
+  left: calc(50% - 46 * var(--ox-at-large-u));
+  font-style: italic;
+  font-size: max(15px, 1.6 * var(--ox-at-large-u));
+  line-height: 1.3;
+}
+
+.ox-at-large-oxford-plain {
+  left: calc(50% + 30.5 * var(--ox-at-large-u));
+  font-size: max(13.5px, 1.18 * var(--ox-at-large-u));
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.ox-at-large-oxford-motto {
+  position: absolute;
+  left: clamp(34px, 4.6vw, 100px);
+  bottom: 34px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.09em;
+  line-height: 1;
+}
+
+.ox-at-large-oxford-motto span {
+  position: relative;
+  z-index: 1;
+  display: block;
+  padding: 0.85em 1.7em;
+  background: var(--ox-at-large-argent);
+  box-shadow: 0 0 0 2px var(--ox-at-large-sable);
+}
+
+.ox-at-large-oxford-motto::before,
+.ox-at-large-oxford-motto::after {
+  content: '';
+  position: absolute;
+  top: 11px;
+  width: 46px;
+  height: 100%;
+  background: var(--ox-at-large-or);
+  box-shadow: inset 0 0 0 2px var(--ox-at-large-sable);
+}
+
+.ox-at-large-oxford-motto::before {
+  left: -28px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 34% 50%);
+}
+
+.ox-at-large-oxford-motto::after {
+  right: -28px;
+  clip-path: polygon(0 0, 100% 0, 66% 50%, 100% 100%, 0 100%);
+}
+
+@media (max-width: 1199px) and (min-aspect-ratio: 1/1) {
+  .ox-at-large-oxford-motto {
+    bottom: 104px;
+  }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .th-ox-at-large-oxford {
+    --ox-at-large-m: min(1vw, 0.465vh);
+    --ox-at-large-ford: calc(153 * var(--ox-at-large-m));
+    min-height: max(100vh, calc(183 * var(--ox-at-large-m) + 126px));
+  }
+
+  .ox-at-large-oxford-title {
+    top: calc(5 * var(--ox-at-large-m));
+    font-size: calc(34 * var(--ox-at-large-m));
+  }
+
+  .ox-at-large-oxford-ox {
+    left: 50%;
+    width: calc(97 * var(--ox-at-large-m));
+    top: calc(var(--ox-at-large-ford) - 71.9 * var(--ox-at-large-m));
+  }
+
+  .ox-at-large-oxford-blazon,
+  .ox-at-large-oxford-plain {
+    left: calc(50% - 44.6 * var(--ox-at-large-m));
+    width: calc(89.2 * var(--ox-at-large-m));
+  }
+
+  .ox-at-large-oxford-blazon {
+    top: calc(42 * var(--ox-at-large-m));
+    font-size: calc(4.3 * var(--ox-at-large-m));
+  }
+
+  .ox-at-large-oxford-plain {
+    top: calc(56 * var(--ox-at-large-m));
+    font-size: calc(3.95 * var(--ox-at-large-m));
+    line-height: 1.38;
+  }
+
+  .ox-at-large-oxford-motto {
+    left: 50%;
+    top: calc(170 * var(--ox-at-large-m));
+    bottom: auto;
+    transform: translateX(-50%);
+    width: max-content;
+    font-size: calc(3.2 * var(--ox-at-large-m));
+    letter-spacing: 0.05em;
+  }
+}
+
+@keyframes ox-at-large-oxford-sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+
+  50% {
+    transform: rotate(8deg);
+  }
+}
