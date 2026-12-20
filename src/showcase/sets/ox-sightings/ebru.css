@@ -1,0 +1,85 @@
+.th-ox-sightings-ebru {
+  --ox-sightings-cream: #f3ead3;
+  --ox-sightings-indigo: #14233f;
+  --ox-sightings-madder: #7d2b23;
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  height: 100vh;
+  background: var(--ox-sightings-cream);
+  color: var(--ox-sightings-indigo);
+  font-family: 'Cormorant Upright', serif;
+}
+
+.th-ox-sightings-ebru ::selection {
+  background: var(--ox-sightings-madder);
+  color: var(--ox-sightings-cream);
+}
+
+.th-ox-sightings-ebru canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ox-sightings-eb-title {
+  position: absolute;
+  top: 3vh;
+  right: 5vw;
+  text-align: right;
+}
+
+.ox-sightings-eb-title h1 {
+  margin: 0;
+  font-family: 'Aref Ruqaa', serif;
+  font-weight: 700;
+  font-size: min(15vw, 24vh);
+  line-height: 1.05;
+  color: var(--ox-sightings-madder);
+}
+
+.ox-sightings-eb-title p {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.ox-sightings-eb-sign {
+  position: absolute;
+  left: 3vw;
+  bottom: 2.4vh;
+  margin: 0;
+  padding: 3px 12px;
+  background: var(--ox-sightings-cream);
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+  letter-spacing: 0.16em;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .ox-sightings-eb-title {
+    left: 0;
+    right: 0;
+    top: 5vh;
+    text-align: center;
+  }
+
+  .ox-sightings-eb-title h1 {
+    font-size: 26vw;
+  }
+
+  .ox-sightings-eb-title p {
+    font-size: 22px;
+  }
+
+  .ox-sightings-eb-sign {
+    left: 50%;
+    bottom: 19vh;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 12px;
+  }
+}

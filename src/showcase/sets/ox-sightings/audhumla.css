@@ -1,0 +1,193 @@
+.th-ox-sightings-audhumla {
+  --ox-sightings-ink: #070b1c;
+  --ox-sightings-bone: #f3ead6;
+  --ox-sightings-gold: #eeb55a;
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  background: var(--ox-sightings-ink);
+  color: var(--ox-sightings-bone);
+  font-family: 'Barlow Condensed', sans-serif;
+}
+
+.th-ox-sightings-audhumla ::selection {
+  background: var(--ox-sightings-gold);
+  color: var(--ox-sightings-ink);
+}
+
+.ox-sightings-au-sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ox-sightings-au-cow {
+  position: absolute;
+  top: 4vh;
+  right: 4vw;
+  height: 87vh;
+  width: 69.6vh;
+}
+
+.ox-sightings-au-type {
+  position: absolute;
+  left: 5vw;
+  top: 7vh;
+  bottom: 7vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.ox-sightings-au-source {
+  position: absolute;
+  top: 0;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--ox-sightings-gold);
+  white-space: nowrap;
+}
+
+.ox-sightings-au-type h1 {
+  margin: 0;
+  font-family: 'Prata', serif;
+  font-weight: 400;
+  font-size: min(6.6vw, 11.5vh);
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--ox-sightings-bone);
+  text-shadow: 0 6px 30px rgba(3, 6, 18, 0.7);
+}
+
+.ox-sightings-au-line {
+  margin: 14px 0 0;
+  font-size: clamp(20px, 2.1vw, 32px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.06em;
+}
+
+.ox-sightings-au-bill {
+  margin: 30px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  color: #b9d9e4;
+}
+
+.ox-sightings-au-head {
+  transform-box: view-box;
+  transform-origin: 800px 520px;
+  animation: ox-sightings-au-lick 5.6s ease-in-out infinite;
+}
+
+.ox-sightings-au-tongue {
+  transform-box: fill-box;
+  transform-origin: 95% 4%;
+  animation: ox-sightings-au-tongue 5.6s ease-in-out infinite;
+}
+
+.ox-sightings-au-breath {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 100% 60%;
+  animation: ox-sightings-au-breath 5.6s ease-out infinite;
+}
+
+.ox-sightings-au-open {
+  opacity: 0;
+  animation: ox-sightings-au-open 5.6s linear infinite;
+}
+
+.ox-sightings-au-shut {
+  animation: ox-sightings-au-shut 5.6s linear infinite;
+}
+
+@keyframes ox-sightings-au-lick {
+  0%, 100% { transform: rotate(0deg); }
+  45%, 62% { transform: rotate(2.2deg); }
+}
+
+@keyframes ox-sightings-au-tongue {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  28% { transform: rotate(9deg) scale(1.04, 0.96); }
+  52% { transform: rotate(-4deg) scale(0.94, 0.9); }
+}
+
+@keyframes ox-sightings-au-breath {
+  0%, 46% { opacity: 0; transform: translate(0, 0) scale(0.3); }
+  62% { opacity: 0.55; }
+  90%, 100% { opacity: 0; transform: translate(-60px, 26px) scale(1.5); }
+}
+
+@keyframes ox-sightings-au-open {
+  0%, 48% { opacity: 0; }
+  50%, 76% { opacity: 1; }
+  78%, 100% { opacity: 0; }
+}
+
+@keyframes ox-sightings-au-shut {
+  0%, 48% { opacity: 1; }
+  50%, 76% { opacity: 0; }
+  78%, 100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ox-sightings-au-head,
+  .ox-sightings-au-tongue,
+  .ox-sightings-au-breath,
+  .ox-sightings-au-open,
+  .ox-sightings-au-shut {
+    animation: none;
+  }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .ox-sightings-au-cow {
+    top: auto;
+    bottom: 19vh;
+    right: auto;
+    left: 50%;
+    width: 112vw;
+    height: 140vw;
+    max-height: 62vh;
+    transform: translateX(-50%);
+  }
+
+  .ox-sightings-au-type {
+    left: 0;
+    right: 0;
+    top: 26px;
+    bottom: auto;
+    align-items: center;
+    text-align: center;
+    justify-content: flex-start;
+  }
+
+  .ox-sightings-au-source {
+    position: static;
+    margin-bottom: 8px;
+    font-size: 14px;
+    letter-spacing: 0.24em;
+  }
+
+  .ox-sightings-au-type h1 {
+    font-size: 13vw;
+  }
+
+  .ox-sightings-au-line {
+    margin-top: 4px;
+    font-size: 18px;
+  }
+
+  .ox-sightings-au-bill {
+    margin-top: 10px;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+  }
+}
