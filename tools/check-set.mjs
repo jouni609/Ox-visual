@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, existsSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, existsSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -156,8 +156,11 @@ try {
       const { context, page, errors } = await open(design, 1440, 900)
       const first = await page.screenshot()
       const info = await inspect(page)
-      await page.waitForTimeout(1700)
-      const motion = await difference(first, await page.screenshot())
+      let motion = 0
+      for (let look = 0; look < 4 && motion < 0.05; look++) {
+        await page.waitForTimeout(1100)
+        motion = Math.max(motion, await difference(first, await page.screenshot()))
+      }
       await page.addStyleTag({ content: BLIND })
       await page.waitForTimeout(150)
       const blind = await page.screenshot()
@@ -215,6 +218,7 @@ try {
   }
   const images = (kind, width) => manifest.designs.map((d) => `<img width="${width}" src="${dataUrl(shots[d.id][kind])}">`).join('')
   await sheet('blind.png', 1904, images('blind', 934) + '<div style="width:100%"></div>' + images('blind', 360))
+  manifest.designs.forEach((d, i) => writeFileSync(join(out, `blind-${i + 1}.png`), shots[d.id].blind))
   await sheet('desktop.png', 1904, images('desktop', 934))
   await sheet('mobile.png', 1960, images('mobile', 375))
 } finally {

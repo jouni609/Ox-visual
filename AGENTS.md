@@ -11,9 +11,11 @@ When rules pull in different directions, the idea comes first, then the animal, 
 | Stage | File | What you have at the end |
 |---|---|---|
 | 1. Ideas | `PROMPT.md` | Twelve sentences, five designs chosen |
-| 2. Animal | `docs/run/2-animal.md` | Five drawn animals, no pages yet |
+| 2. Animal | `docs/run/2-animal.md` | Five animals that a stranger recognises and finds well drawn, no pages yet |
 | 3. Page | `docs/run/3-page.md` | Five finished pages, registered |
 | 4. Finish | `docs/run/4-finish.md` | The weakest page redrawn, all checks green, one commit |
+
+**Keep a note on disk.** Long runs outgrow your memory, and parts of the conversation get shortened without warning. Keep `test-results/notes.md` up to date: your five sentences word for word, the stage you are in, what is finished, what the stranger said and what comes next. Update it after every animal and every page. If you are ever unsure where you are, read the note before you do anything else.
 
 ## The idea
 
@@ -52,4 +54,10 @@ The sentence is a working tool. Never print it, or a version of it, on the page.
 - **No interface.** No sliders, forms, inputs, toolbars, tabs or stat panels. One playful touch that belongs to the picture is allowed on a page, and most pages need none.
 - **Stack:** React 18, Vite, `framer-motion`, hand-written CSS, Google Fonts. No new packages and no code comments.
 
-`node tools/check-set.mjs <set-id>` checks the technical rules for you, so spend your attention on the pictures.
+Three tools do the routine work, so spend your attention on the pictures:
+
+| Tool | What it does |
+|---|---|
+| `node tools/sketch.mjs` | Shows your draft animals large, as black shapes and at 90 px |
+| `node tools/stranger.mjs <folder or set-id>` | Shows each picture to someone who knows nothing about it: which animal, what it tells, how well it is drawn |
+| `node tools/check-set.mjs <set-id>` | Builds the set, photographs every page and checks the technical rules |

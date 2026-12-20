@@ -196,6 +196,12 @@ The runner config is `playwright.config.js`: Chromium, `baseURL` `http://localho
 
 Every run starts from [PROMPT.md](PROMPT.md), paired with the brief in [AGENTS.md](AGENTS.md). Use `PROMPT.md` as the first message in a chat, or pipe it to a CLI agent (`cat PROMPT.md`).
 
-The run has four stages: ideas, animal, page and finish. The agent opens the guides in [docs/run/](docs/run/) one at a time. `node tools/check-set.mjs <set-id>` then checks the technical rules and saves pictures of every page, with and without text, to `test-results/check/<set-id>/`. Sets are judged by [docs/gallery/RUBRIC.md](docs/gallery/RUBRIC.md).
+The run has four stages: ideas, animal, page and finish. The agent opens the guides in [docs/run/](docs/run/) one at a time and has three tools:
 
-Sets 3–8 were made with the first version of the Season 2 brief. The staged version, with the idea sentence and the shared set piece, applies from set 9 on.
+- `node tools/sketch.mjs` shows the draft animals large, as black shapes and at 90 px.
+- `node tools/stranger.mjs <folder or set-id>` shows each picture, under a neutral name, to a model that is not told the subject, and reports which animal it sees, what the picture tells and how well the animal is drawn. It uses Gemini through the `agy` command line tool.
+- `node tools/check-set.mjs <set-id>` checks the technical rules and saves pictures of every page, with and without text, to `test-results/check/<set-id>/`.
+
+Sets are judged by [docs/gallery/RUBRIC.md](docs/gallery/RUBRIC.md).
+
+Sets 3–8 were made with the first version of the Season 2 brief. The staged version, with the idea sentence and the shared set piece, applies from set 9 on. Set 9 was its first test run; the stranger and the sketch tool came after it.

@@ -8,13 +8,19 @@ Run the check. It builds the project, photographs every page and saves the pictu
 node tools/check-set.mjs <set-id>
 ```
 
-Open `blind.png`, which shows the five pages without text at full size and as thumbnails. If you can call another model that reads images, give it the file without telling it the subject, and ask which animal each picture shows and which picture is weakest. If you cannot, answer those two questions yourself, as if the pictures were someone else's work.
+Look at `blind.png`, which shows the five pages without text at full size and as thumbnails. Then show the pages to the stranger:
 
-Believe the answer. A picture that reads as a goat is a goat, whatever it was meant to be.
+```bash
+node tools/stranger.mjs <set-id>
+```
+
+It reports which animal each page shows, what the page tells, how well the animal is drawn and which drawing is weakest. Believe the answer. A picture that reads as a goat is a goat, whatever it was meant to be.
 
 ## 2. Redraw the weakest page
 
-Choose the weakest of the five and draw its animal again from the silhouette up. Adjusting the old paths does not count. Keep the new version only if it is better.
+Start with a page marked `NO`, then one marked `WEAK`. If all five are `OK`, take the one the stranger calls weakest. Draw its animal again from the outline up, in a different pose or crop. Adjusting the old paths does not count.
+
+A redraw must keep the idea. Run the check and the stranger again, and compare two things: did the drawing grade rise, and does the "tells" line still match your sentence? Keep the new version only if it is better on one and no worse on the other. Aim for four `OK` pages out of five. At least four must be seen as bovines before you hand over.
 
 Then read every word on the five pages aloud. Cut what explains, and cut what tries to be clever.
 

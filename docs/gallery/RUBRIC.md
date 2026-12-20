@@ -26,7 +26,7 @@ Four audits of history show where the v1 method broke:
 3. **Caption-blind gate**: on the same picture, name the animal in each design. The gate is judged here first. If you hide text by hand, use `-webkit-text-fill-color: transparent`; `color: transparent` also hides artwork drawn in `currentColor`.
 4. **Thumbnail test**: view the caption-blind render scaled to 25%. A figure that only resolves at full size is capped at level 2.
 5. **Gate verdict** per design on the 0–4 legibility scale below, then confirmed on the normal render.
-6. **Second reviewer**, a different model that is not told the subject and did not make the set, names the animal in each picture of `blind.png` and ranks the five. This is done for every set. Disagreements take the lower level.
+6. **Second reviewer:** run `node tools/stranger.mjs <set-id> --times 3`. It shows each picture alone, under a neutral name, to a model that is not told the subject. One answer varies from run to run, so the majority of three counts, and the middle one of the three drawing grades. A design that the majority does not see as a bovine is level 1 at most. Horns are enough for the stranger to say "bull", so a design marked `WEAK` is level 2 at most. If the set was made by the same model family as the judge, ask another model the same question.
 7. **Score** the remaining categories, apply caps, write the section.
 
 ## Per-design ox legibility scale (0–4)
