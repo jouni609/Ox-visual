@@ -1,0 +1,307 @@
+.th-ox-keepsake-unseen {
+  --unseen-bone: #eee2c6;
+  --unseen-bone-dim: #c8b58e;
+  --unseen-red: #c23a1c;
+  --unseen-ember: #e0a144;
+  --unseen-ink: #14100d;
+  position: relative;
+  overflow-x: hidden;
+  min-height: 100vh;
+  padding: clamp(22px, 3.6vw, 54px);
+  color: var(--unseen-bone);
+  font-family: 'Jost', 'Archivo', sans-serif;
+  background: radial-gradient(ellipse 92% 82% at 76% 46%, #2c1f15 0%, #19130f 54%, #0b0907 100%);
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+
+.th-ox-keepsake-unseen ::selection {
+  background: var(--unseen-red);
+  color: #fff3dc;
+}
+
+.ox-keepsake-unseen-grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+  opacity: .42;
+}
+
+.ox-keepsake-unseen-stage {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: clamp(-20px, 0.4vw, 18px);
+  width: clamp(500px, 47.5vw, 690px);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.ox-keepsake-unseen-glow,
+.ox-keepsake-unseen-oxwrap {
+  position: absolute;
+  inset: 0;
+}
+
+.ox-keepsake-unseen-glow {
+  inset: -15%;
+}
+
+.ox-keepsake-unseen-glow svg,
+.ox-keepsake-unseen-oxwrap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.ox-keepsake-unseen-head {
+  position: relative;
+  z-index: 2;
+}
+
+.ox-keepsake-unseen-kicker {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--unseen-bone-dim);
+}
+
+.ox-keepsake-unseen-year {
+  display: inline-grid;
+  place-items: center;
+  padding: 4px 8px 3px;
+  border: 1.5px solid var(--unseen-red);
+  color: var(--unseen-bone);
+  font-size: 11px;
+  letter-spacing: .2em;
+  transform: rotate(-2.5deg);
+}
+
+.ox-keepsake-unseen-title {
+  margin-top: clamp(12px, 3.2vh, 34px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: 'Germania One', 'Jost', sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: .86;
+}
+
+.ox-keepsake-unseen-l1,
+.ox-keepsake-unseen-l2,
+.ox-keepsake-unseen-l3 {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  transform-origin: left bottom;
+}
+
+.ox-keepsake-unseen-l1 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: clamp(32px, 3.9vw, 56px);
+  letter-spacing: .2em;
+  color: var(--unseen-ember);
+  margin-left: clamp(96px, 13.5vw, 204px);
+  transform: rotate(-2deg);
+}
+
+.ox-keepsake-unseen-l1::before {
+  content: '';
+  width: clamp(28px, 3.4vw, 50px);
+  height: 3px;
+  background: var(--unseen-red);
+  flex: none;
+}
+
+.ox-keepsake-unseen-l2 {
+  font-size: clamp(54px, 6.9vw, 100px);
+  letter-spacing: .01em;
+  color: var(--unseen-bone);
+  text-shadow: 4px 4px 0 #060504;
+  transform: rotate(-1.2deg);
+}
+
+.ox-keepsake-unseen-l3 {
+  font-size: clamp(104px, 14.4vw, 208px);
+  letter-spacing: .02em;
+  color: var(--unseen-bone);
+  margin-left: clamp(26px, 5.6vw, 84px);
+  margin-top: clamp(-8px, -0.5vw, -2px);
+  text-shadow: .05em .05em 0 var(--unseen-red);
+  transform: rotate(-.8deg);
+}
+
+.ox-keepsake-unseen-foot {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  padding-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 600px;
+}
+
+.ox-keepsake-unseen-credits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--unseen-bone-dim);
+}
+
+.ox-keepsake-unseen-credits p {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.ox-keepsake-unseen-credits p::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--unseen-red);
+  transform: rotate(45deg);
+  flex: none;
+}
+
+.ox-keepsake-unseen-sig {
+  width: max-content;
+  max-width: 100%;
+  padding-top: 10px;
+  border-top: 1px solid rgba(238, 226, 198, .32);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: rgba(238, 226, 198, .76);
+  white-space: nowrap;
+}
+
+@media (max-width: 959px) {
+  .th-ox-keepsake-unseen {
+    padding: 22px 20px 0;
+  }
+
+  .ox-keepsake-unseen-head {
+    order: 1;
+  }
+
+  .ox-keepsake-unseen-kicker {
+    font-size: 10px;
+    letter-spacing: .26em;
+    gap: 10px;
+  }
+
+  .ox-keepsake-unseen-year {
+    font-size: 9.5px;
+    padding: 3px 6px 2px;
+  }
+
+  .ox-keepsake-unseen-title {
+    margin-top: 12px;
+  }
+
+  .ox-keepsake-unseen-l1 {
+    font-size: 28px;
+    margin-left: 100px;
+    gap: 10px;
+  }
+
+  .ox-keepsake-unseen-l2 {
+    font-size: clamp(38px, 11.4vw, 64px);
+    text-shadow: 3px 3px 0 #060504;
+  }
+
+  .ox-keepsake-unseen-l3 {
+    font-size: clamp(74px, 22.4vw, 122px);
+    margin-left: 18px;
+    margin-top: -3px;
+    text-shadow: .05em .05em 0 var(--unseen-red);
+  }
+
+  .ox-keepsake-unseen-stage {
+    order: 2;
+    position: relative;
+    top: auto;
+    right: auto;
+    transform: none;
+    width: min(100%, 420px);
+    margin: -4px auto -6px;
+  }
+
+  .ox-keepsake-unseen-foot {
+    order: 3;
+    margin-top: auto;
+    padding-top: 8px;
+    padding-bottom: 148px;
+    gap: 12px;
+  }
+
+  .ox-keepsake-unseen-credits {
+    font-size: 9.5px;
+    letter-spacing: .18em;
+    gap: 4px 16px;
+  }
+
+  .ox-keepsake-unseen-credits p {
+    gap: 7px;
+  }
+
+  .ox-keepsake-unseen-credits p::before {
+    width: 5px;
+    height: 5px;
+  }
+
+  .ox-keepsake-unseen-sig {
+    font-size: 9px;
+    letter-spacing: .15em;
+    padding-top: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ox-keepsake-unseen-glow {
+    animation: ox-keepsake-unseen-lamp 5.6s ease-in-out infinite alternate;
+  }
+
+  .ox-keepsake-unseen-oxwrap {
+    animation: ox-keepsake-unseen-loom 8.4s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes ox-keepsake-unseen-lamp {
+  from {
+    opacity: .84;
+    transform: translate(-1.4%, .8%) scale(.972);
+  }
+  to {
+    opacity: 1;
+    transform: translate(1.2%, -.8%) scale(1.032);
+  }
+}
+
+@keyframes ox-keepsake-unseen-loom {
+  from {
+    transform: translateY(5px) scale(.993);
+  }
+  to {
+    transform: translateY(-5px) scale(1.008);
+  }
+}

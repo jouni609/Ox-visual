@@ -1,0 +1,305 @@
+.th-ox-keepsake-border {
+  --border-linen: #d9c7a0;
+  --border-cream: #eadab4;
+  --border-ink: #2d221b;
+  --border-umber: #3c2d22;
+  --border-madder: #9c4a34;
+  --border-rust: #a85c34;
+  --border-ochre: #c79743;
+  --border-ochre-light: #e2c37f;
+  --border-woad: #3e5774;
+  --border-woad-deep: #2f435b;
+  --border-sage: #78815a;
+  position: relative;
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: var(--border-ink);
+  font-family: 'EB Garamond', 'Garamond', serif;
+  background-color: var(--border-linen);
+  background-image:
+    radial-gradient(ellipse 80% 58% at 50% 42%, rgba(238, 224, 192, .62) 0%, rgba(217, 199, 160, 0) 68%),
+    repeating-linear-gradient(0deg, rgba(45, 34, 27, .075) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(90deg, rgba(234, 218, 180, .24) 0 1px, transparent 1px 6px),
+    linear-gradient(180deg, #ddcba5 0%, #d6c197 48%, #c7b086 100%);
+  isolation: isolate;
+}
+
+.th-ox-keepsake-border,
+.th-ox-keepsake-border * {
+  box-sizing: border-box;
+}
+
+.th-ox-keepsake-border ::selection {
+  background: var(--border-madder);
+  color: var(--border-cream);
+}
+
+.ox-keepsake-border-trim {
+  flex: none;
+  height: 12px;
+  border-bottom: 2px solid var(--border-ink);
+  background: repeating-linear-gradient(90deg, var(--border-madder) 0 18px, var(--border-ochre) 18px 34px, var(--border-woad) 34px 50px, var(--border-ink) 50px 53px, var(--border-ochre-light) 53px 68px, var(--border-ink) 68px 71px);
+}
+
+.ox-keepsake-border-head {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  padding: 10px clamp(14px, 2vw, 28px) 12px;
+  text-align: center;
+  border-bottom: 3px solid var(--border-ink);
+  background: linear-gradient(180deg, rgba(226, 195, 127, .34), rgba(226, 195, 127, 0));
+  box-shadow: 0 4px 0 rgba(156, 74, 52, .62), 0 7px 0 rgba(45, 34, 27, .18);
+}
+
+.ox-keepsake-border-title {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0 .24em;
+  font-family: 'Uncial Antiqua', 'EB Garamond', serif;
+  font-weight: 400;
+  font-size: clamp(38px, 5.65vw, 84px);
+  line-height: 1.06;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+  color: var(--border-umber);
+  text-shadow: 2px 2px 0 rgba(199, 151, 67, .72), 4px 4px 0 rgba(156, 74, 52, .28);
+}
+
+.ox-keepsake-border-title span {
+  display: block;
+  white-space: nowrap;
+}
+
+.ox-keepsake-border-upper {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  height: clamp(180px, 28vh, 270px);
+  overflow: hidden;
+  border-bottom: 3px solid var(--border-ink);
+  background: linear-gradient(180deg, rgba(234, 218, 180, .28), rgba(168, 92, 52, .07));
+}
+
+.ox-keepsake-border-upper svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ox-keepsake-border-titulus {
+  margin: 0;
+  position: absolute;
+  z-index: 3;
+  font-family: 'Uncial Antiqua', 'EB Garamond', serif;
+  font-weight: 400;
+  font-size: clamp(18px, 2vw, 29px);
+  line-height: 1;
+  letter-spacing: .08em;
+  color: var(--border-umber);
+  text-shadow: 0 1px 0 rgba(234, 218, 180, .7);
+  pointer-events: none;
+}
+
+.ox-keepsake-border-titulus-rex {
+  top: 12px;
+  left: 8.5%;
+}
+
+.ox-keepsake-border-titulus-milites {
+  top: 12px;
+  left: 34.5%;
+}
+
+.ox-keepsake-border-lower {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-height: 380px;
+  overflow: hidden;
+}
+
+.ox-keepsake-border-lower svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ox-keepsake-border-titulus-bos {
+  top: clamp(12px, 2.2vh, 22px);
+  left: clamp(16px, 4vw, 60px);
+  font-size: clamp(20px, 2.25vw, 33px);
+  letter-spacing: .07em;
+}
+
+.ox-keepsake-border-braid {
+  position: relative;
+  z-index: 6;
+  flex: none;
+  height: 14px;
+  border-top: 2px solid var(--border-ink);
+  border-bottom: 2px solid var(--border-ink);
+  background: repeating-linear-gradient(115deg, var(--border-madder) 0 10px, var(--border-ochre) 10px 20px, var(--border-cream) 20px 26px, var(--border-woad) 26px 36px, var(--border-ink) 36px 39px);
+}
+
+.ox-keepsake-border-needle {
+  position: absolute;
+  top: -19px;
+  left: 0;
+  width: 108px;
+  height: 34px;
+  display: block;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 1px rgba(45, 34, 27, .34));
+  transform: translateX(-130px) rotate(-6deg);
+  will-change: transform, opacity;
+}
+
+.ox-keepsake-border-foot {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(22px, 3vw, 48px);
+  padding: 9px clamp(16px, 2.4vw, 34px) 10px;
+  background: linear-gradient(180deg, rgba(198, 176, 134, .56), rgba(184, 160, 118, .62));
+}
+
+.ox-keepsake-border-sig {
+  margin: 0;
+  font-family: 'EB Garamond', 'Garamond', serif;
+  font-weight: 700;
+  font-size: clamp(9.5px, .82vw, 11.5px);
+  line-height: 1.2;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--border-umber);
+  white-space: nowrap;
+}
+
+.ox-keepsake-border-mark {
+  width: clamp(92px, 9vw, 130px);
+  height: auto;
+  display: block;
+  flex: none;
+}
+
+@media (max-width: 719px) {
+  .th-ox-keepsake-border {
+    padding-bottom: 132px;
+    background-image:
+      radial-gradient(ellipse 110% 46% at 50% 30%, rgba(238, 224, 192, .58) 0%, rgba(217, 199, 160, 0) 72%),
+      repeating-linear-gradient(0deg, rgba(45, 34, 27, .075) 0 1px, transparent 1px 5px),
+      repeating-linear-gradient(90deg, rgba(234, 218, 180, .24) 0 1px, transparent 1px 6px),
+      linear-gradient(180deg, #ddcba5 0%, #d6c197 54%, #c7b086 100%);
+  }
+
+  .ox-keepsake-border-trim {
+    height: 9px;
+    background: repeating-linear-gradient(90deg, var(--border-madder) 0 11px, var(--border-ochre) 11px 21px, var(--border-woad) 21px 31px, var(--border-ink) 31px 33px, var(--border-ochre-light) 33px 43px, var(--border-ink) 43px 45px);
+  }
+
+  .ox-keepsake-border-head {
+    padding: 14px 12px 12px;
+    box-shadow: 0 3px 0 rgba(156, 74, 52, .62), 0 5px 0 rgba(45, 34, 27, .18);
+  }
+
+  .ox-keepsake-border-title {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    font-size: clamp(32px, 11vw, 44px);
+    line-height: 1.04;
+    text-shadow: 1.5px 1.5px 0 rgba(199, 151, 67, .72), 3px 3px 0 rgba(156, 74, 52, .28);
+  }
+
+  .ox-keepsake-border-upper {
+    height: 170px;
+  }
+
+  .ox-keepsake-border-titulus {
+    font-size: 11px;
+    letter-spacing: .04em;
+    text-shadow: 0 1px 0 rgba(234, 218, 180, .85);
+  }
+
+  .ox-keepsake-border-titulus-rex {
+    top: 6px;
+    left: 12px;
+  }
+
+  .ox-keepsake-border-titulus-milites {
+    top: 21px;
+    left: 12px;
+  }
+
+  .ox-keepsake-border-lower {
+    flex: none;
+    height: 300px;
+    min-height: 0;
+  }
+
+  .ox-keepsake-border-titulus-bos {
+    top: 12px;
+    left: 14px;
+    font-size: 17px;
+    letter-spacing: .06em;
+  }
+
+  .ox-keepsake-border-braid {
+    height: 12px;
+  }
+
+  .ox-keepsake-border-needle {
+    top: -18px;
+    width: 92px;
+    height: 30px;
+  }
+
+  .ox-keepsake-border-foot {
+    justify-content: flex-start;
+    padding: 10px 14px 11px;
+  }
+
+  .ox-keepsake-border-sig {
+    font-size: 9px;
+    letter-spacing: .13em;
+  }
+
+  .ox-keepsake-border-mark {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ox-keepsake-border-needle {
+    animation: ox-keepsake-border-stitch 10.5s linear infinite;
+  }
+}
+
+@keyframes ox-keepsake-border-stitch {
+  0% {
+    transform: translateX(-130px) rotate(-6deg);
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(calc(100vw + 130px)) rotate(-6deg);
+    opacity: 0;
+  }
+}

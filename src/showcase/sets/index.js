@@ -5,5 +5,6 @@ import oxAfterimage from './ox-afterimage/manifest.js'
 import oxReliquary from './ox-reliquary/manifest.js'
 import oxEcho from './ox-echo/manifest.js'
 import oxAtLarge from './ox-at-large/manifest.js'
+import oxKeepsake from './ox-keepsake/manifest.js'
 
-export const SETS = [oxHide, oxImprint, oxCast, oxAfterimage, oxReliquary, oxEcho, oxAtLarge]
+export const SETS = [oxHide, oxImprint, oxCast, oxAfterimage, oxReliquary, oxEcho, oxAtLarge, oxKeepsake]

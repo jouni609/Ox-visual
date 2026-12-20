@@ -1,0 +1,296 @@
+.th-ox-keepsake-sailors {
+  --sail-pad: clamp(24px, 4vw, 58px);
+  --sail-ivory: #f2e7cf;
+  --sail-ivory-dim: #cdbb98;
+  --sail-amber: #e2a44c;
+  --sail-hemp: #9a7a4a;
+  position: relative;
+  overflow-x: hidden;
+  min-height: 100vh;
+  padding: var(--sail-pad) clamp(20px, 4.4vw, 64px);
+  display: flex;
+  justify-content: flex-end;
+  color: var(--sail-ivory);
+  font-family: 'Cormorant Garamond', 'EB Garamond', serif;
+  background:
+    radial-gradient(ellipse 42% 48% at 89% 2%, rgba(234, 164, 70, .34) 0%, rgba(190, 120, 44, .12) 45%, transparent 72%),
+    radial-gradient(ellipse 55% 62% at 19% 60%, rgba(40, 78, 80, .5) 0%, transparent 70%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0) 0 142px, rgba(2, 7, 8, .62) 142px 146px, rgba(255, 255, 255, .035) 146px 148px, rgba(0, 0, 0, 0) 148px 294px),
+    linear-gradient(155deg, #172a2e 0%, #0e1b1e 48%, #070f11 100%);
+  isolation: isolate;
+}
+
+.th-ox-keepsake-sailors ::selection {
+  background: var(--sail-amber);
+  color: #12201f;
+}
+
+.ox-keepsake-sailors-grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+  opacity: .5;
+}
+
+.ox-keepsake-sailors-lantern {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  right: clamp(24px, 5.5vw, 84px);
+  width: clamp(58px, 6.2vw, 90px);
+  pointer-events: none;
+  transform-origin: 50% 0;
+}
+
+.ox-keepsake-sailors-lantern svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ox-keepsake-sailors-tooth {
+  position: absolute;
+  z-index: 2;
+  left: clamp(-20px, 3.2vw, 50px);
+  top: 50%;
+  transform: translateY(-50%) rotate(-2deg);
+  height: min(96vh, 880px);
+  aspect-ratio: 460 / 820;
+  pointer-events: none;
+}
+
+.ox-keepsake-sailors-tooth svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ox-keepsake-sailors-etch {
+  font-family: 'IM Fell English SC', 'Cormorant Garamond', serif;
+  fill: #241811;
+  font-weight: 400;
+}
+
+.ox-keepsake-sailors-copy {
+  position: relative;
+  z-index: 4;
+  width: min(46vw, 630px);
+  min-height: calc(100vh - (var(--sail-pad) * 2) - 96px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: flex-start;
+}
+
+.ox-keepsake-sailors-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(17px, 1.6vw, 23px);
+  letter-spacing: .04em;
+  color: var(--sail-amber);
+}
+
+.ox-keepsake-sailors-kicker::before {
+  content: '';
+  width: clamp(22px, 2.4vw, 36px);
+  height: 1.5px;
+  background: var(--sail-amber);
+  opacity: .85;
+  flex: none;
+}
+
+.ox-keepsake-sailors-title {
+  margin-top: clamp(8px, 1.8vh, 22px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: 'IM Fell English SC', 'Cormorant Garamond', serif;
+  font-weight: 400;
+  line-height: .9;
+  text-transform: uppercase;
+  color: var(--sail-ivory);
+  text-shadow: 0 3px 0 rgba(0, 0, 0, .55), 0 0 30px rgba(226, 164, 76, .14);
+}
+
+.ox-keepsake-sailors-l1,
+.ox-keepsake-sailors-l2,
+.ox-keepsake-sailors-l3 {
+  display: block;
+  white-space: nowrap;
+}
+
+.ox-keepsake-sailors-l1 {
+  font-size: clamp(26px, 3vw, 44px);
+  letter-spacing: .34em;
+  color: var(--sail-amber);
+  margin-left: 6px;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .5);
+}
+
+.ox-keepsake-sailors-l2 {
+  margin-top: clamp(2px, .6vh, 8px);
+  font-size: clamp(60px, 8.3vw, 122px);
+  letter-spacing: .015em;
+}
+
+.ox-keepsake-sailors-l3 {
+  margin-left: clamp(18px, 3vw, 48px);
+  font-size: clamp(60px, 8.3vw, 122px);
+  letter-spacing: .03em;
+}
+
+.ox-keepsake-sailors-rule {
+  width: clamp(190px, 19.5vw, 280px);
+  height: auto;
+  margin-top: clamp(12px, 2.4vh, 26px);
+}
+
+.ox-keepsake-sailors-maker {
+  margin-top: 14px;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(16px, 1.5vw, 21px);
+  letter-spacing: .02em;
+  color: var(--sail-ivory-dim);
+}
+
+.ox-keepsake-sailors-sig {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid rgba(201, 150, 63, .55);
+  width: max-content;
+  max-width: 100%;
+  font-family: 'Cormorant Garamond', 'EB Garamond', serif;
+  font-weight: 700;
+  font-size: clamp(9.5px, .78vw, 11.5px);
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: rgba(242, 231, 207, .82);
+  white-space: nowrap;
+}
+
+@media (max-width: 939px) {
+  .th-ox-keepsake-sailors {
+    --sail-pad: 16px;
+    padding: 16px 20px 164px;
+    flex-direction: column;
+    align-items: stretch;
+    background:
+      radial-gradient(ellipse 60% 30% at 96% 0%, rgba(234, 164, 70, .36) 0%, rgba(190, 120, 44, .1) 50%, transparent 74%),
+      radial-gradient(ellipse 70% 46% at 20% 66%, rgba(40, 78, 80, .48) 0%, transparent 72%),
+      repeating-linear-gradient(90deg, rgba(0, 0, 0, 0) 0 78px, rgba(2, 7, 8, .6) 78px 81px, rgba(255, 255, 255, .035) 81px 83px, rgba(0, 0, 0, 0) 83px 162px),
+      linear-gradient(160deg, #172a2e 0%, #0e1b1e 48%, #070f11 100%);
+  }
+
+  .ox-keepsake-sailors-lantern {
+    right: 16px;
+    width: 42px;
+  }
+
+  .ox-keepsake-sailors-copy {
+    display: contents;
+  }
+
+  .ox-keepsake-sailors-kicker {
+    order: 1;
+    font-size: 15px;
+    gap: 9px;
+    padding-right: 52px;
+  }
+
+  .ox-keepsake-sailors-kicker::before {
+    width: 20px;
+  }
+
+  .ox-keepsake-sailors-title {
+    order: 2;
+    margin-top: 6px;
+    text-shadow: 0 2px 0 rgba(0, 0, 0, .55);
+  }
+
+  .ox-keepsake-sailors-l1 {
+    font-size: 20px;
+    margin-left: 2px;
+  }
+
+  .ox-keepsake-sailors-l2,
+  .ox-keepsake-sailors-l3 {
+    font-size: clamp(40px, 13.8vw, 78px);
+  }
+
+  .ox-keepsake-sailors-l2 {
+    margin-top: 2px;
+  }
+
+  .ox-keepsake-sailors-l3 {
+    margin-left: 14px;
+  }
+
+  .ox-keepsake-sailors-rule {
+    order: 3;
+    width: 188px;
+    margin-top: 10px;
+  }
+
+  .ox-keepsake-sailors-maker {
+    order: 4;
+    margin-top: 8px;
+    font-size: 14px;
+  }
+
+  .ox-keepsake-sailors-tooth {
+    order: 5;
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: min(62vw, 232px);
+    height: auto;
+    aspect-ratio: 460 / 820;
+    margin: -6px auto 0;
+  }
+
+  .ox-keepsake-sailors-sig {
+    order: 6;
+    margin: 12px 0 0;
+    padding-top: 8px;
+    font-size: 9px;
+    letter-spacing: .16em;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ox-keepsake-sailors-lantern {
+    animation: ox-keepsake-sailors-sway 7.2s ease-in-out infinite alternate;
+  }
+
+  .ox-keepsake-sailors-sheen {
+    animation: ox-keepsake-sailors-sheen 7.2s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes ox-keepsake-sailors-sway {
+  from {
+    transform: rotate(-3.4deg);
+  }
+  to {
+    transform: rotate(3.4deg);
+  }
+}
+
+@keyframes ox-keepsake-sailors-sheen {
+  from {
+    transform: translateX(-90px);
+  }
+  to {
+    transform: translateX(380px);
+  }
+}
