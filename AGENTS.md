@@ -59,5 +59,5 @@ Three tools do the routine work, so spend your attention on the pictures:
 | Tool | What it does |
 |---|---|
 | `node tools/sketch.mjs` | Shows your draft animals large, as black shapes and at 90 px |
-| `node tools/stranger.mjs <folder or set-id>` | Shows each picture to someone who knows nothing about it: which animal, what it tells, how well it is drawn |
+| `node tools/stranger.mjs <folder or set-id>` | Stages blind copies under neutral names for a fresh peer subagent (your own model, no external CLI) and scores its answers with `--score` |
 | `node tools/check-set.mjs <set-id>` | Builds the set, photographs every page and checks the technical rules |

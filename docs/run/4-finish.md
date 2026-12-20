@@ -8,13 +8,13 @@ Run the check. It builds the project, photographs every page and saves the pictu
 node tools/check-set.mjs <set-id>
 ```
 
-Look at `blind.png`, which shows the five pages without text at full size and as thumbnails. Then show the pages to the stranger:
+Look at `blind.png`, which shows the five pages without text at full size and as thumbnails. Then stage blind neutral copies for a fresh peer subagent of your own model (never `agy` or another model family):
 
 ```bash
 node tools/stranger.mjs <set-id>
 ```
 
-It reports which animal each page shows, what the page tells, how well the animal is drawn and which drawing is weakest. Believe the answer. A picture that reads as a goat is a goat, whatever it was meant to be.
+Run one fresh peer subagent per staged picture (and one for the `all/` comparison), then score the JSON replies with `node tools/stranger.mjs --score <answers.json> --map <manifest.json>` and remove the staging folder with `--clean`. It reports which animal each page shows, what the page tells, how well the animal is drawn and which drawing is weakest. Believe the answer. A picture that reads as a goat is a goat, whatever it was meant to be.
 
 ## 2. Redraw the weakest page
 

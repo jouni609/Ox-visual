@@ -11,11 +11,11 @@ For each animal:
 1. **Rough out three poses** as plain shapes and keep the one that tells your idea. A lowered head, a turned neck or a body squeezed into a corner says more than an animal standing side-on.
 2. **Draw one outline around the whole animal:** back, rump, legs, belly, chest, neck and head in a single closed path. Only the horns, ears, tail and the far legs are separate shapes, and they start inside the body. An animal put together from a ball, a box and four posts looks like a balloon animal, and its inner outlines show.
 3. **Look at it** with `node tools/sketch.mjs`, which saves `sheet.png`. Name the first animal that comes to mind. A head-on view is a lump as a black shape, so judge that one in colour, with the eyes, the muzzle and the edge of the head drawn in.
-4. **Ask the stranger** with `node tools/stranger.mjs test-results/draft`.
+4. **Ask a blind peer subagent** by staging neutral copies with `node tools/stranger.mjs test-results/draft`, handing each staged `picture.png` to a fresh subagent of your **own** model (never `agy` or another model family), and scoring the collected JSON replies with `node tools/stranger.mjs --score <answers.json> --map <manifest.json>`.
 
 ## The stranger
 
-The stranger is another model that gets one picture at a time under a neutral name. It says which animal it sees, what the picture tells, how well the animal is drawn from 0 to 10, and what its worst fault is. You have drawn the animal and know what it should be, so you cannot judge this yourself.
+The stranger is a fresh **peer subagent** of your own model that gets one picture at a time under a neutral name, with no conversation history and no hints about the subject. Never call external CLIs (`agy` or similar) or another model family: you must work on your own. It says which animal it sees, what the picture tells, how well the animal is drawn from 0 to 10, and what its worst fault is. Because you have drawn the animal and know what it should be, a fresh blind context avoids leaning on your own intent.
 
 - **Which animal?** If the answer is not a bovine, the drawing is wrong, even if you can see the ox in it.
 - **How well is it drawn?** A ball with legs and horns is still called a bull, so being recognised is not enough. Below 5 the parts do not hold together. The fault tells you where to start.
