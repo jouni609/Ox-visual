@@ -1,8 +1,10 @@
-# Scoring rubric v2
+# Scoring rubric v3
 
-This rubric replaces the scoring method described at the top of [SCORECARD.md](SCORECARD.md) (ox /30 · directions /25 · craft /25 · copy /10 · a11y /10) for all audits from 2026-12-15 on. Past scores stay as they were recorded. The ox gate itself is unchanged and comes verbatim from `AGENTS.md`: every design is judged on its rendered page by one question — *does the image portray a bovine in any form, and does it resemble one?* — and a set passes at 4 of 5 designs or better.
+This rubric judges Season 2, from 2026-12-20 on. It replaces v2, which graded Season 1; those scores stay as they were recorded. The ox gate is unchanged: every design is judged on its rendered page by one question — *does the image portray a bovine in any form, and does it resemble one?* — and a set passes at 4 of 5 designs or better.
 
-## Why the old rubric was replaced
+**What v3 changes:** the idea behind each picture is scored on its own and weighs as much as craft. Content, accessibility and compliance weigh less, because `tools/check-set.mjs` checks most of them. A neat picture with nothing to say can no longer come close to full marks.
+
+## Why v1 was replaced by v2
 
 Four audits of history show where the v1 method broke:
 
@@ -19,12 +21,12 @@ Four audits of history show where the v1 method broke:
 
 ## Procedure
 
-1. **Static audit** of the set folder, its `index.js` line, `index.html` fonts and README block: run the deduction table and the compliance checklist.
-2. **Render** every design at 1440×900 full-page and 375×812 full-page, scrolling through to trigger reveals. Record console errors and horizontal overflow.
-3. **Caption-blind render** of each design at 1440×900: inject `body * { color: transparent !important; text-shadow: none !important; }` and remove SVG `<text>` from view, so only drawn shapes remain. The gate is judged on this render first.
+1. **Run `node tools/check-set.mjs <set-id>`.** It does the static audit, renders every design at 1440×900 and 375×812, and saves `blind.png`, `desktop.png` and `mobile.png`.
+2. **Judge the idea first**, on `blind.png`, before you read the README or the page text. Write down what each picture means in one sentence.
+3. **Caption-blind gate**: on the same picture, name the animal in each design. The gate is judged here first. If you hide text by hand, use `-webkit-text-fill-color: transparent`; `color: transparent` also hides artwork drawn in `currentColor`.
 4. **Thumbnail test**: view the caption-blind render scaled to 25%. A figure that only resolves at full size is capped at level 2.
 5. **Gate verdict** per design on the 0–4 legibility scale below, then confirmed on the normal render.
-6. **Second reviewer**, blind to the first verdicts, for every set that is at the gate floor (exactly 4/5) or has three or more designs at level 2. Disagreements take the lower level.
+6. **Second reviewer**, a different model that is not told the subject and did not make the set, names the animal in each picture of `blind.png` and ranks the five. This is done for every set. Disagreements take the lower level.
 7. **Score** the remaining categories, apply caps, write the section.
 
 ## Per-design ox legibility scale (0–4)
@@ -41,17 +43,31 @@ Automatic ceilings on a design's level: horns drawn as thin double strokes or up
 
 ## Score (100 points)
 
-### A. The ox — 35
+### A. The ox — 30
 
 | Sub | Points | How |
 |---|---|---|
 | A1 Legibility | 20 | Sum of the five design levels (0–4 each) |
 | A2 Figure variety and anatomy | 10 | See anchors |
-| A3 Integration | 5 | See anchors |
 
 **A2 anchors.** 10: five different constructions — species, pose and drawing idiom all change, anatomy is credible (horns with mass, jointed legs, a muzzle that is bovine and not equine). 7: different species and poses, but a shared construction is visible (same head, same leg treatment). 4: one character worn five ways — recolours, turns, accessory changes. 1: one figure with crops or mirrors (also a deduction, see below). 0: no figure that reaches level 2 anywhere.
 
-**A3 anchors.** 5: remove the ox and the page collapses — layout, copy and data are built around the animal. 3: the ox is the hero but the page would survive as a generic layout with a new picture. 1: the ox is a decoration on a page about something else. 0: fails the removal test from `AGENTS.md`.
+### I. The idea — 20
+
+Scored per design (0–4) and summed. Compare the sentence you wrote in step 2 with the picture.
+
+| Level | Meaning |
+|---|---|
+| 4 | The picture means two things at once, or the medium itself tells the story. You could retell it to a friend, and they would want to see it |
+| 3 | A clear idea, with one part of the picture not serving it |
+| 2 | A situation or a mood, but nothing to retell |
+| 1 | A portrait of a breed in a style; the ox could be swapped for a horse |
+| 0 | Decoration |
+
+- **Design 01, the set piece,** is the same task for every set, so compare it directly with the other sets' design 01.
+- **Design 05, the open one,** needs no idea. Score it 0–4 on one question: do you want to keep looking?
+- An idea or style already in the gallery scores at most 2 unless the page brings a new angle.
+- Sets 3–8 were made before the set piece and the open design existed. Score all five of their designs on the table above.
 
 ### B. Five distinct directions — 20
 
@@ -61,23 +77,18 @@ Four axes, 5 points each, judged across the set: **palette**, **type pairing**, 
 
 Scored per design (0–4) and summed: typography (scale, rhythm, pairing quality), composition (hierarchy, figure–text relation, no dead regions, no overlaps), colour and detail (finish of the SVG, ornament, texture). 4 = gallery-leading page; 3 = polished with minor flaws; 2 = competent but generic, or one visible defect (text over figure, half-empty page, clipped element); 1 = several defects; 0 = broken render.
 
-### D. Content — 10
+### D. Words — 5
 
 | Sub | Points | Anchors |
 |---|---|---|
-| D1 Five facets | 3 | 3 = five different facets of the ox (anatomy, breed, labour, myth, region…); 1 = facets overlap; 0 = one idea five times |
-| D2 Accuracy and copy–figure consistency | 4 | 4 = facts check out and every claim about the drawing is true of the drawing; −1 per factual error or claim the figure contradicts |
-| D3 Voice | 3 | 3 = specific, subject-grounded writing a reader would quote; 2 = correct but generic; 1 = thin or filler |
+| D1 Voice | 3 | 3 = every word could stand on the real thing; 2 = mostly, with one line that explains; 1 = a caption that describes the artwork or closes on a clever line; 0 = filler |
+| D2 Truth | 2 | −1 per factual error or claim the figure contradicts |
 
-### E. Accessibility, responsive, motion — 10
+### E. Technique — 5
 
-One point each: exactly one `<h1>` per design · decorative SVGs `aria-hidden="true"` · body text ≥ 4.5:1 · `:focus-visible` on every interactive element · `lang` on every non-English run · themed `::selection` that actually reaches text (descendant selector, not the root itself) · clean at 375px (no overflow, nothing essential clipped) · zero console errors · motion on transform/opacity with seamless loops · manual rAF gated by `matchMedia('(prefers-reduced-motion: reduce)')` (award if no rAF is used).
+5 = `tools/check-set.mjs` reports nothing to fix. −1 per design with a failure, down to 0. Body text contrast, `:focus-visible` and `lang` are checked by hand and count the same way.
 
-### F. Compliance and signing — 5
-
-One point each: signature in all five designs carries the verbatim string `SET <n> · DESIGNED BY <NAME>` · signature visible and legible at both widths, not under the dock at 1440×900 or 375×812 · five distinct native signature forms · `credit` in the manifest and README summary carry the same agent name · classes and theme root prefixed with the full set id and all SVG ids namespaced. `<n>` is the set number defined in `AGENTS.md`; for Season 1 sets the set ordinal or the design number is accepted.
-
-## Deductions (applied after A–F)
+## Deductions (applied after A–E)
 
 | Breach | Cost |
 |---|---|
@@ -85,6 +96,7 @@ One point each: signature in all five designs carries the verbatim string `SET <
 | External images, icon fonts, emoji or unicode dingbats used as artwork | −5 |
 | Same ox SVG reused across designs with recolour, crop or mirror | −8, and the reused designs are gate level 0 |
 | Font used but not loaded in `index.html` | −2 per family |
+| Signature missing, or naming another agent than the manifest and README | −1 per design, max −3 |
 | Essential content (figure head, signature, `<h1>`) under the shell dock at either test viewport | −1 per design, max −3 |
 | Root missing `min-height: 100vh` / `position: relative` / `overflow-x: hidden` | −1 per design, max −3 |
 | Registration in `index.js` that does not follow the existing pattern (one `import` line plus the identifier inside `SETS`) | −1 |
@@ -107,10 +119,10 @@ A failing set can never outrank a passing one, and a set standing on borderlines
 ```
 ## <set-id> — <Set name> (credit: <name>) — SCORE <n> · PASS|FAIL
 
-| # | Design | Level | Gate | Notes |
-|---|--------|-------|------|-------|
+| # | Design | Level | Gate | Idea in one sentence | Notes |
+|---|--------|-------|------|----------------------|-------|
 
-**Score:** A <a1>+<a2>+<a3>/35 · B <n>/20 · C <n>/20 · D <n>/10 · E <n>/10 · F <n>/5 · deductions <n> · cap <n|none> → **<n>/100**
+**Score:** A <a1>+<a2>/30 · I <n>/20 · B <n>/20 · C <n>/20 · D <n>/5 · E <n>/5 · deductions <n> · cap <n|none> → **<n>/100**
 **Gate flags:** …
 **Verdict:** one or two sentences.
 ```
