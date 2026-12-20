@@ -1,0 +1,318 @@
+.th-ox-proof-hornbook {
+  --ox-proof-hb-desk: #181f19;
+  --ox-proof-hb-oak: #5b3b21;
+  --ox-proof-hb-horn: #cc8f39;
+  --ox-proof-hb-vellum: #f2e5cb;
+  --ox-proof-hb-ink: #21140d;
+  --ox-proof-hb-rubric: #a62d1e;
+
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background: var(--ox-proof-hb-desk);
+  color: var(--ox-proof-hb-ink);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: clamp(18px, 2.5vw, 32px) clamp(20px, 3vw, 44px) clamp(18px, 2.2vw, 28px);
+  box-sizing: border-box;
+  isolation: isolate;
+}
+
+.th-ox-proof-hornbook ::selection {
+  background: var(--ox-proof-hb-rubric);
+  color: var(--ox-proof-hb-vellum);
+}
+
+.ox-proof-hb-desk {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ox-proof-hb-layout {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ox-proof-hb-paddle {
+  position: relative;
+  width: min(92vw, 720px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ox-proof-hb-brass-frame {
+  position: relative;
+  width: 100%;
+  padding: clamp(18px, 2.4vw, 28px);
+  border-radius: 22px 22px 26px 26px;
+  background:
+    repeating-linear-gradient(
+      92deg,
+      rgba(34, 19, 9, 0.16) 0px,
+      rgba(34, 19, 9, 0.16) 3px,
+      rgba(130, 86, 46, 0.10) 6px,
+      rgba(64, 39, 20, 0.14) 11px
+    ),
+    linear-gradient(155deg, #6e4828 0%, #55351c 48%, #3c2412 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(242, 208, 150, 0.28),
+    inset 0 -4px 10px rgba(15, 8, 3, 0.62),
+    0 28px 64px rgba(0, 0, 0, 0.65),
+    0 6px 18px rgba(0, 0, 0, 0.48);
+  border: 2px solid #2b190c;
+  box-sizing: border-box;
+}
+
+.ox-proof-hb-tack {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #f4dc9c 0%, #be8d3a 55%, #5c3e12 100%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.68);
+  z-index: 4;
+}
+
+.ox-proof-hb-parchment {
+  position: relative;
+  background:
+    radial-gradient(circle at 50% 44%, #f7ecd6 0%, #edddbe 68%, #d9c298 100%);
+  border: 3px solid #9e7532;
+  outline: 1.5px solid #2c1a0e;
+  outline-offset: -8px;
+  padding: clamp(14px, 2vw, 22px) clamp(16px, 2.6vw, 30px) clamp(14px, 1.8vw, 20px);
+  overflow: hidden;
+  box-shadow: inset 0 0 26px rgba(96, 61, 24, 0.34);
+}
+
+.ox-proof-hb-horn-glaze {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background:
+    repeating-linear-gradient(
+      118deg,
+      rgba(204, 143, 57, 0.09) 0px,
+      rgba(255, 232, 184, 0.04) 4px,
+      rgba(156, 102, 34, 0.08) 9px
+    ),
+    linear-gradient(
+      125deg,
+      rgba(255, 244, 214, 0) 20%,
+      rgba(255, 244, 214, 0.28) 46%,
+      rgba(220, 168, 86, 0.14) 56%,
+      rgba(255, 244, 214, 0) 76%
+    );
+  background-size: 100% 100%, 220% 220%;
+  animation: ox-proof-hb-sheen 7.6s ease-in-out infinite;
+}
+
+@keyframes ox-proof-hb-sheen {
+  0%, 100% {
+    opacity: 0.78;
+    transform: translate(-3%, -2%);
+  }
+  50% {
+    opacity: 0.98;
+    transform: translate(3%, 2%);
+  }
+}
+
+.ox-proof-hb-primer-top {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  border-bottom: 2px double rgba(33, 20, 13, 0.45);
+  padding-bottom: 8px;
+}
+
+.ox-proof-hb-cross-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.ox-proof-hb-cross {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.ox-proof-hb-title {
+  margin: 0;
+  font-family: 'UnifrakturMaguntia', serif;
+  font-weight: 400;
+  font-size: clamp(36px, 4.4vw, 56px);
+  line-height: 1;
+  color: var(--ox-proof-hb-ink);
+  letter-spacing: 0.03em;
+}
+
+.ox-proof-hb-alpha {
+  margin-top: 6px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-family: 'IM Fell English', serif;
+  font-size: clamp(14px, 1.35vw, 18px);
+  letter-spacing: 0.08em;
+  color: #362216;
+}
+
+.ox-proof-hb-alpha-a {
+  color: var(--ox-proof-hb-rubric);
+  font-weight: 700;
+}
+
+.ox-proof-hb-plate {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  padding: 6px 0 2px;
+}
+
+.ox-proof-hb-bull {
+  width: min(100%, 540px);
+  max-height: 46vh;
+  height: auto;
+  display: block;
+}
+
+.ox-proof-hb-glyph-bar {
+  position: relative;
+  z-index: 4;
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 2px double rgba(33, 20, 13, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ox-proof-hb-glyph-seq {
+  width: min(68%, 310px);
+  height: auto;
+  display: block;
+}
+
+.ox-proof-hb-flip-glyph {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: transform 620ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.ox-proof-hb-flipped {
+  transform: rotate(180deg);
+}
+
+.ox-proof-hb-clasp {
+  appearance: none;
+  background: linear-gradient(180deg, #d7a855 0%, #9b6c26 100%);
+  color: #1d110a;
+  border: 1.5px solid #2b180b;
+  border-radius: 4px;
+  padding: 6px 14px;
+  font-family: 'IM Fell English', serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 240, 198, 0.6), 0 2px 5px rgba(0, 0, 0, 0.28);
+  transition: filter 160ms ease, transform 160ms ease;
+}
+
+.ox-proof-hb-clasp:hover {
+  filter: brightness(1.08);
+}
+
+.ox-proof-hb-clasp:focus-visible {
+  outline: 3px solid var(--ox-proof-hb-rubric);
+  outline-offset: 3px;
+}
+
+.ox-proof-hb-handle {
+  width: clamp(92px, 12vw, 136px);
+  height: clamp(54px, 6.8vh, 80px);
+  margin-top: -3px;
+  border-radius: 0 0 24px 24px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(34, 19, 9, 0.18) 0px,
+      rgba(34, 19, 9, 0.18) 3px,
+      rgba(130, 86, 46, 0.10) 6px
+    ),
+    linear-gradient(180deg, #4b2f19 0%, #644023 45%, #3d2412 100%);
+  border: 2px solid #2b190c;
+  border-top: none;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.56);
+}
+
+.ox-proof-hb-eyelet {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #141a15;
+  border: 3px solid #2b190c;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+
+.ox-proof-hb-footer {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: flex-start;
+  padding-top: 8px;
+}
+
+.ox-proof-hb-imprint {
+  font-family: 'IM Fell English', serif;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: #e6d7ba;
+  max-width: min(58vw, 600px);
+}
+
+@media (max-width: 760px) {
+  .th-ox-proof-hornbook {
+    padding: 14px 14px 132px;
+  }
+
+  .ox-proof-hb-glyph-bar {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .ox-proof-hb-glyph-seq {
+    width: 92%;
+  }
+
+  .ox-proof-hb-imprint {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ox-proof-hb-horn-glaze {
+    animation: none;
+  }
+
+  .ox-proof-hb-flip-glyph {
+    transition: none;
+  }
+}

@@ -1,0 +1,221 @@
+.th-ox-proof-last-urus {
+  --ox-proof-u-bg: #090b0f;
+  --ox-proof-u-slate: #6f7a8b;
+  --ox-proof-u-flash: #f2f5fa;
+  --ox-proof-u-ash: #b8b2a6;
+  --ox-proof-u-red: #c93828;
+
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background: var(--ox-proof-u-bg);
+  color: var(--ox-proof-u-flash);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(22px, 3vw, 40px) clamp(38px, 5vw, 76px) clamp(24px, 3vw, 38px);
+  box-sizing: border-box;
+  isolation: isolate;
+}
+
+.th-ox-proof-last-urus ::selection {
+  background: var(--ox-proof-u-red);
+  color: var(--ox-proof-u-flash);
+}
+
+.ox-proof-urus-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ox-proof-urus-sprockets {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 5px;
+  background: rgba(5, 6, 9, 0.84);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ox-proof-urus-sprockets-l {
+  left: 0;
+  border-right: 1px solid rgba(184, 178, 166, 0.16);
+}
+
+.ox-proof-urus-sprockets-r {
+  right: 0;
+  border-left: 1px solid rgba(184, 178, 166, 0.16);
+}
+
+.ox-proof-urus-hole {
+  display: block;
+  width: 11px;
+  height: 18px;
+  border-radius: 2px;
+  background: #141922;
+  border: 1px solid rgba(210, 220, 232, 0.14);
+}
+
+.ox-proof-urus-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ox-proof-urus-tripod {
+  position: absolute;
+  left: clamp(32px, 7vw, 126px);
+  bottom: clamp(88px, 14vh, 148px);
+  width: clamp(120px, 14vw, 220px);
+  height: auto;
+  opacity: 0.92;
+}
+
+.ox-proof-urus-svg {
+  position: relative;
+  width: min(72vw, 940px);
+  max-height: 78vh;
+  height: auto;
+  transform: translate(6%, 4%);
+  animation: ox-proof-urus-glare 6.5s ease-in-out infinite;
+}
+
+@keyframes ox-proof-urus-glare {
+  0%, 100% {
+    opacity: 0.96;
+    transform: translate(6%, 4%) scale(1);
+  }
+  42% {
+    opacity: 1;
+    transform: translate(6%, 3.6%) scale(1.008);
+  }
+}
+
+.ox-proof-urus-header {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 560px;
+}
+
+.ox-proof-urus-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Courier Prime', monospace;
+  font-size: clamp(11px, 1vw, 13px);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.ox-proof-urus-stamp-code {
+  background: var(--ox-proof-u-red);
+  color: var(--ox-proof-u-flash);
+  padding: 4px 10px 3px;
+  font-weight: 700;
+}
+
+.ox-proof-urus-stamp-sub {
+  color: var(--ox-proof-u-ash);
+  border: 1px solid rgba(184, 178, 166, 0.36);
+  padding: 3px 9px 2px;
+}
+
+.ox-proof-urus-title {
+  margin: 0;
+  font-family: 'Six Caps', sans-serif;
+  font-weight: 400;
+  font-size: clamp(72px, 10.2vw, 152px);
+  line-height: 0.84;
+  letter-spacing: 0.055em;
+  color: var(--ox-proof-u-flash);
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.72);
+}
+
+.ox-proof-urus-billing {
+  position: relative;
+  z-index: 3;
+  grid-row: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  max-width: min(56vw, 620px);
+  padding-top: 12px;
+  border-top: 1px solid rgba(242, 245, 250, 0.24);
+}
+
+.ox-proof-urus-credits {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-family: 'Courier Prime', monospace;
+  font-size: clamp(11px, 1.05vw, 13px);
+  letter-spacing: 0.14em;
+  color: #dfe4ec;
+}
+
+.ox-proof-urus-sep {
+  color: var(--ox-proof-u-red);
+  font-weight: 700;
+}
+
+.ox-proof-urus-sig {
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--ox-proof-u-ash);
+}
+
+@media (max-width: 760px) {
+  .th-ox-proof-last-urus {
+    padding: 20px 28px 136px;
+  }
+
+  .ox-proof-urus-sprockets {
+    width: 14px;
+    padding: 12px 2px;
+  }
+
+  .ox-proof-urus-hole {
+    width: 8px;
+    height: 12px;
+  }
+
+  .ox-proof-urus-svg {
+    width: 96vw;
+    transform: translate(0, 2%);
+  }
+
+  .ox-proof-urus-tripod {
+    left: 22px;
+    bottom: 204px;
+    width: 96px;
+  }
+
+  .ox-proof-urus-billing {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ox-proof-urus-svg {
+    animation: none;
+  }
+}

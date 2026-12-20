@@ -1,0 +1,118 @@
+.th-ox-proof-millefleurs {
+  --ox-proof-mf-indigo: #121b31;
+  --ox-proof-mf-ivory: #f4ecdc;
+  --ox-proof-mf-madder: #9e2e36;
+  --ox-proof-mf-gold: #d6a33e;
+  --ox-proof-mf-sage: #467456;
+
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background: var(--ox-proof-mf-indigo);
+  color: var(--ox-proof-mf-ivory);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(38px, 5.4vw, 62px) clamp(38px, 5.4vw, 68px) clamp(38px, 5.2vw, 60px);
+  box-sizing: border-box;
+  isolation: isolate;
+}
+
+.th-ox-proof-millefleurs ::selection {
+  background: var(--ox-proof-mf-madder);
+  color: var(--ox-proof-mf-ivory);
+}
+
+.ox-proof-mf-loom {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ox-proof-mf-scroll {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 22px 11px;
+  background: rgba(15, 22, 41, 0.86);
+  border: 1.5px solid var(--ox-proof-mf-gold);
+  box-shadow: 0 10px 30px rgba(4, 7, 15, 0.55);
+  justify-self: start;
+}
+
+.ox-proof-mf-title {
+  margin: 0;
+  font-family: 'Cormorant Unicase', serif;
+  font-weight: 600;
+  font-size: clamp(34px, 4.4vw, 64px);
+  line-height: 0.94;
+  letter-spacing: 0.10em;
+  color: var(--ox-proof-mf-ivory);
+}
+
+.ox-proof-mf-sub {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(12px, 1.05vw, 14px);
+  letter-spacing: 0.24em;
+  color: #ebd08f;
+}
+
+.ox-proof-mf-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 40px 44px;
+  box-sizing: border-box;
+}
+
+.ox-proof-mf-cow {
+  width: min(74vw, 900px);
+  max-height: 76vh;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 16px 32px rgba(6, 10, 22, 0.65));
+}
+
+.ox-proof-mf-footer {
+  position: relative;
+  z-index: 3;
+  grid-row: 3;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-end;
+}
+
+.ox-proof-mf-sig {
+  font-family: 'EB Garamond', serif;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  color: #f3e9d3;
+  background: rgba(15, 22, 41, 0.88);
+  border: 1px solid rgba(214, 163, 62, 0.58);
+  padding: 5px 14px;
+  max-width: min(56vw, 500px);
+}
+
+@media (max-width: 760px) {
+  .th-ox-proof-millefleurs {
+    padding: 32px 24px 136px;
+  }
+
+  .ox-proof-mf-cow {
+    width: 92vw;
+    max-height: 60vh;
+  }
+
+  .ox-proof-mf-sig {
+    max-width: 100%;
+  }
+}
