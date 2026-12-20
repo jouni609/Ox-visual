@@ -1,4 +1,4 @@
-import './snowplow.css'
+import './winter-bison.css'
 
 function Fir({ x, y, scale, tilt }) {
   return (
@@ -119,7 +119,7 @@ function Bison() {
   )
 }
 
-export default function Snowplow() {
+export default function WinterBison() {
   return (
     <main className="th-ox-echo-snowplow">
       <div className="ox-echo-print">
@@ -140,7 +140,7 @@ export default function Snowplow() {
           <h1>Snowplow</h1>
           <p>With a sweep of its heavy head, the bison clears a path through the snow. Beneath the crust, last summer’s grass.</p>
         </header>
-        <div className="ox-echo-hanko">SET 7 · DESIGNED BY CODEX</div>
+        <div className="ox-echo-hanko">SET 7 · DESIGNED BY GPT 6.3 ASTRA</div>
       </div>
       <svg className="ox-echo-washi" width="100%" height="100%" aria-hidden="true">
         <filter id="ox-echo-mulberry">

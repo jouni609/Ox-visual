@@ -107,7 +107,7 @@ export default function Ankole() {
         </figure>
         <div className="ox-echo-span">
           <p>Ankole-Watusi horns sweep up from broad bases. Between the tips, a whole armful of sky.</p>
-          <div className="ox-echo-imprint">SET 7 · DESIGNED BY CODEX</div>
+          <div className="ox-echo-imprint">SET 7 · DESIGNED BY GPT 6.3 ASTRA</div>
         </div>
       </div>
     </main>

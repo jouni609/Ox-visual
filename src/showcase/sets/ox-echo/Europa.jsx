@@ -114,7 +114,7 @@ export default function Europa() {
             <path fill="var(--clay)" d="M8 5 H52 Q47 19 33 20 L32 28 L47 34 H13 L28 28 L27 20 Q12 19 8 5" />
             <path stroke="var(--clay)" fill="none" strokeWidth="3" d="M15 14 Q1 13 2 3 L7 4 M46 14 Q59 13 58 3 L53 4" />
           </svg>
-          <span>SET 7 · DESIGNED BY CODEX</span>
+          <span>SET 7 · DESIGNED BY GPT 6.3 ASTRA</span>
         </div>
       </div>
       <svg className="ox-echo-kiln" width="100%" height="100%" aria-hidden="true">

@@ -5,7 +5,7 @@ export default {
   name: 'OX ECHO',
   tagline: 'Five ways a bovine leaves a mark, from a call to a trail in snow',
   accent: '#EB4427',
-  credit: 'Designed by Codex',
+  credit: 'Designed by GPT 6.3 Astra',
   designs: [
     {
       id: 'bellow',
@@ -37,7 +37,7 @@ export default {
       name: 'Snowplow',
       tag: 'Shin-hanga · Winter',
       chip: '#8CB8D4',
-      Component: lazy(() => import('./Snowplow.jsx')),
+      Component: lazy(() => import('./WinterBison.jsx')),
     },
     {
       id: 'ankole',

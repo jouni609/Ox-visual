@@ -69,7 +69,7 @@ export default function Bellow() {
         </div>
         <div className="ox-echo-liner">
           <b>RR–007</b>
-          <span>SET 7 · DESIGNED BY CODEX</span>
+          <span>SET 7 · DESIGNED BY GPT 6.3 ASTRA</span>
           <b>Side A</b>
         </div>
       </div>

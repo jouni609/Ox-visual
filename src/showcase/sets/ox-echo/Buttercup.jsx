@@ -84,8 +84,8 @@ function DairySeal() {
       <circle cx="80" cy="80" r="76" stroke="var(--ink)" strokeWidth="5" strokeDasharray="2 4" fill="var(--milk)" />
       <circle cx="80" cy="80" r="71" fill="var(--ink)" />
       <circle cx="80" cy="80" r="50" fill="var(--milk)" />
-      <text fill="var(--milk)" letterSpacing="2.4">
-        <textPath href="#ox-echo-seal-type" startOffset="50%" textAnchor="middle">SET 7 · DESIGNED BY CODEX</textPath>
+      <text fill="var(--milk)" letterSpacing="1.1">
+        <textPath href="#ox-echo-seal-type" startOffset="50%" textAnchor="middle">SET 7 · DESIGNED BY GPT 6.3 ASTRA</textPath>
       </text>
       <g stroke="var(--ink)" aria-hidden="true">
         <Blossom x={80} y={80} size={.68} />

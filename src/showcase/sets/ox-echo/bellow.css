@@ -127,7 +127,7 @@
 
 .ox-echo-liner {
   bottom: 6%;
-  width: max(32%, 305px);
+  width: max(32%, 345px);
   border-block: 2px solid;
   padding: .75em 0;
   display: flex;
@@ -149,7 +149,7 @@
   .ox-echo-sleeve h1 { font-size: 14vw; }
 }
 
-@media (min-aspect-ratio: 6/5) and (max-width: 1080px) {
+@media (min-aspect-ratio: 6/5) and (max-width: 1200px) {
   .ox-echo-liner { bottom: 99px; }
   .ox-echo-notes { bottom: 25%; }
 }
@@ -181,8 +181,8 @@
   .ox-echo-sleeve h1 { top: 74px; font-size: 25vw; }
   .ox-echo-call { top: calc(69px + 25vw); width: 104%; height: calc(100% - 25vw - 401px); }
   .ox-echo-rings { transform: none; }
-  .ox-echo-notes { bottom: 222px; }
+  .ox-echo-notes { bottom: 242px; }
   .ox-echo-notes h2 { font-size: 5.5vw; }
   .ox-echo-notes p { max-width: 59ch; }
-  .ox-echo-liner { bottom: 180px; }
+  .ox-echo-liner { bottom: 200px; }
 }

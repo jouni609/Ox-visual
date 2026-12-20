@@ -75,6 +75,7 @@
 
 .ox-echo-imprint {
   display: inline-block;
+  white-space: nowrap;
   position: relative;
   margin-top: 2.8em;
   transform: rotate(-4deg);
@@ -87,6 +88,10 @@
   border-radius: 100%;
   outline: 2px solid var(--pink);
   outline-offset: 4px;
+}
+
+@media (max-width: 1100px) {
+  .ox-echo-span { bottom: max(11%, 100px); }
 }
 
 @media (max-aspect-ratio: 6/5), (max-width: 860px) {
@@ -107,5 +112,5 @@
 
 @media (min-width: 520px) and (max-width: 716px) {
   .ox-echo-crown { width: 104%; left: -3%; top: 20%; }
-  .ox-echo-span { bottom: 185px; }
+  .ox-echo-span { bottom: 202px; }
 }
