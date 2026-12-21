@@ -1,0 +1,46 @@
+.th-ox-telltale-sounding {
+  min-height: 100vh;
+  height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  --ground: #031124;
+  --ink: #fff3bb;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: 'Barlow Condensed', sans-serif;
+}
+.th-ox-telltale-sounding svg, .th-ox-telltale-sounding small, .ox-telltale-billing { position: absolute; }
+.ox-telltale-water, .ox-telltale-sea-grain { inset: 0; width: 100%; height: 100%; }
+.ox-telltale-sea-grain { opacity: .31; mix-blend-mode: overlay; pointer-events: none; }
+.ox-telltale-ship { width: min(18vw, 23vh); bottom: 86.8%; left: 62%; transform: translateX(-50%); }
+.ox-telltale-abyss { width: min(66vw, 93vh); right: 2%; top: 52.5%; transform: translateY(-50%); }
+.ox-telltale-billing { top: 58%; left: 5%; transform: translateY(-50%); }
+.ox-telltale-billing h1 {
+  margin: .13em 0 .19em;
+  font: 400 min(10.5vw, 16vh)/1 'Anton', Impact, sans-serif;
+  letter-spacing: -.025em;
+  transform-origin: left center;
+  transform: scaleX(.88);
+}
+.ox-telltale-billing span { display: block; font-size: .54em; color: #ffb346; margin-bottom: .12em; }
+.ox-telltale-billing p { margin: 0; font-size: min(1.6vw, 2.7vh); font-weight: 600; letter-spacing: .24em; }
+.ox-telltale-billing b { color: #ffb346; }
+.th-ox-telltale-sounding small { bottom: 5%; left: 5%; font-size: max(12px,1vw); letter-spacing: .18em; }
+.ox-telltale-bell { transform-box: fill-box; transform-origin: 50% 0%; animation: ox-telltale-toll 3.8s ease-in-out infinite; }
+.ox-telltale-peal { transform-box: fill-box; transform-origin: center; animation: ox-telltale-ring 1.9s ease-out infinite; }
+@keyframes ox-telltale-toll { 0%,100% { transform: rotate(14deg); } 50% { transform: rotate(-17deg); } }
+@keyframes ox-telltale-ring { 0% { opacity: 0; transform: scale(.5); } 20% { opacity: .8; } 100% { transform: scale(1.48); opacity: 0; } }
+@media (max-aspect-ratio: 11/10) {
+  .ox-telltale-ship { left: 50%; width: min(35vw,22vh); }
+  .ox-telltale-abyss { top: 13%; width: min(100vw,54vh); right: 50%; transform: translateX(50%); }
+  .ox-telltale-billing { left: 0; width: 100%; text-align: center; top: 68%; }
+  .ox-telltale-billing h1 { font-size: min(16vw,8vh); transform: none; white-space: nowrap; }
+  .ox-telltale-billing span { display: inline; margin-right: .25em; }
+  .ox-telltale-billing p { font-size: min(3.7vw,2vh); }
+  .th-ox-telltale-sounding small { bottom: 18%; left: 0; text-align: center; width: 100%; }
+}
+.th-ox-telltale-sounding ::selection { color: var(--ground); background: var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+  .th-ox-telltale-sounding * { animation: none !important; }
+}

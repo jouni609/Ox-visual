@@ -1,0 +1,52 @@
+.th-ox-telltale-wire {
+  min-height: 100vh;
+  height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  --ground: #ffedc5;
+  --ink: #151636;
+  color: var(--ink);
+  background: var(--ground);
+  text-align: center;
+  font-family: 'Jost', sans-serif;
+}
+.ox-telltale-cover { position: absolute; inset: 1.8vmin; border: 5px double; outline: 1.8vmin solid var(--ink); }
+.ox-telltale-cover::after { content: ''; position: absolute; inset: 5px; border: 2px solid #ef4b29; }
+.ox-telltale-cover i { position: absolute; left: 0; top: 0; width: 10vmin; aspect-ratio: 1; background: repeating-linear-gradient(45deg,var(--ink) 0 6%,#ffedc5 6% 10%,#ef4b29 10% 18%); clip-path: polygon(0 0,100% 0,0 100%); }
+.ox-telltale-cover i:nth-child(even) { left: auto; right: 0; scale: -1 1; }
+.ox-telltale-cover i:nth-child(n+3) { top: auto; bottom: 0; rotate: x 180deg; }
+.ox-telltale-song { position: absolute; top: 6%; width: 100%; }
+.ox-telltale-song p { margin: 0; letter-spacing: .45em; font-weight: 700; font-size: min(2vh,1.5vw); }
+.ox-telltale-song p::before,.ox-telltale-song p::after { content: ''; display: inline-block; vertical-align: middle; width: 8vw; border-block: 2px solid; height: 3px; margin: 0 1.5em; }
+.ox-telltale-song h1 { margin: .05em 0; font: 400 min(11vw,15vh)/1.05 'Limelight',Georgia,serif; text-shadow: .027em .027em var(--ground), .041em .041em #ef4b29; }
+.ox-telltale-staff { position: absolute; width: min(88vw,116vh); left: 50%; top: 60%; transform: translate(-50%,-50%); overflow: visible; }
+.ox-telltale-print { position: absolute; left: 12%; bottom: 12%; }
+.ox-telltale-print p { font: 400 min(2.6vw,4vh)/1.1 'Limelight',serif; margin: 0 0 .3em; }
+.ox-telltale-print span { display: block; font: italic 500 .63em 'Jost',sans-serif; }
+.ox-telltale-print small { font-size: max(11px,.86vw); letter-spacing: .14em; }
+.ox-telltale-print-grain { position: absolute; inset: 0; opacity: .21; mix-blend-mode: multiply; pointer-events: none; }
+.ox-telltale-landing { animation: ox-telltale-alight 5.3s ease-in-out infinite; }
+.ox-telltale-beat { animation: ox-telltale-wings 5.3s ease-in-out infinite; }
+@keyframes ox-telltale-alight {
+  0%, 22%, 100% { transform: none; }
+  46% { transform: translate(-41px,-50px) rotate(13deg); }
+  73% { transform: translate(-36px,-32px); }
+}
+@keyframes ox-telltale-wings {
+  0%,22%,100% { transform: rotate(-54deg) scaleY(.26); }
+  34%,56%,78% { transform: rotate(12deg); }
+  45%,67%,89% { transform: rotate(-45deg) scaleY(.38); }
+}
+@media (max-aspect-ratio: 11/10) {
+  .ox-telltale-song { top: 9%; }
+  .ox-telltale-song p { font-size: min(3.1vw,2vh); }
+  .ox-telltale-song h1 { width: 80%; margin: .35em auto; font-size: min(16vw,8vh); line-height: .96; }
+  .ox-telltale-staff { width: min(88vw,71vh); top: 52%; }
+  .ox-telltale-print { left: 0; width: 100%; bottom: 20%; }
+  .ox-telltale-print p { font-size: min(7vw,3.8vh); }
+}
+.th-ox-telltale-wire ::selection { color: var(--ground); background: var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+  .th-ox-telltale-wire * { animation: none !important; }
+}

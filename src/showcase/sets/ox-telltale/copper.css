@@ -1,0 +1,30 @@
+.th-ox-telltale-copper {
+  min-height: 100vh;
+  height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  --ground: #0c0b10;
+  --ink: #e7ae77;
+  background: radial-gradient(ellipse at 54% 46%,#2b1c1c,transparent 58%), var(--ground);
+  color: var(--ink);
+  font-family: 'Cormorant Garamond',Georgia,serif;
+}
+.ox-telltale-inlay, .ox-telltale-plains { position: absolute; }
+.ox-telltale-inlay { width: min(81vw,116vh); left: 50%; top: 43%; transform: translate(-50%,-50%); }
+.ox-telltale-plains { width: 100%; height: 100%; inset: 0; opacity: .76; }
+.ox-telltale-etch { position: absolute; text-align: center; left: 57%; bottom: 13%; transform: translateX(-50%); }
+.ox-telltale-etch h1 { font: 400 min(5.2vw,7.7vh)/1 'Cormorant Garamond',Georgia,serif; font-variant: small-caps; margin: 0 0 .22em; letter-spacing: .085em; }
+.ox-telltale-etch small { white-space: nowrap; font: 400 max(11px,.87vw) 'Jost',sans-serif; letter-spacing: .21em; }
+.ox-telltale-shine { animation: ox-telltale-gild 7s linear infinite; }
+@keyframes ox-telltale-gild { to { transform: translateX(1700px); } }
+@media (max-aspect-ratio: 11/10) {
+  .ox-telltale-inlay { width: min(101vw,78vh); top: 39%; }
+  .ox-telltale-etch { left: 50%; bottom: 25%; }
+  .ox-telltale-etch h1 { font-size: min(11vw,7vh); }
+  .ox-telltale-plains { height: 63%; top: auto; }
+}
+.th-ox-telltale-copper ::selection { color: var(--ground); background: var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+  .th-ox-telltale-copper * { animation: none !important; }
+}

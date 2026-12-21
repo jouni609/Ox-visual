@@ -1,0 +1,41 @@
+.th-ox-telltale-spots {
+  min-height: 100vh;
+  height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  --ground: #ffce37;
+  --ink: #212036;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: 'Lilita One', sans-serif;
+}
+.ox-telltale-hills { position: absolute; width: 100%; height: 34%; bottom: 0; }
+.ox-telltale-meadow { position: absolute; right: 3%; bottom: 16%; width: min(62vw,89vh); overflow: visible; }
+.ox-telltale-jacket { position: absolute; left: 5%; top: 16%; transform: rotate(-8deg); text-align: center; }
+.ox-telltale-jacket h1 { margin: 0; font: 400 min(10vw,14vh)/.91 'Lilita One',sans-serif; letter-spacing: -.035em; }
+.ox-telltale-jacket span { display: block; }
+.ox-telltale-jacket b { display: inline-block; font-weight: 400; }
+.ox-telltale-jacket span + span { font-size: 1.4em; color: #b22a29; text-shadow: .027em .028em #fff7cc; }
+.ox-telltale-jacket p { font-size: min(2.1vw,3.8vh); margin-top: 1.4em; }
+.th-ox-telltale-spots small { position: absolute; left: 4%; bottom: 4%; letter-spacing: .12em; color: #ffefb6; background: #155944; padding: 5px 10px; }
+.ox-telltale-spots-grain { position: absolute; inset: 0; opacity: .24; pointer-events: none; mix-blend-mode: multiply; }
+.ox-telltale-flutter { animation: ox-telltale-release 3.9s ease-in-out infinite; }
+@keyframes ox-telltale-release {
+  0%,100% { transform: translate(-9px,12px) rotate(9deg); }
+  31% { transform: translate(4px,-12px) scaleX(.55); }
+  54% { transform: translate(12px,-24px) rotate(-13deg); }
+  76% { transform: translate(2px,-3px) scaleX(.68); }
+}
+@media (max-aspect-ratio: 11/10) {
+  .ox-telltale-jacket { left: 0; width: 100%; top: 7%; }
+  .ox-telltale-jacket h1 { font-size: min(18vw,10vh); }
+  .ox-telltale-jacket p { font-size: min(5vw,2.6vh); margin: .95em 0; }
+  .ox-telltale-meadow { right: 50%; transform: translateX(50%); bottom: 23%; width: min(99vw,53vh); }
+  .ox-telltale-hills { height: 32%; }
+  .th-ox-telltale-spots small { bottom: 16%; font-size: 11px; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+}
+.th-ox-telltale-spots ::selection { color: var(--ground); background: var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+  .th-ox-telltale-spots * { animation: none !important; }
+}
