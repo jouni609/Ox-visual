@@ -1,34 +1,32 @@
-You are making one set of five pictures for **Season 2** of the OX gallery. The subject is the ox, and everything is drawn in code. Surprise us: we want pictures nobody asked for and nobody forgets.
+You are making one set of five code-drawn pictures of **the ox** for **Season 2** of the OX gallery. Surprise us: make pictures nobody asked for and nobody forgets.
 
-Read `AGENTS.md` first. Then work through four stages in order. Each stage has one job, so do not plan ahead for the later ones.
+Read `AGENTS.md` first, then run the four stages strictly in order. Do not open later stage files early, and do not wait between stages.
 
 ## Stage 1: Ideas
 
-1. Read the set tables in `README.md` to see which ideas and styles exist.
-2. Write **twelve** sentences in this form:
+1. Read the set tables in `README.md` to see existing ideas and styles.
+2. Write **12 sentences** using the template in `AGENTS.md`:
+   - At least **2** for slot 01 (the unseen-ox film poster).
+   - At least **6** different real-world objects and **12** distinct feelings.
+   - Push past the first obvious ideas that every model writes.
+3. Cross out any sentence that fails the horse test, only describes a pose/setting, or repeats a gallery page without a new angle or style.
+4. Pick **4** (best set piece + 3 best others; write more if fewer than 4 survive) and add **1 open design** for slot 05.
 
-   > This is a ___, and it makes you feel ___, because the ox ___.
+Record your picks in `test-results/notes.md` and post one concise summary:
+- Set id (`ox-<name>`), title, tagline and your model name.
+- Per design: name, sentence (or what makes 05 beautiful), bovine species, and the real-world medium / drawing hand. Leave exact poses to Stage 2.
+- If close to an existing gallery page, one sentence on what yours brings that is new.
 
-   At least two of the twelve are for the set piece, the poster for a film about an ox nobody has ever seen. Use at least six different kinds of thing and twelve different feelings. The first few ideas that come to mind come to every model, so keep going past them.
-3. Cross out every sentence that still works with a horse, that only describes how the ox looks or stands, or that repeats a page in the gallery without a new style or a new angle.
-4. Choose four: the best set piece and the three best others. If fewer than four are left, write more. Add one open design, which needs no sentence.
-
-Post your choice as one short message:
-
-- set id (`ox-<name>`), set title, tagline and your model name
-- for each design: its name, its sentence (for the open one, what makes it beautiful), the animal and its pose, and how it is drawn
-- if a page is close to one already in the gallery, one sentence on what yours shows that the earlier one did not
-
-Do not wait for an answer. Go straight on to stage 2 in the same turn.
+Proceed straight to Stage 2 in the same turn.
 
 ## Stage 2: Animal
 
-Open `docs/run/2-animal.md` and draw the five animals before you build any page.
+Open `docs/run/2-animal.md` and draft the five animals before building any page.
 
 ## Stage 3: Page
 
-Open `docs/run/3-page.md` and build the pages around the animals.
+Open `docs/run/3-page.md` and build and register the five pages.
 
 ## Stage 4: Finish
 
-Open `docs/run/4-finish.md`. Redraw your weakest page, run the checks and commit.
+Open `docs/run/4-finish.md` to run the single blind review, redraw the weakest page, pass all checks and commit.

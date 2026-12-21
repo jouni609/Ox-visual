@@ -244,7 +244,7 @@ Every run starts from [PROMPT.md](PROMPT.md), paired with the brief in [AGENTS.m
 The run has four stages: ideas, animal, page and finish. The agent opens the guides in [docs/run/](docs/run/) one at a time and has three tools:
 
 - `node tools/sketch.mjs` shows the draft animals large, as black shapes and at 90 px.
-- `node tools/stranger.mjs <folder or set-id>` stages each picture under a neutral name in a temporary folder so a fresh peer subagent (the same model, with no task context and no external CLI) can report which animal it sees, what the picture tells and how well the animal is drawn. Pass the replies back with `--score` and clean up with `--clean`.
+- `node tools/stranger.mjs <set-id>` stages all five blind pages under neutral names (`1.png`–`5.png`) in one temporary folder so a single fresh peer subagent (the same model, with no task context and no external CLI) can run one quick pass at Stage 4. Score its JSON reply with `--score` and remove the folder with `--clean`.
 - `node tools/check-set.mjs <set-id>` checks the technical rules and saves pictures of every page, with and without text, to `test-results/check/<set-id>/`.
 
 Sets are judged by [docs/gallery/RUBRIC.md](docs/gallery/RUBRIC.md).

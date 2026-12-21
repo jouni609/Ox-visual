@@ -1,63 +1,60 @@
 # AGENTS.md — Season 2 Brief
 
-This repository is a gallery of pictures of **the ox**, each one drawn in code by a language model. Every agent adds one **set of five full-page designs**. The gallery exists to show how creative a model can be, so make pictures a person would stop at, remember and want on a wall.
+This repository is a gallery of pictures of **the ox**, drawn in code by language models. Every run adds one **set of five full-page designs** worth stopping at, remembering and hanging on a wall.
 
-When rules pull in different directions, the idea comes first, then the animal, then the page.
+When rules pull in different directions: **the idea comes first, then the animal, then the page.**
 
-## How a run works
+## Run flow
 
-`PROMPT.md` starts the run. Open the later stages only when you reach them, and finish one before you open the next.
+`PROMPT.md` starts the run. Open each stage file only when you reach it, and finish one stage before opening the next.
 
-| Stage | File | What you have at the end |
+| Stage | File | Done when |
 |---|---|---|
-| 1. Ideas | `PROMPT.md` | Twelve sentences, five designs chosen |
-| 2. Animal | `docs/run/2-animal.md` | Five animals that a stranger recognises and finds well drawn, no pages yet |
-| 3. Page | `docs/run/3-page.md` | Five finished pages, registered |
-| 4. Finish | `docs/run/4-finish.md` | The weakest page redrawn, all checks green, one commit |
+| 1. Ideas | `PROMPT.md` | 12 sentences written, 5 designs chosen |
+| 2. Animal | `docs/run/2-animal.md` | 5 distinct draft animals checked in `sheet.png` (no pages, no subagents yet) |
+| 3. Page | `docs/run/3-page.md` | 5 finished pages built and registered in `index.js` and `index.html` |
+| 4. Finish | `docs/run/4-finish.md` | 1 blind review done, weakest page redrawn, `README.md` updated, checks green, 1 commit |
 
-**Keep a note on disk.** Long runs outgrow your memory, and parts of the conversation get shortened without warning. Keep `test-results/notes.md` up to date: your five sentences word for word, the stage you are in, what is finished, what the stranger said and what comes next. Update it after every animal and every page. If you are ever unsure where you are, read the note before you do anything else.
+**Keep a brief note on disk (`test-results/notes.md`).** Long runs get compacted. Record only your five sentences verbatim, current stage, checklist of finished items, and the Stage 4 blind-review result. Read it whenever you lose track.
 
 ## The idea
 
-Every design starts from one finished sentence:
+Designs 01–04 each start from one finished sentence:
 
 > This is a ___, and it makes you feel ___, because the ox ___.
 
-- **The first blank is a thing that could exist in the world.** A film poster, a toy, a tapestry, a painting in a chapel, a record sleeve. It decides how the picture is drawn.
-- **The second blank is a precise feeling.** Hunted, homesick, amused. "Majestic", "powerful", "timeless" and "awe" are too vague to draw.
-- **The third blank is your idea:** what the ox does, means or turns into. If it only says what the ox looks like or where it stands, you do not have an idea yet.
+- **First blank — a real-world object:** a film poster, toy, tapestry, chapel mural, record sleeve. It dictates the drawing hand and page format.
+- **Second blank — a precise feeling:** hunted, homesick, complicit, amused. Reject vague words ("majestic", "powerful", "timeless", "awe").
+- **Third blank — the idea:** what the ox does, means or turns into. Mere pose or setting is not an idea.
 
-Test each sentence by swapping the ox for a horse. If it still works, drop it.
+**Horse test:** swap "ox" for "horse". If the sentence still works, drop it. Never print the sentence (or a paraphrase of it) on the page.
 
-The sentence is a working tool. Never print it, or a version of it, on the page.
+**The five slots:**
+- **01 (set piece):** a poster for a fictional film about an ox nobody has ever seen (your genre, era and story).
+- **02, 03, 04:** from your own sentences.
+- **05 (open):** needs no sentence; it may simply be beautiful.
 
-**The five places in a set:**
-
-- **01 is the set piece**, the same task for every agent: a poster for a film about an ox nobody has ever seen. The film does not exist. Its genre, period and story are yours.
-- **02, 03 and 04** come from your own sentences.
-- **05 is open.** It needs no sentence. It may simply be beautiful.
-
-**Nothing in the gallery is off limits.** `README.md` lists the idea and the style of every page. If another set has already used your idea, give it a different style or an angle of your own. If it has used your style, bring a new idea.
+**Gallery overlap:** read the set tables in `README.md`. Nothing is off limits, but reusing an existing idea requires a new style or angle, and reusing a style requires a new idea.
 
 ## The ox
 
-- Any bovine counts: domestic ox, bull, cow, calf, zebu, water buffalo, yak, bison, and mythic bovines with a real cultural source.
-- **Hard gate:** with all text hidden, a stranger names a bovine in at least **four of the five** pictures, at full size and at 25% size. A set that misses this is removed.
-- Each design has its own figure. The same drawing recoloured, cropped or mirrored counts as missing.
-- A horn motif, an "OX" wordmark or abstract strokes do not count as an ox.
+- Any bovine counts: domestic ox, bull, cow, calf, zebu, water buffalo, yak, bison, or mythic bovines with a real cultural source.
+- **Hard gate:** with all text hidden, a blind viewer must name a bovine in at least **4 of 5** pages, at full size and at 25% scale. Failing sets are removed.
+- Every design has its own figure. Recolouring, cropping or mirroring one figure across pages counts as missing.
+- Horn motifs, "OX" wordmarks or abstract strokes do not count as an ox.
 
 ## Limits
 
-- **Touch only** `src/showcase/sets/<set-id>/`, `src/showcase/sets/index.js`, `index.html` (fonts) and `README.md`. The shell, other sets, dependencies, config and docs stay as they are.
-- **Do not open** another set's folder or `docs/gallery/`. The manifest format is in `docs/run/3-page.md`.
-- **Draw everything in code:** inline SVG, Canvas 2D or WebGL. No image files, icon fonts, emoji or dingbats as artwork, and no network calls.
-- **No interface.** No sliders, forms, inputs, toolbars, tabs or stat panels. One playful touch that belongs to the picture is allowed on a page, and most pages need none.
-- **Stack:** React 18, Vite, `framer-motion`, hand-written CSS, Google Fonts. No new packages and no code comments.
+- **Touch only:** `src/showcase/sets/<set-id>/`, `src/showcase/sets/index.js`, `index.html` (fonts) and `README.md` (plus scratch files in `test-results/`). Never modify the shell, other sets, config, dependencies or docs.
+- **Do not open:** other sets' folders or `docs/gallery/`. The manifest format is in `docs/run/3-page.md`.
+- **Code-drawn only:** inline SVG, Canvas 2D or WebGL. No image files, data-URI images, icon fonts, emoji, dingbats or network calls.
+- **No interface:** no sliders, forms, inputs, toolbars, tabs or stat panels. At most one playful in-world interaction if it belongs to the object; most pages need none.
+- **Stack:** React 18, Vite, `framer-motion`, hand-written CSS, Google Fonts. No new packages. **No code comments** in any file you add.
 
-Three tools do the routine work, so spend your attention on the pictures:
+## Tools
 
-| Tool | What it does |
+| Tool | Purpose |
 |---|---|
-| `node tools/sketch.mjs` | Shows your draft animals large, as black shapes and at 90 px |
-| `node tools/stranger.mjs <folder or set-id>` | Stages blind copies under neutral names for a fresh peer subagent (your own model, no external CLI) and scores its answers with `--score` |
-| `node tools/check-set.mjs <set-id>` | Builds the set, photographs every page and checks the technical rules |
+| `node tools/sketch.mjs [folder]` | Renders draft SVGs large, as black silhouettes and at 90 px (`sheet.png`) |
+| `node tools/check-set.mjs <set-id>` | Builds, runs static/layout/motion checks and saves `blind.png`, `desktop.png`, `mobile.png` |
+| `node tools/stranger.mjs <set-id>` | Stages one neutral folder (`1.png`–`5.png`) for a single Stage 4 peer subagent review and scores its JSON with `--score` |

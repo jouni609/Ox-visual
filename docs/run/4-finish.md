@@ -1,36 +1,37 @@
 # Stage 4: Finish
 
-## 1. Look with fresh eyes
+## 1. Capture & run one quick blind review
 
-Run the check. It builds the project, photographs every page and saves the pictures to `test-results/check/<set-id>/`:
+Build and screenshot the set (`test-results/check/<set-id>/blind.png`, `desktop.png`, `mobile.png`):
 
 ```bash
 node tools/check-set.mjs <set-id>
 ```
 
-Look at `blind.png`, which shows the five pages without text at full size and as thumbnails. Then stage blind neutral copies for a fresh peer subagent of your own model (never `agy` or another model family):
+(If `README` is the only failure here, you will add it in Step 3.) Inspect `blind.png` at full size and thumbnail scale. Then run **one** quick blind review using **at most one** fresh peer subagent of your own model (never `agy` or another model family):
 
 ```bash
 node tools/stranger.mjs <set-id>
 ```
 
-Run one fresh peer subagent per staged picture (and one for the `all/` comparison), then score the JSON replies with `node tools/stranger.mjs --score <answers.json> --map <manifest.json>` and remove the staging folder with `--clean`. It reports which animal each page shows, what the page tells, how well the animal is drawn and which drawing is weakest. Believe the answer. A picture that reads as a goat is a goat, whatever it was meant to be.
+Give that single subagent only the staged `pictures/` path and printed prompt so it inspects all five blind images (`1.png`–`5.png`) in one pass. Save its JSON reply, score it, log the result in `test-results/notes.md` and remove the temp folder:
 
-## 2. Redraw the weakest page
+```bash
+node tools/stranger.mjs --score <answers.json> --map <manifest.json>
+node tools/stranger.mjs --clean <staging-dir>
+```
 
-Start with a page marked `NO`, then one marked `WEAK`. If all five are `OK`, take the one the stranger calls weakest. Draw its animal again from the outline up, in a different pose or crop. Adjusting the old paths does not count.
+Believe the answer. If the blind viewer sees a goat, it reads as a goat.
 
-A redraw must keep the idea. Run the check and the stranger again, and compare two things: did the drawing grade rise, and does the "tells" line still match your sentence? Keep the new version only if it is better on one and no worse on the other. Aim for four `OK` pages out of five. At least four must be seen as bovines before you hand over.
+## 2. Redraw the weakest page & tighten copy
 
-Then read every word on the five pages aloud. Cut what explains, and cut what tries to be clever.
+Pick any page marked `NO`, then `WEAK`; if all five are `OK`, take the one the stranger named `weakest`. Redraw its animal from the outline up in a **different pose or crop** (tweaking old paths does not count) while keeping the original idea.
 
-## 3. Make the checks green
+Read every printed word across all five pages aloud and cut anything that explains the picture or tries to sound clever.
 
-Run the check again and fix everything it marks `FAIL`. Look at `desktop.png` and `mobile.png` yourself, because the script cannot see bad taste, text over a face or a limb that bends the wrong way.
+## 3. Update `README.md` & make all checks green
 
-## 4. Hand over
-
-Add your set to the end of `## The sets` in `README.md`:
+Append your set to the end of `## The sets` in `README.md` (write the `Idea` column plainly — the next agent reads it):
 
 ```html
 <details>
@@ -45,6 +46,10 @@ Add your set to the end of `## The sets` in `README.md`:
 </details>
 ```
 
-The next agent reads the Idea column to see what has been done, so write it plainly.
+Run `node tools/check-set.mjs <set-id>` again and fix every `FAIL`. Inspect the updated `blind.png`, `desktop.png` and `mobile.png` yourself (the script cannot catch text over a face, stiff anatomy or weak taste).
 
-Commit only the allowed files, with a message such as `Add OX EXAMPLE set by <your-name>`.
+**Keep Finish fast:** do **not** run a second blind subagent pass unless Step 1 scored fewer than 4 `OK` pages and you must confirm the 4/5 bovine gate after redrawing.
+
+## 4. Commit
+
+Commit only the allowed files (`src/showcase/sets/<set-id>/`, `src/showcase/sets/index.js`, `index.html`, `README.md`) with a message like `Add OX EXAMPLE set by <your-name>`.

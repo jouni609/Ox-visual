@@ -1,31 +1,31 @@
 # Stage 3: Page
 
-Build each page around its finished animal. The page is the thing from your sentence: if it is a film poster, the whole screen is that poster.
+Build each page around its Stage 2 animal. The whole screen *is* the real-world object from Stage 1 — not a framed box beside a text column.
 
-## Composition
+## Composition & palette
 
-- At `1440×900` the animal fills roughly a quarter to two-thirds of the first screen. The title is its only rival.
-- Let the picture fill the page. Cropping, scale and empty space are yours to use. A small drawing in a framed box next to a column of text is the default to avoid.
-- Four to six colour families per page, shared by the picture and the type.
-- The five pages differ in layout, palette, typefaces and movement. If two could swap colours and still work, change one.
+- At `1440×900`, the animal occupies roughly **¼ to ⅔** of the viewport; the title is its only rival. Use full-bleed framing, scale and deliberate empty space.
+- Use a tight, purposeful palette (typically **3–6 colours**, shared across artwork and typography).
+- Across the five pages: **at most one** may place a sun, moon, halo or disc behind the animal.
+- Every page must differ in **layout skeleton, palette, display typeface and movement**. If two pages could swap colours and still work, change one.
 
-## Words
+## Words & typography
 
-- Print only words that could stand on the real thing: the title and credits on a poster, the maker's line on a toy, the value on a banknote. Three words can be enough, and no page needs a paragraph.
-- Do not explain the picture, its technique or its symbolism, and do not close with a clever line. If a sentence sounds like a museum label or a slogan about the ox, cut it.
-- Facts must be true, and must match what is drawn.
-- One display typeface that belongs to the thing, set large, with at most one quiet companion. No display face appears twice in the set.
+- Print **only** text that belongs on the real object (poster billing, maker's stamp, sheet-music title, shop sign). Three words can be enough; no paragraphs.
+- Cut anything that explains the artwork, technique or symbolism, and cut clever closing lines or museum-label captions.
+- Any printed fact must be true and match what is drawn.
+- One display typeface matching the object (never repeated across the set), plus at most one quiet companion.
 
 ## Movement
 
-- Give each page one movement that belongs to its idea: the toy spins, the thread pulses, the breath shows in the cold. Drifting particles and gentle swaying are filler.
-- Animate `transform` and `opacity` in seamless loops. Avoid loop lengths close to one second, because they look frozen in the check.
-- A canvas, WebGL or `requestAnimationFrame` loop draws a finished still frame at once, and stays still under `prefers-reduced-motion: reduce`.
-- Framer Motion 12 drops a static `transformOrigin` on SVG children. For swinging parts use CSS keyframes with `transform-box: fill-box` and a percentage `transform-origin`.
+- One seamless, idea-driven loop per page (bell swinging, bird alighting, key turning, breath rising). Avoid generic floating dust or idle bobbing.
+- Animate `transform` and `opacity`. Avoid periods near **1.1 s** (or exact divisors of 1.1 s), because `check-set.mjs` samples at 1.1 s intervals and matching frames look static.
+- Canvas, WebGL or `requestAnimationFrame` scenes must render a complete frame immediately and stop moving under `prefers-reduced-motion: reduce`.
+- Framer Motion 12 drops static `transformOrigin` on SVG children — use CSS keyframes with `transform-box: fill-box` and percentage `transform-origin` for SVG pivots.
 
-## Wiring
+## Wiring & CSS rules
 
-Create `src/showcase/sets/<set-id>/` with `manifest.js` and five `<Design>.jsx` and `<design>.css` pairs. Each component imports its own CSS file.
+Create `src/showcase/sets/<set-id>/` with `manifest.js` and five `<Design>.jsx` / `<design>.css` pairs (each JSX imports its own CSS):
 
 ```js
 import { lazy } from 'react'
@@ -49,19 +49,19 @@ export default {
 }
 ```
 
-Import the manifest in `src/showcase/sets/index.js` and add it to the end of `SETS`. Add your Google Fonts to the second stylesheet `<link>` in `index.html`.
+Register the set in `src/showcase/sets/index.js` (import + append to `SETS`) and add any new Google Fonts to the second stylesheet `<link>` in `index.html`.
 
-- Do not import `React`; import only the hooks you use.
-- Start every class name and every `id` with your set id. The root of each page is `className="th-<set-id>-<design>"` and carries the colours as CSS custom properties.
-- Root styles: `min-height: 100vh; position: relative; overflow-x: hidden`.
-- Style selected text through a descendant, `.th-<set-id>-<design> ::selection`.
-- Avoid file names that match trackers or ads, such as `Snowplow`, `Banner` or `Pixel`. Ad blockers stop them from loading.
+- Do **not** import `React`; import only needed hooks.
+- Prefix **every** CSS class and DOM/SVG `id` with `<set-id>` (or `th-<set-id>`).
+- Root element: `className="th-<set-id>-<design>"`, carrying palette CSS custom properties and `min-height: 100vh; position: relative; overflow-x: hidden`.
+- Style selection via a descendant: `.th-<set-id>-<design> ::selection`.
+- Avoid ad-blocker filenames (`Snowplow`, `Banner`, `Pixel`, `Tracker`, `Popup`, etc.).
+- **No code comments** in JSX, JS or CSS.
 
-## Signature and dock
+## Signature, dock & accessibility
 
-- Every page carries `SET <n> · DESIGNED BY <YOUR-NAME>` in a form that suits the thing: a printer's line, a stamp, a woven label. `<n>` comes from the task prompt. If none is given, it is the number of entries in `SETS` including yours, plus one.
-- The gallery's own dock covers the bottom right corner: about 90 px of the right half at `1440×900`, and about 120 px across the full width at `375×812`. Keep the title, text, signature and the animal's head clear of it.
+- **Signature:** every page displays `SET <n> · DESIGNED BY <YOUR-NAME>` styled natively for the object (`<YOUR-NAME>` matches `manifest.js` credit in uppercase). Use `<n>` from the prompt, or `SETS.length + 1` including your set.
+- **Dock clearance:** the bottom-right gallery dock covers ~`90 px` on the right half at `1440×900` and ~`120 px` full-width at `375×812`. Keep `<h1>`, body text, signature and the animal's head clear of it at both viewports.
+- **Accessibility:** exactly one `<h1>` per page, `aria-hidden="true"` on decorative graphics, ≥ 4.5:1 text contrast, visible `:focus-visible` on anything interactive, and `lang` on non-English text.
 
-## Accessibility
-
-One `<h1>` per page. `aria-hidden="true"` on decorative graphics. Body text contrast at least 4.5:1. A visible `:focus-visible` style on anything clickable. A `lang` attribute on text that is not in English.
+Update `test-results/notes.md`, then open `docs/run/4-finish.md`.

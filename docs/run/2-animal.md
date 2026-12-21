@@ -1,55 +1,43 @@
 # Stage 2: Animal
 
-Draw the five animals on an empty background. No titles, no layout, no scenery yet. The animal you approve here goes into the finished page almost unchanged, so a fault you let through now will still be there at the end.
+Draft all five animals on an empty background before building any page. No titles, layout or scenery yet — a weak figure carried into Stage 3 stays weak at the end.
 
-## One at a time
+## Workflow
 
-Finish one animal before you start the next, and leave the hardest for last. Save each as its own file in `test-results/draft/`: `01.svg` to `05.svg`, with a `viewBox`, `xmlns="http://www.w3.org/2000/svg"` and no background. You can move the same markup into the page later.
+Draft each animal as `test-results/draft/01.svg` to `05.svg` (`viewBox`, `xmlns="http://www.w3.org/2000/svg"`, no background) so `sketch.mjs` can render it. On the page you may reuse the SVG directly or carry the same form into Canvas 2D / WebGL. Finish one animal at a time, hardest last.
 
 For each animal:
+1. **Test 3 rough poses** as simple silhouettes and keep the one that tells your idea. A lowered head, turned neck or dynamic leap carries more story than a stiff side-on stance.
+2. **Draw one continuous body outline:** back, rump, near legs, belly, chest, neck and head in a single closed path. Attach horns, ears, tail and far legs separately, starting inside the body. Avoid assembling balls, boxes and straight posts.
+3. **Check `sheet.png`** via `node tools/sketch.mjs` (shows each SVG large, as a black silhouette and at 90 px). Judge silhouettes first; judge head-on views in colour with eyes, muzzle and head edges drawn.
+4. **Stop repairing after 3 tries.** If it still reads poorly in `sheet.png`, switch pose or crop instead of nudging old paths.
 
-1. **Rough out three poses** as plain shapes and keep the one that tells your idea. A lowered head, a turned neck or a body squeezed into a corner says more than an animal standing side-on.
-2. **Draw one outline around the whole animal:** back, rump, legs, belly, chest, neck and head in a single closed path. Only the horns, ears, tail and the far legs are separate shapes, and they start inside the body. An animal put together from a ball, a box and four posts looks like a balloon animal, and its inner outlines show.
-3. **Look at it** with `node tools/sketch.mjs`, which saves `sheet.png`. Name the first animal that comes to mind. A head-on view is a lump as a black shape, so judge that one in colour, with the eyes, the muzzle and the edge of the head drawn in.
-4. **Ask a blind peer subagent** by staging neutral copies with `node tools/stranger.mjs test-results/draft`, handing each staged `picture.png` to a fresh subagent of your **own** model (never `agy` or another model family), and scoring the collected JSON replies with `node tools/stranger.mjs --score <answers.json> --map <manifest.json>`.
+**Do not launch peer subagents in Stage 2.** Keep sketching fast and save the single blind review for Stage 4.
 
-## The stranger
+## Variety across the five
 
-The stranger is a fresh **peer subagent** of your own model that gets one picture at a time under a neutral name, with no conversation history and no hints about the subject. Never call external CLIs (`agy` or similar) or another model family: you must work on your own. It says which animal it sees, what the picture tells, how well the animal is drawn from 0 to 10, and what its worst fault is. Because you have drawn the animal and know what it should be, a fresh blind context avoids leaning on your own intent.
+- **Five different drawing hands.** The object from Stage 1 dictates line, shading, texture and simplification. Five pages using the same vector outline + soft gradient style reads as one design.
+- **At most two** animals stand or walk in plain side view.
+- **Vary the framing, don't hide behind busts.** Cropping to head-and-shoulders can save a tough pose, but head-only figures cap legibility — include credible full- or three-quarter-body figures too.
 
-- **Which animal?** If the answer is not a bovine, the drawing is wrong, even if you can see the ox in it.
-- **How well is it drawn?** A ball with legs and horns is still called a bull, so being recognised is not enough. Below 5 the parts do not hold together. The fault tells you where to start.
-- **What does it tell?** Compare the answer with your sentence. Scenery can still add to it on the page, but the pose should already point the right way.
+## Bovine anatomy cues
 
-**Aim for at least four `OK` out of five before stage 3:** seen as a bovine and drawn at 5 or better. `WEAK` means recognised but badly drawn, `NO` means another animal. Never tell the stranger the subject, and do not argue with the answer.
-
-## When it does not work
-
-Repair a drawing **three times at most**. If it still fails, change the pose or the crop instead of the paths. Turning the animal, or showing only the head and shoulders, often solves in one try what ten repairs did not. Leave out the part you cannot draw.
-
-If three different poses have all come back `WEAK`, keep the best of them, write its fault in `test-results/notes.md` and move on. A `NO` never moves on.
-
-Across the five, at most **two** animals stand or walk in plain side view, and at most **one** has a sun, moon, halo or other disc behind it.
-
-## What makes it a bovine
-
-| Part | Bovine | Looks wrong when |
+| Part | Reads as bovine | Looks wrong when |
 |---|---|---|
-| Muzzle | Broad, blunt and damp, with nostrils set wide apart | Narrow or pointed reads as a goat or deer, drooping as a tapir, a round disc with two dots as a pig |
-| Head | Long and wedge-shaped, with a flat broad forehead | A round ball reads as a pig or a toy |
-| Horns | Grow from the sides of the skull, go outward first and then curve; thick at the base, tapering to the tip | Close together on top of the forehead reads as a goat or antelope; two thin strokes read as antennae |
-| Ears | Below and behind the horns, held out sideways | Upright reads as a donkey or rabbit |
-| Neck | Short, deep and carried low, often with loose skin under the throat | Long and arched reads as a horse |
-| Body | Long, deep and heavy; the chest is about half the height at the shoulder | A barrel on stumps reads as a hippo, a slim belly on long legs as an antelope |
-| Legs | Sturdy, about as long as the chest is deep, with clear knees and hocks and split hooves | Straight posts or bent pipes look like a toy |
-| Tail | Thin, with a tuft at the end | Long hair along its whole length reads as a horse |
+| Muzzle | Broad, blunt, wide-set nostrils | Pointed (goat/deer), drooping (tapir), round disc with two dots (pig) |
+| Head | Long wedge, flat broad forehead | Round ball (pig/toy) |
+| Horns | Grow from sides of skull, sweep outward then curve, thick base tapering to tip | Close together on top (goat/antelope) or thin wire strokes (antennae) |
+| Ears | Below and behind horns, angled sideways | Upright (donkey/rabbit) |
+| Neck | Short, deep, carried low, often with dewlap | Long and arched (horse) |
+| Body | Long, deep, heavy (chest ≈ half shoulder height; body ≈ 3 head-lengths) | Barrel on stumps (hippo) or slim belly on tall legs (antelope) |
+| Legs | Sturdy (≈ chest depth), clear knees, hocks and cloven hooves | Straight posts or bent pipes |
+| Tail | Thin with a tufted tip | Full-length hair (horse) |
 
-A side-on adult is roughly three head-lengths long in the body. Push the trait that names the breed: the bison's hump and low bearded head, the yak's skirt of hair, the zebu's hump and dewlap, the buffalo's swept-back horns.
+Push the breed marker: bison hump and beard, yak coat skirt, zebu hump and dewlap, water buffalo swept-back horns, longhorn span.
 
-## Drawing it
+## Drawing craft
 
-- **Let the thing decide the drawing.** A toy, a tapestry and a film poster are drawn with different hands: different line, shading, colours and level of detail. Five styles of page around one way of drawing is one design.
-- **Think in points, not in curves.** List 30 to 60 points around the outline and let code draw the curve through them:
+- **Think in points, not hand-typed curves.** List 30–60 outline points and generate the closed curve in code:
 
   ```js
   const smooth = (p, k = 1 / 6) => p.map((b, i) => {
@@ -60,10 +48,10 @@ A side-on adult is roughly three head-lengths long in the body. Push the trait t
   }).join('') + 'Z'
   ```
 
-- **Work in masses.** One body shape, two or three large tonal shapes on top, then a few precise details. The eye and the muzzle carry the expression, so spend your detail there.
-- **If hand-drawn shading looks clumsy, let code fill the strong outline:** hatching that follows the form, dots, tiles, stitches, cut-paper layers, a pixel grid. A simple outline with a rich, consistent fill beats fifty uncertain highlights.
-- **Give the figure contrast** of at least 3:1 against what is directly behind it, all the way round.
+- **Work in masses:** one silhouette, 2–3 large tonal planes, then sharp detail at the eye and muzzle.
+- **Let code fill strong outlines:** directional hatching, stippling, tiles, stitches, cut paper, strands or weave beat fifty uncertain highlight paths.
+- **Maintain ≥ 3:1 contrast** between the figure and its local background all the way round.
 
-## Before you go on
+## Exit check
 
-Look at all five together in `sheet.png`. No two may look like the same animal in a different coat. Write the stranger's answers in `test-results/notes.md`.
+Inspect all five together in `test-results/draft/sheet.png`. Confirm no two share the same silhouette or drawing hand and all read at 90 px. Log any spots to tighten in `test-results/notes.md`, then open `docs/run/3-page.md`.
