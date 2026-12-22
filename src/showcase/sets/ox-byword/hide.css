@@ -1,0 +1,77 @@
+.th-ox-byword-hide {
+  --lamp: #ffe9b0;
+  --glow: #f9c766;
+  --amber: #d88a2c;
+  --umber: #6b2f0d;
+  --soot: #2a0f05;
+  --red: #7d1410;
+  position: relative;
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--amber);
+  color: var(--soot);
+}
+.th-ox-byword-hide ::selection { background: var(--red); color: var(--lamp); }
+.ox-byword-lamp {
+  position: absolute;
+  inset: -6%;
+  background: radial-gradient(ellipse 78% 86% at 56% 62%, #fff3cf 0%, var(--lamp) 26%, var(--glow) 58%, var(--amber) 82%, #a65a18 100%);
+}
+.ox-byword-screen { position: absolute; inset: 0; mix-blend-mode: multiply; }
+.ox-byword-leather { mix-blend-mode: multiply; }
+.ox-byword-rod { fill: none; stroke: #5a2a10; stroke-width: 9; stroke-linecap: round; opacity: 0.55; }
+.ox-byword-cloth {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(110, 50, 10, 0.07) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(110, 50, 10, 0.055) 0 1px, transparent 1px 3px);
+  box-shadow: inset 0 0 0 14px var(--soot), inset 0 0 90px 20px rgba(60, 20, 0, 0.55);
+}
+.ox-byword-hidetitle {
+  position: absolute;
+  left: 58px;
+  top: 40px;
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  font-family: 'Ma Shan Zheng', serif;
+  font-weight: 400;
+  color: var(--red);
+}
+.ox-byword-hidetitle span { writing-mode: vertical-rl; font-size: min(27vh, 17vw); line-height: 1; letter-spacing: -0.06em; }
+.ox-byword-hidetitle small { font-size: min(7.6vh, 5vw); line-height: 1; margin-top: 0.2em; }
+.ox-byword-hidesign { position: absolute; left: 34px; bottom: 26px; margin: 0; font-family: 'Noto Serif SC', serif; font-weight: 500; font-size: 13px; letter-spacing: 0.08em; color: var(--soot); }
+@media (max-width: 700px) {
+  .ox-byword-hidetitle { left: 26px; top: 26px; }
+  .ox-byword-hidetitle span { font-size: 92px; }
+  .ox-byword-hidetitle small { font-size: 34px; }
+  .ox-byword-hidesign { left: 24px; bottom: 134px; font-size: 11px; letter-spacing: 0.03em; }
+  .ox-byword-cloth { box-shadow: inset 0 0 0 9px var(--soot), inset 0 0 60px 10px rgba(60, 20, 0, 0.5); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ox-byword-lamp { animation: ox-byword-flicker 3.7s ease-in-out infinite; }
+  .ox-byword-swing { animation: 2.7s ease-in-out infinite alternate; }
+  .ox-byword-flight { animation-name: ox-byword-flight; }
+  .ox-byword-nearfore { animation-name: ox-byword-nearfore; }
+  .ox-byword-farfore { animation-name: ox-byword-farfore; }
+  .ox-byword-nearhind { animation-name: ox-byword-nearhind; }
+  .ox-byword-farhind { animation-name: ox-byword-farhind; }
+  .ox-byword-tail { animation-name: ox-byword-tail; animation-duration: 1.7s; }
+  .ox-byword-nod { animation-name: ox-byword-nod; }
+  .ox-byword-pole { animation-name: ox-byword-pole; animation-duration: 1.9s; }
+  .ox-byword-wing { animation-name: ox-byword-wing; animation-duration: 0.47s; }
+  .ox-byword-late { animation-delay: -0.2s; }
+}
+@keyframes ox-byword-flicker { 0%, 100% { transform: scale(1); opacity: 1; } 31% { transform: scale(1.02); opacity: 0.93; } 57% { transform: scale(0.995); opacity: 1; } 73% { transform: scale(1.015); opacity: 0.95; } }
+@keyframes ox-byword-flight { from { transform: translateY(12px) rotate(2.4deg); } to { transform: translateY(-20px) rotate(-3.4deg); } }
+@keyframes ox-byword-nearfore { from { transform: rotate(-7deg); } to { transform: rotate(13deg); } }
+@keyframes ox-byword-farfore { from { transform: rotate(12deg); } to { transform: rotate(-16deg); } }
+@keyframes ox-byword-nearhind { from { transform: rotate(9deg); } to { transform: rotate(-14deg); } }
+@keyframes ox-byword-farhind { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
+@keyframes ox-byword-tail { from { transform: rotate(-9deg); } to { transform: rotate(11deg); } }
+@keyframes ox-byword-nod { from { transform: rotate(4deg); } to { transform: rotate(-4deg); } }
+@keyframes ox-byword-pole { from { transform: rotate(-3deg); } to { transform: rotate(3.5deg); } }
+@keyframes ox-byword-wing { from { transform: rotate(-8deg); } to { transform: rotate(46deg); } }

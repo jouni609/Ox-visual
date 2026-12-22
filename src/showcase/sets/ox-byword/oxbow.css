@@ -1,0 +1,42 @@
+.th-ox-byword-oxbow {
+  --land: #f5edd8;
+  --ink: #33251d;
+  --river: #dff0f2;
+  --deep: #0f3a50;
+  position: relative;
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--land);
+  color: var(--ink);
+}
+.th-ox-byword-oxbow ::selection { background: var(--deep); color: var(--land); }
+.ox-byword-sheet { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ox-byword-bank, .ox-byword-water, .ox-byword-flow { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.ox-byword-bank { stroke: var(--deep); }
+.ox-byword-water { stroke: var(--river); }
+.ox-byword-flow { stroke: #6fb0c4; stroke-width: 2.4; stroke-dasharray: 16 44; }
+.ox-byword-boat { fill: var(--deep); }
+.ox-byword-deck { fill: #c8452d; }
+.ox-byword-wake { fill: none; stroke: #6fb0c4; stroke-width: 2; stroke-linecap: round; }
+.ox-byword-breathing { transform-origin: 900px 830px; }
+.ox-byword-neat { position: absolute; inset: 12px; border: 3px solid var(--ink); outline: 12px solid var(--land); box-shadow: inset 0 0 0 5px var(--land), inset 0 0 0 6px var(--ink); pointer-events: none; }
+.ox-byword-key { position: absolute; left: 12px; bottom: 12px; width: 372px; padding: 18px 24px 16px; box-sizing: border-box; background: var(--land); border: 3px solid var(--ink); box-shadow: inset 0 0 0 5px var(--land), inset 0 0 0 6px var(--ink); font-family: 'Libre Caslon Display', serif; }
+.ox-byword-key h1 { margin: 0; font-family: 'Oranienbaum', serif; font-weight: 400; font-size: 104px; line-height: 0.92; letter-spacing: -0.01em; text-transform: uppercase; }
+.ox-byword-courses { margin: 8px 0 12px; font-size: 24px; line-height: 1; }
+.ox-byword-key ol { list-style: none; display: grid; grid-template-columns: repeat(8, 1fr); margin: 0 0 11px; padding: 0; border: 1px solid var(--ink); font-size: 15px; line-height: 22px; text-align: center; }
+.ox-byword-key li + li { border-left: 1px solid var(--ink); }
+.ox-byword-rivsign { margin: 0; font-size: 13.5px; letter-spacing: 0.05em; white-space: nowrap; }
+@media (max-aspect-ratio: 85/100) {
+  .ox-byword-neat { inset: 7px; outline-width: 7px; }
+  .ox-byword-key { left: 7px; right: 7px; width: auto; bottom: 126px; padding: 12px 18px 11px; }
+  .ox-byword-key h1 { font-size: 74px; }
+  .ox-byword-courses { font-size: 19px; margin: 5px 0 9px; }
+  .ox-byword-key ol { line-height: 17px; font-size: 13px; margin-bottom: 8px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ox-byword-flow { animation: ox-byword-flow 2.3s linear infinite; }
+  .ox-byword-breathing { animation: ox-byword-breathing 5.3s ease-in-out infinite; }
+}
+@keyframes ox-byword-flow { to { stroke-dashoffset: -60; } }
+@keyframes ox-byword-breathing { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.006, 1.03); } }

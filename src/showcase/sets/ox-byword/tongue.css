@@ -1,0 +1,36 @@
+.th-ox-byword-tongue {
+  --giallo: #ffd91a;
+  --ink: #1a0a10;
+  --blood: #b3141f;
+  position: relative;
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+  background: #f4c100;
+  color: var(--ink);
+}
+.th-ox-byword-tongue ::selection { background: var(--ink); color: var(--giallo); }
+.ox-byword-layer { position: absolute; display: block; }
+.ox-byword-heave { position: absolute; inset: 0; }
+.ox-byword-tonguetitle { position: absolute; inset: 0; margin: 0; }
+.ox-byword-tonguetitle svg { display: block; overflow: visible; }
+.ox-byword-tonguetitle text { font-family: 'Caprasimo', serif; fill: var(--giallo); stroke: var(--ink); stroke-width: 9px; paint-order: stroke; stroke-linejoin: round; letter-spacing: -0.01em; }
+.ox-byword-uvula { transform-origin: 50% 0; }
+.ox-byword-hush, .ox-byword-rating, .ox-byword-tonguesign { position: absolute; margin: 0; font-family: 'Antonio', sans-serif; line-height: 1.12; text-transform: uppercase; }
+.ox-byword-hush { left: 28px; top: 24px; font-weight: 700; font-size: 30px; }
+.ox-byword-rating { right: 28px; top: 26px; padding: 6px 10px 7px; border: 3px solid var(--ink); font-weight: 700; font-size: 16px; text-align: center; }
+.ox-byword-tonguesign { left: 28px; bottom: 24px; font-weight: 700; font-size: 15px; letter-spacing: 0.03em; }
+@media (max-aspect-ratio: 85/100) {
+  .ox-byword-hush { left: 12px; top: 10px; font-size: 16px; }
+  .ox-byword-rating { right: 12px; top: 11px; font-size: 9px; padding: 3px 5px 4px; border-width: 2px; }
+  .ox-byword-tonguesign { left: 0; right: 0; bottom: 138px; font-size: 10px; text-align: center; color: var(--giallo); }
+  .ox-byword-tonguesign br { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ox-byword-heave { animation: ox-byword-heave 5.9s ease-in-out infinite; }
+  .ox-byword-uvula { animation: ox-byword-uvula 2.9s ease-in-out infinite alternate; }
+  .ox-byword-tailwag { animation: ox-byword-tailwag 3.4s ease-in-out infinite; }
+}
+@keyframes ox-byword-heave { 0%, 100% { transform: translateY(0); } 42% { transform: translateY(-11px); } 55% { transform: translateY(-9px); } }
+@keyframes ox-byword-uvula { from { transform: rotate(-7deg); } to { transform: rotate(8deg) scaleY(1.05); } }
+@keyframes ox-byword-tailwag { 0%, 58%, 100% { transform: rotate(0deg); } 14% { transform: rotate(-13deg); } 32% { transform: rotate(5deg); } 44% { transform: rotate(-6deg); } }

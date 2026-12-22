@@ -1,0 +1,55 @@
+.th-ox-byword-offox {
+  --board: #a8ad8c;
+  --shade: #8d9373;
+  --ink: #2b1c12;
+  --print: #d3ac74;
+  --pen: #3a2540;
+  position: relative;
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 12% 90%, rgba(86, 60, 26, 0.3), transparent 34%),
+    radial-gradient(ellipse at 96% 8%, rgba(86, 60, 26, 0.26), transparent 30%),
+    radial-gradient(ellipse at 50% 45%, var(--board) 40%, var(--shade) 100%);
+  color: var(--ink);
+}
+.th-ox-byword-offox::before {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 22px;
+  outline: 1px solid var(--ink);
+  outline-offset: -7px;
+  opacity: 0.72;
+  pointer-events: none;
+}
+.th-ox-byword-offox ::selection { background: var(--ink); color: var(--print); }
+.ox-byword-pair { position: absolute; top: 46px; left: 0; right: 0; display: flex; justify-content: center; }
+.ox-byword-pair figure { margin: 0; }
+.ox-byword-plate { position: relative; overflow: hidden; border-radius: 50% 50% 4px 4px / 17% 17% 4px 4px; background: linear-gradient(#cfa973, #8d5f38); box-shadow: 0 1px 0 rgba(255, 246, 214, 0.5), 0 2px 5px rgba(30, 16, 6, 0.55); }
+.ox-byword-plate canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.ox-byword-plate canvas[data-done] { opacity: 1; }
+.ox-byword-plate canvas.ox-byword-ghost { opacity: 0; -webkit-mask-image: linear-gradient(90deg, #000 42%, transparent 51%); mask-image: linear-gradient(90deg, #000 42%, transparent 51%); }
+.ox-byword-pair figcaption { position: relative; height: 56px; font-family: 'Homemade Apple', cursive; font-size: 25px; line-height: 56px; color: var(--pen); }
+.ox-byword-pair figcaption span { position: absolute; transform: translateX(-50%) rotate(-3deg); }
+.ox-byword-offtitle { position: absolute; left: 0; right: 0; bottom: 100px; margin: 0; text-align: center; font-family: 'Goblin One', serif; font-weight: 400; font-size: clamp(30px, 3.6vw, 58px); line-height: 1; letter-spacing: 0.02em; }
+.ox-byword-offsign, .ox-byword-offkind { position: absolute; top: 46px; margin: 0; writing-mode: vertical-rl; font-family: 'Goblin One', serif; font-size: 11px; letter-spacing: 0.14em; white-space: nowrap; }
+.ox-byword-offsign { left: calc(var(--side) / 2 + 3px); transform: rotate(180deg); }
+.ox-byword-offkind { right: calc(var(--side) / 2 - 3px); text-transform: uppercase; }
+@media (max-aspect-ratio: 85/100) {
+  .ox-byword-pair { flex-direction: column; align-items: center; top: 34px; }
+  .ox-byword-pair figcaption { height: 34px; line-height: 38px; font-size: 16px; }
+  .ox-byword-offtitle { bottom: 154px; font-size: 27px; }
+  .ox-byword-offsign { top: auto; bottom: 130px; left: 0; right: 0; writing-mode: horizontal-tb; transform: none; text-align: center; font-size: 9px; letter-spacing: 0.03em; }
+  .ox-byword-offkind { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ox-byword-plate canvas { transition: opacity 0.7s ease-out; }
+  .ox-byword-plate canvas.ox-byword-ghost[data-done] { animation: ox-byword-ghost 7.3s ease-in-out infinite; }
+}
+@keyframes ox-byword-ghost {
+  0%, 26%, 96%, 100% { opacity: 0; }
+  52%, 62% { opacity: 0.46; }
+}

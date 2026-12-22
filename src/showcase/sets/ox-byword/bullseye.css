@@ -1,0 +1,64 @@
+.th-ox-byword-bullseye {
+  --gold: #f7bd1f;
+  --white: #fffaf0;
+  --ink: #17141a;
+  --red: #cf2030;
+  position: relative;
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--white);
+  color: var(--ink);
+}
+.th-ox-byword-bullseye ::selection { background: var(--red); color: var(--white); }
+.ox-byword-target, .ox-byword-bulltitle svg { position: absolute; overflow: visible; }
+.ox-byword-gold { fill: var(--gold); }
+.ox-byword-white { fill: var(--white); }
+.ox-byword-hole { fill: var(--ink); }
+.ox-byword-iris { fill: var(--gold); }
+.ox-byword-pupil { fill: var(--ink); }
+.ox-byword-glint { fill: var(--white); }
+.ox-byword-rim { fill: none; stroke: var(--white); stroke-width: 6; }
+.ox-byword-look { transition: transform 0.25s ease-out; }
+.ox-byword-lid { fill: var(--red); stroke: var(--white); stroke-width: 4; }
+.ox-byword-lid-top { transform: translateY(-54px); }
+.ox-byword-lid-low { transform: translateY(54px); }
+.ox-byword-bulltitle { margin: 0; position: absolute; inset: 0; pointer-events: none; }
+.ox-byword-bulltitle text { font-family: 'Dela Gothic One', sans-serif; fill: var(--ink); }
+.ox-byword-arc-wide { font-size: 158px; letter-spacing: 6px; }
+.ox-byword-arc-tall { font-size: 126px; letter-spacing: 0; }
+.ox-byword-bullsign {
+  position: absolute;
+  left: 28px;
+  bottom: 22px;
+  margin: 0;
+  padding: 5px 10px;
+  background: var(--white);
+  font-family: 'Chivo Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+@media (max-width: 700px) {
+  .ox-byword-bullsign { left: 12px; bottom: 132px; font-size: 10px; padding: 4px 7px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ox-byword-glance { animation: ox-byword-glance 7.4s ease-in-out infinite; }
+  .ox-byword-lid-top { animation: ox-byword-lid-top 7.4s ease-in-out infinite; }
+  .ox-byword-lid-low { animation: ox-byword-lid-low 7.4s ease-in-out infinite; }
+}
+@keyframes ox-byword-glance {
+  0%, 12% { transform: translate(-17px, 2px); }
+  17%, 34% { transform: translate(15px, -3px); }
+  39%, 52% { transform: translate(-15px, 6px); }
+  58%, 92% { transform: translate(0, 0); }
+  100% { transform: translate(-17px, 2px); }
+}
+@keyframes ox-byword-lid-top {
+  0%, 53%, 59%, 78%, 83%, 100% { transform: translateY(-54px); }
+  56%, 80% { transform: translateY(0); }
+}
+@keyframes ox-byword-lid-low {
+  0%, 53%, 59%, 78%, 83%, 100% { transform: translateY(54px); }
+  56%, 80% { transform: translateY(0); }
+}
