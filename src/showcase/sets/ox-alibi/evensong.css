@@ -1,0 +1,66 @@
+.th-ox-alibi-evensong {
+  --ink: #1b1029;
+  --peach: #fde0a2;
+  position: relative;
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+  background: #46437a;
+  color: var(--peach);
+}
+
+.th-ox-alibi-evensong ::selection {
+  background: var(--peach);
+  color: var(--ink);
+}
+
+.th-ox-alibi-evensong canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.th-ox-alibi-evensong header {
+  position: absolute;
+  left: 4vw;
+  bottom: 2.6vh;
+  display: flex;
+  align-items: baseline;
+  gap: 28px;
+}
+
+.th-ox-alibi-evensong h1 {
+  margin: 0;
+  font-family: 'Instrument Serif', serif;
+  font-size: min(6vw, 10vh);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.th-ox-alibi-evensong p {
+  margin: 0;
+  font-family: 'Instrument Serif', serif;
+  font-size: 15px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 700px) {
+  .th-ox-alibi-evensong header {
+    left: 24px;
+    top: 36px;
+    bottom: auto;
+    display: block;
+  }
+
+  .th-ox-alibi-evensong h1 {
+    font-size: 76px;
+  }
+
+  .th-ox-alibi-evensong p {
+    margin-top: 8px;
+    font-size: 12px;
+  }
+}

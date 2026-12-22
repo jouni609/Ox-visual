@@ -1,0 +1,272 @@
+.th-ox-alibi-beast {
+  --night: #07111a;
+  --blood: #c9261a;
+  --torch: #ffc04a;
+  --bone: #f6e8c6;
+  --stage: min(104vh, 62vw);
+  position: relative;
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--bone);
+  font-family: 'Oswald', sans-serif;
+}
+
+.th-ox-alibi-beast ::selection {
+  background: var(--blood);
+  color: var(--bone);
+}
+
+.ox-alibi-beast-wall {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ox-alibi-beast-stage {
+  position: absolute;
+  right: 0;
+  bottom: calc(var(--stage) * 0.012);
+  width: var(--stage);
+  height: var(--stage);
+}
+
+.ox-alibi-beast-ox {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ox-alibi-beast-shadow {
+  position: absolute;
+  left: 27%;
+  top: -18%;
+  width: 76%;
+  height: auto;
+  opacity: 0.86;
+  transform-origin: 50% 100%;
+  animation: ox-alibi-beast-loom 7.3s ease-in-out infinite;
+}
+
+.ox-alibi-beast-lid {
+  transform: scaleY(0);
+  animation: ox-alibi-beast-blink 4.7s linear infinite;
+}
+
+.ox-alibi-beast-drip {
+  animation: ox-alibi-beast-drip 2.9s ease-in infinite;
+}
+
+.ox-alibi-beast-mob {
+  position: absolute;
+  bottom: 0;
+  width: min(30vw, 42vh);
+  pointer-events: none;
+}
+
+.ox-alibi-beast-mob-left {
+  left: 0;
+}
+
+.ox-alibi-beast-mob-right {
+  right: 0;
+}
+
+.ox-alibi-beast-flame {
+  animation: ox-alibi-beast-flicker 0.73s ease-in-out infinite alternate;
+}
+
+.ox-alibi-beast-rain {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ox-alibi-beast-rain canvas {
+  display: block;
+  width: 100%;
+  height: 200%;
+  animation: ox-alibi-beast-fall 1.7s linear infinite;
+}
+
+.ox-alibi-beast-slug {
+  position: absolute;
+  left: 3vw;
+  top: 2.4vh;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.ox-alibi-beast-copy {
+  position: absolute;
+  left: 3vw;
+  top: 8vh;
+  width: 46vw;
+}
+
+.ox-alibi-beast-shout {
+  display: inline-block;
+  margin: 0 0 1vh;
+  padding: 0.1em 0.55em 0.18em;
+  background: var(--bone);
+  color: #7d130b;
+  font-size: min(2.4vw, 3.6vh);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+}
+
+.ox-alibi-beast-copy h1 {
+  margin: 0;
+  font-family: 'Rubik Wet Paint', system-ui;
+  font-weight: 400;
+  line-height: 0.86;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+  transform-origin: left top;
+}
+
+.ox-alibi-beast-copy h1 span {
+  display: block;
+  color: var(--torch);
+  text-shadow: 0.035em 0.035em 0 var(--blood), 0.07em 0.07em 0 var(--blood), 0.1em 0.1em 0 #05070b;
+}
+
+.ox-alibi-beast-small {
+  font-size: min(5vw, 8vh);
+}
+
+.ox-alibi-beast-big {
+  font-size: min(13.4vw, 21vh);
+}
+
+.ox-alibi-beast-copy h1 .ox-alibi-beast-of {
+  margin-top: 1.6vh;
+  color: var(--bone);
+  font-size: min(4.3vw, 6.8vh);
+}
+
+.ox-alibi-beast-cast {
+  margin: 4vh 0 0;
+  font-size: min(1.6vw, 2.3vh);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-shadow: 0 0 6px #000, 0 0 12px #000;
+}
+
+.ox-alibi-beast-cert {
+  display: inline-block;
+  margin: 1.6vh 0 0;
+  padding: 0.2em 0.7em;
+  border: 2px solid var(--bone);
+  background: var(--night);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.ox-alibi-beast-cert b {
+  color: #ff6a4d;
+  font-size: 18px;
+}
+
+@media (max-width: 700px) {
+  .th-ox-alibi-beast {
+    --stage: 112vw;
+  }
+
+  .ox-alibi-beast-stage {
+    right: -6vw;
+    bottom: 9vh;
+  }
+
+  .ox-alibi-beast-slug {
+    left: 16px;
+    right: 16px;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+
+  .ox-alibi-beast-copy {
+    left: 16px;
+    top: 44px;
+    width: calc(100% - 32px);
+  }
+
+  .ox-alibi-beast-shout {
+    font-size: 16px;
+  }
+
+  .ox-alibi-beast-small {
+    font-size: 30px;
+  }
+
+  .ox-alibi-beast-big {
+    font-size: 82px;
+  }
+
+  .ox-alibi-beast-copy h1 .ox-alibi-beast-of {
+    font-size: 27px;
+  }
+
+  .ox-alibi-beast-cast {
+    margin-top: 14px;
+    font-size: 11px;
+  }
+
+  .ox-alibi-beast-cert {
+    display: none;
+  }
+
+  .ox-alibi-beast-mob {
+    width: 44vw;
+  }
+}
+
+@keyframes ox-alibi-beast-loom {
+  0%, 100% { transform: scale(1) skewX(0deg); }
+  24% { transform: scale(1.07) skewX(-1.6deg); }
+  31% { transform: scale(1.03) skewX(0.8deg); }
+  58% { transform: scale(0.93) skewX(1.4deg); }
+  79% { transform: scale(1.05) skewX(-0.6deg); }
+}
+
+@keyframes ox-alibi-beast-blink {
+  0%, 80%, 87%, 100% { transform: scaleY(0); }
+  83% { transform: scaleY(1); }
+}
+
+@keyframes ox-alibi-beast-drip {
+  0% { transform: translateY(0) scale(0.2); opacity: 0; }
+  30% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(150px) scale(0.8); opacity: 0; }
+}
+
+@keyframes ox-alibi-beast-flicker {
+  0% { transform: scale(1, 0.92) skewX(-4deg); }
+  100% { transform: scale(0.93, 1.1) skewX(5deg); }
+}
+
+@keyframes ox-alibi-beast-fall {
+  from { transform: translateY(-50%); }
+  to { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ox-alibi-beast-shadow,
+  .ox-alibi-beast-lid,
+  .ox-alibi-beast-drip,
+  .ox-alibi-beast-flame,
+  .ox-alibi-beast-rain canvas {
+    animation: none;
+  }
+}

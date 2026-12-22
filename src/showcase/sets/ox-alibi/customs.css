@@ -1,0 +1,203 @@
+.th-ox-alibi-customs {
+  --paper: #f3f6f1;
+  --ink: #10171c;
+  --exit: #00754a;
+  --organic: #f08a1d;
+  --metal: #1d5fd0;
+  position: relative;
+  min-height: 100vh;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 44%, #ffffff 0%, var(--paper) 55%, #dde5dd 100%);
+  color: var(--ink);
+  font-family: 'Overpass', sans-serif;
+}
+
+.th-ox-alibi-customs ::selection {
+  background: var(--exit);
+  color: #fff;
+}
+
+.ox-alibi-customs-sign {
+  display: flex;
+  align-items: center;
+  gap: 3vw;
+  padding: 2.2vh 4vw;
+  background: var(--exit);
+  color: #fff;
+}
+
+.ox-alibi-customs-sign svg {
+  width: 9vh;
+  flex: none;
+}
+
+.ox-alibi-customs-sign h1 {
+  margin: 0;
+  font-size: min(7.4vw, 10vh);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.ox-alibi-customs-screen {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 1vh 2vw 0;
+}
+
+.ox-alibi-customs-scan {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ox-alibi-customs-film,
+.ox-alibi-customs-things {
+  mix-blend-mode: multiply;
+}
+
+.ox-alibi-customs-item {
+  animation: ox-alibi-customs-found 8.3s linear infinite;
+}
+
+.ox-alibi-customs-phone {
+  animation-name: ox-alibi-customs-buzz;
+  animation-duration: 3.7s;
+}
+
+.ox-alibi-customs-ring {
+  animation: ox-alibi-customs-chime 3.7s linear infinite;
+}
+
+.ox-alibi-customs-beam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  animation: ox-alibi-customs-sweep 8.3s linear infinite;
+}
+
+.ox-alibi-customs-beam::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -80px;
+  width: 82px;
+  background: linear-gradient(90deg, rgba(29, 95, 208, 0), rgba(29, 95, 208, 0.16));
+  border-right: 2px solid var(--metal);
+}
+
+.ox-alibi-customs-belt {
+  height: 4.4vh;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.ox-alibi-customs-belt span {
+  display: block;
+  width: calc(100% + 96px);
+  height: 100%;
+  background: repeating-linear-gradient(115deg, #1c262d 0 24px, #2e3a43 24px 48px);
+  animation: ox-alibi-customs-roll 2.6s linear infinite;
+}
+
+.ox-alibi-customs-read {
+  display: flex;
+  gap: 3.4vw;
+  margin: 0;
+  padding: 2vh 4vw;
+  height: 10vh;
+  box-sizing: border-box;
+  align-items: center;
+  font-family: 'Overpass Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 700px) {
+  .ox-alibi-customs-sign {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 20px 20px 22px;
+  }
+
+  .ox-alibi-customs-sign svg {
+    width: 54px;
+  }
+
+  .ox-alibi-customs-sign h1 {
+    font-size: 15vw;
+    line-height: 0.95;
+  }
+
+  .ox-alibi-customs-screen {
+    flex: none;
+    height: 66vw;
+    margin: auto 4px 0;
+  }
+
+  .ox-alibi-customs-belt {
+    height: 24px;
+    margin-bottom: auto;
+  }
+
+  .ox-alibi-customs-read {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 3px;
+    height: 200px;
+    padding: 0 20px;
+    font-size: 11px;
+  }
+}
+
+@keyframes ox-alibi-customs-sweep {
+  from { transform: translateX(0); }
+  to { transform: translateX(105%); }
+}
+
+@keyframes ox-alibi-customs-found {
+  0% { transform: scale(1); }
+  3% { transform: scale(1.3); }
+  9%, 100% { transform: scale(1); }
+}
+
+@keyframes ox-alibi-customs-buzz {
+  0%, 30%, 100% { transform: rotate(0deg); }
+  4%, 12%, 20% { transform: rotate(-9deg); }
+  8%, 16%, 24% { transform: rotate(9deg); }
+}
+
+@keyframes ox-alibi-customs-chime {
+  0% { opacity: 0; }
+  4%, 26% { opacity: 1; }
+  34%, 100% { opacity: 0; }
+}
+
+@keyframes ox-alibi-customs-roll {
+  from { transform: translateX(-96px); }
+  to { transform: translateX(-43px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ox-alibi-customs-item,
+  .ox-alibi-customs-ring,
+  .ox-alibi-customs-belt span {
+    animation: none;
+  }
+
+  .ox-alibi-customs-beam {
+    display: none;
+  }
+}

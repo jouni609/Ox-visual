@@ -1,0 +1,242 @@
+.th-ox-alibi-gum {
+  --lemon: #ffd23f;
+  --lemon-light: #ffdd66;
+  --berry: #c41a63;
+  --ink: #3a0f2e;
+  --cream: #fff6df;
+  --leaf: #1d7a3e;
+  position: relative;
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+  background: repeating-linear-gradient(118deg, var(--lemon) 0 62px, var(--lemon-light) 62px 124px);
+  color: var(--ink);
+  font-family: 'Bagel Fat One', system-ui;
+}
+
+.th-ox-alibi-gum ::selection {
+  background: var(--berry);
+  color: var(--cream);
+}
+
+.ox-alibi-gum-teeth {
+  position: absolute;
+  top: 0;
+  width: 26px;
+  height: 100%;
+}
+
+.ox-alibi-gum-teeth-left {
+  left: 0;
+}
+
+.ox-alibi-gum-teeth-right {
+  right: 0;
+}
+
+.ox-alibi-gum-cow {
+  position: absolute;
+  left: 26px;
+  bottom: 0;
+  width: calc(100% - 52px);
+  height: 94%;
+  margin-bottom: 6vh;
+  overflow: visible;
+}
+
+.ox-alibi-gum-brand {
+  position: absolute;
+  z-index: 1;
+  left: 9vw;
+  top: 7vh;
+  text-align: center;
+  transform: rotate(-4deg);
+}
+
+.ox-alibi-gum-brand h1 {
+  margin: 0;
+  font-weight: 400;
+  line-height: 0.82;
+  text-transform: uppercase;
+}
+
+.ox-alibi-gum-brand h1 span {
+  display: block;
+  color: var(--cream);
+  -webkit-text-stroke: 0.09em var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0.06em 0.07em 0 var(--berry);
+  font-size: min(8.4vw, 14vh);
+}
+
+.ox-alibi-gum-brand h1 .ox-alibi-gum-cud {
+  font-size: min(15vw, 25vh);
+}
+
+.ox-alibi-gum-kind,
+.ox-alibi-gum-flavour {
+  margin: 0;
+  font-size: min(2vw, 3.2vh);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ox-alibi-gum-kind {
+  margin-bottom: 1.6vh;
+}
+
+.ox-alibi-gum-flavour {
+  display: inline-block;
+  margin-top: 3vh;
+  padding: 0.25em 0.9em;
+  border-radius: 99px;
+  background: var(--leaf);
+  color: var(--cream);
+}
+
+.ox-alibi-gum-price {
+  position: absolute;
+  right: 60px;
+  top: 4vh;
+  display: grid;
+  place-items: center;
+  width: 13vh;
+  height: 13vh;
+  margin: 0;
+  border: 4px solid var(--ink);
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--berry);
+  font-size: 7vh;
+  transform: rotate(-12deg);
+}
+
+.ox-alibi-gum-maker {
+  position: absolute;
+  z-index: 1;
+  right: 40px;
+  top: 26vh;
+  margin: 0;
+  font-family: 'Figtree', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  writing-mode: vertical-rl;
+}
+
+.ox-alibi-gum-bubble {
+  animation: ox-alibi-gum-blow 8.3s ease-in-out infinite;
+}
+
+.ox-alibi-gum-splat {
+  opacity: 0;
+  animation: ox-alibi-gum-splat 8.3s linear infinite;
+}
+
+.ox-alibi-gum-pupil {
+  animation: ox-alibi-gum-cross 8.3s ease-in-out infinite;
+}
+
+.ox-alibi-gum-lid {
+  opacity: 0;
+  animation: ox-alibi-gum-lid 8.3s linear infinite;
+}
+
+@media (max-width: 700px) {
+  .ox-alibi-gum-teeth {
+    width: 12px;
+  }
+
+  .ox-alibi-gum-cow {
+    left: -76%;
+    bottom: 128px;
+    width: 178%;
+    max-width: none;
+    height: 390px;
+    margin-bottom: 0;
+  }
+
+  .ox-alibi-gum-brand {
+    left: 0;
+    width: 100%;
+    top: 30px;
+    transform: rotate(-3deg);
+  }
+
+  .ox-alibi-gum-brand h1 span {
+    font-size: 62px;
+  }
+
+  .ox-alibi-gum-brand h1 .ox-alibi-gum-cud {
+    font-size: 124px;
+  }
+
+  .ox-alibi-gum-kind,
+  .ox-alibi-gum-flavour {
+    font-size: 17px;
+  }
+
+  .ox-alibi-gum-flavour {
+    margin-top: 16px;
+  }
+
+  .ox-alibi-gum-price {
+    left: auto;
+    right: 24px;
+    top: 320px;
+    width: 68px;
+    height: 68px;
+    font-size: 34px;
+  }
+
+  .ox-alibi-gum-maker {
+    left: 0;
+    right: 0;
+    top: 9px;
+    text-align: center;
+    font-size: 9px;
+    writing-mode: horizontal-tb;
+  }
+}
+
+@keyframes ox-alibi-gum-blow {
+  0% { transform: scale(0.94); opacity: 1; }
+  12% { transform: scale(1.02, 0.98); }
+  24% { transform: scale(0.99, 1.03); }
+  38% { transform: scale(1.04, 1.01); }
+  50% { transform: scale(1.03, 1.06); }
+  64% { transform: scale(1.11); opacity: 1; }
+  65%, 74% { transform: scale(1.11); opacity: 0; }
+  75% { transform: scale(0.1); opacity: 0; }
+  77% { transform: scale(0.16); opacity: 1; }
+  86% { transform: scale(0.56, 0.6); }
+  94% { transform: scale(0.82, 0.78); }
+  100% { transform: scale(0.94); opacity: 1; }
+}
+
+@keyframes ox-alibi-gum-splat {
+  0%, 64% { opacity: 0; }
+  65%, 74% { opacity: 1; }
+  75%, 100% { opacity: 0; }
+}
+
+@keyframes ox-alibi-gum-cross {
+  0%, 64% { transform: translate(8px, 10px); }
+  76%, 80% { transform: translate(-6px, -2px); }
+  100% { transform: translate(8px, 10px); }
+}
+
+@keyframes ox-alibi-gum-lid {
+  0%, 64% { opacity: 0; }
+  65%, 71% { opacity: 1; }
+  72%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ox-alibi-gum-bubble,
+  .ox-alibi-gum-splat,
+  .ox-alibi-gum-pupil,
+  .ox-alibi-gum-lid {
+    animation: none;
+  }
+}
