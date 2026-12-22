@@ -4,16 +4,20 @@ import { mouth, paintMouth, paintOx, paintShadow, paintTail, paintTeeth, paintTo
 import './tongue.css'
 
 function Layer({ x, y, w, h, ox = 0, oy = 0, k = 1, draw, className = '', style }) {
-  const ref = useRef(null)
+  const ref = useRef(null), done = useRef(null)
+  const job = useMemo(() => ({ w, h, ox, oy, k, draw }), [w, h, ox, oy, k, draw])
   useLayoutEffect(() => {
+    if (done.current === job) return
+    done.current = job
+    const { w, h, ox, oy, k, draw } = job
     const c = ref.current, dpr = Math.min(window.devicePixelRatio || 1, 2)
     c.width = Math.ceil(w * dpr)
     c.height = Math.ceil(h * dpr)
-    const g = c.getContext('2d')
+    const g = c.getContext('2d', { willReadFrequently: true })
     g.scale(dpr * k, dpr * k)
     g.translate(-ox, -oy)
     draw(g)
-  }, [w, h, ox, oy, k, draw])
+  }, [job])
   return <canvas ref={ref} aria-hidden="true" className={`ox-byword-layer ${className}`} style={{ left: x, top: y, width: w, height: h, ...style }} />
 }
 
