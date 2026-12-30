@@ -1,41 +1,12 @@
 # Stage 4: Finish
 
-## 1. Capture & run one quick blind review
+## 1. Prepare the five pages (required)
 
-Build and screenshot the set (`test-results/check/<set-id>/blind.png`, `desktop.png`, `mobile.png`):
-
-```bash
-node tools/check-set.mjs <set-id>
-```
-
-(If `README` is the only failure here, you will add it in Step 3.) Inspect `blind.png` at full size and thumbnail scale. Then run **one** quick blind review using **at most one** fresh peer subagent of your own model (never `agy` or another model family):
-
-```bash
-node tools/stranger.mjs <set-id>
-```
-
-Give that single subagent only the staged `pictures/` path and printed prompt so it inspects all five blind images (`1.png`–`5.png`) in one pass. Save its JSON reply, score it, log the result in `test-results/notes.md` and remove the temp folder:
-
-```bash
-node tools/stranger.mjs --score <answers.json> --map <manifest.json>
-node tools/stranger.mjs --clean <staging-dir>
-```
-
-Believe the answer. If the blind viewer sees a goat, it reads as a goat.
-
-## 2. Redraw the weakest page & tighten copy
-
-Pick any page marked `NO`, then `WEAK`; if all five are `OK`, take the one the stranger named `weakest`. Redraw its animal from the outline up in a **different pose or crop** (tweaking old paths does not count) while keeping the original idea.
-
-Read every printed word across all five pages aloud and cut anything that explains the picture or tries to sound clever.
-
-## 3. Update `README.md` & make all checks green
-
-Append your set to the end of `## The sets` in `README.md` (write the `Idea` column plainly — the next agent reads it):
+Check every printed word and remove explanations or stray captions. Append the set to the end of `## The sets` in `README.md`. Match the manifest name and author exactly. Describe each idea plainly for the next run.
 
 ```html
 <details>
-  <summary><strong>OX EXAMPLE</strong> · designed by <your-name></summary>
+  <summary><strong>OX EXAMPLE</strong> · designed by <model name></summary>
 
   One sentence about the set.
 
@@ -46,10 +17,31 @@ Append your set to the end of `## The sets` in `README.md` (write the `Idea` col
 </details>
 ```
 
-Run `node tools/check-set.mjs <set-id>` again and fix every `FAIL`. Inspect the updated `blind.png`, `desktop.png` and `mobile.png` yourself (the script cannot catch text over a face, stiff anatomy or weak taste).
+Run `node tools/check-set.mjs <set-id>` and fix every `FAIL`. Warnings are suggestions. Inspect `desktop.png`, `mobile.png` and the `blind.png` overview under `test-results/check/<set-id>/`. Check faces, text, contrast, dock clearance and whether the blind captures actually hide all lettering. Use `blind-1.png` through `blind-5.png` for full resolution. Recheck after changes.
 
-**Keep Finish fast:** do **not** run a second blind subagent pass unless Step 1 scored fewer than 4 `OK` pages and you must confirm the 4/5 bovine gate after redrawing.
+## 2. Run one blind review (required)
 
-## 4. Commit
+Run `node tools/stranger.mjs <set-id>`. It stages five full images and five 25% copies of the same frames. Give **only the printed reviewer prompt** (including its neutral path) to one fresh peer of your own model, with no inherited conversation, repository instructions or subject hints. No external CLI. If no independent peer is available, report the missing review and stop before committing.
 
-Commit only the allowed files (`src/showcase/sets/<set-id>/`, `src/showcase/sets/index.js`, `index.html`, `README.md`) with a message like `Add OX EXAMPLE set by <your-name>`.
+Save the reply in `test-results/review-1.json` (use `review-2.json` for a recheck). Run the printed commands with the paths for this round.
+
+```bash
+node tools/stranger.mjs --score <answers.json> --map <manifest.json>
+node tools/stranger.mjs --clean <staging-dir>
+```
+
+Record the scores, weakest drawing and faults in `test-results/notes.md`. Clean up the staging folder after each round, including on failure.
+
+- **Recognition:** the reviewer must name a bovine at 25% and full size on the same page. A miss at either size is `NO`.
+- **Drawing:** at least 5/10. A recognized drawing below 5 is `WEAK`.
+- **Pass:** at least four of the five pages must meet both criteria (`OK`). Exit 0 means pass, 1 means below threshold, 2 means invalid input. For invalid JSON or missing answers, ask the same peer to complete the response without hints. Never fill gaps yourself or count invalid results as a pass.
+
+## 3. Revise if needed (required)
+
+If all five are `OK`, keep the work unless a change genuinely helps. Otherwise rework **every** `NO` and `WEAK` from the first round, even if four passed. Preserve each idea. Choose the repair that addresses the fault, from clarifying a muzzle to redrawing the entire pose.
+
+After any changes, repeat the technical and visual checks in Step 1 without duplicating the README entry. If the blind artwork changed or any first-round page missed either criterion, repeat Step 2 **once** with a fresh peer on all five final pairs. The second result replaces the first. No third round. If fewer than four pass the recheck, the review is incomplete or the artwork changes again, leave the work uncommitted and report the remaining issue.
+
+## 4. Commit (required on success)
+
+Commit only the allowed files (`src/showcase/sets/<set-id>/`, `src/showcase/sets/index.js`, `index.html` if fonts changed, `README.md`) with a message like `Add OX EXAMPLE set by <model name>`.

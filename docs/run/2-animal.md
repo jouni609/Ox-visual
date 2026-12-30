@@ -1,26 +1,19 @@
 # Stage 2: Animal
 
-Draft all five animals on an empty background before building any page. No titles, layout or scenery yet — a weak figure carried into Stage 3 stays weak at the end.
+## Required drafts
 
-## Workflow
+Before building a page, draw all five animals on empty backgrounds. Save `test-results/draft/01.svg` through `05.svg` with a `viewBox` and `xmlns="http://www.w3.org/2000/svg"`. Leave out scenery, titles and layout. Each animal needs its own silhouette and drawing hand. A study of just the visible part is enough for a close crop.
 
-Draft each animal as `test-results/draft/01.svg` to `05.svg` (`viewBox`, `xmlns="http://www.w3.org/2000/svg"`, no background) so `sketch.mjs` can render it. On the page you may reuse the SVG directly or carry the same form into Canvas 2D / WebGL. Finish one animal at a time, hardest last.
+Run `node tools/sketch.mjs` and inspect `test-results/draft/sheet.png` yourself. No peer review yet. You can reuse the SVG or translate the study into Canvas 2D or WebGL in Stage 3.
 
-For each animal:
-1. **Test 3 rough poses** as simple silhouettes and keep the one that tells your idea. A lowered head, turned neck or dynamic leap carries more story than a stiff side-on stance.
-2. **Draw one continuous body outline:** back, rump, near legs, belly, chest, neck and head in a single closed path. Attach horns, ears, tail and far legs separately, starting inside the body. Avoid assembling balls, boxes and straight posts.
-3. **Check `sheet.png`** via `node tools/sketch.mjs` (shows each SVG large, as a black silhouette and at 90 px). Judge silhouettes first; judge head-on views in colour with eyes, muzzle and head edges drawn.
-4. **Stop repairing after 3 tries.** If it still reads poorly in `sheet.png`, switch pose or crop instead of nudging old paths.
+## Suggestions for finding the form
 
-**Do not launch peer subagents in Stage 2.** Keep sketching fast and save the single blind review for Stage 4.
+- Try three quick poses before committing to one. If three more rounds of repairs still leave the animal unclear, try another crop or pose. The initial studies are separate from repairs.
+- Compare silhouettes first. Judge frontal faces in colour too, where eyes, muzzle and head edges can do the work.
+- Vary the distance and angle. A close portrait, a foreshortened body and a full figure tell different stories. Let the object guide how you make marks.
+- For a solid silhouette, try tracing the visible body in one closed path and attach horns, ears, tail and far legs from inside it. For a mosaic, a few deliberate gaps between tiles might carry the whole outline.
 
-## Variety across the five
-
-- **Five different drawing hands.** The object from Stage 1 dictates line, shading, texture and simplification. Five pages using the same vector outline + soft gradient style reads as one design.
-- **At most two** animals stand or walk in plain side view.
-- **Vary the framing, don't hide behind busts.** Cropping to head-and-shoulders can save a tough pose, but head-only figures cap legibility — include credible full- or three-quarter-body figures too.
-
-## Bovine anatomy cues
+## Anatomy suggestions
 
 | Part | Reads as bovine | Looks wrong when |
 |---|---|---|
@@ -35,9 +28,9 @@ For each animal:
 
 Push the breed marker: bison hump and beard, yak coat skirt, zebu hump and dewlap, water buffalo swept-back horns, longhorn span.
 
-## Drawing craft
+## Optional techniques
 
-- **Think in points, not hand-typed curves.** List 30–60 outline points and generate the closed curve in code:
+- For a flowing contour you can sample 30–60 points and interpolate them. Skip this for a different drawing method.
 
   ```js
   const smooth = (p, k = 1 / 6) => p.map((b, i) => {
@@ -48,10 +41,8 @@ Push the breed marker: bison hump and beard, yak coat skirt, zebu hump and dewla
   }).join('') + 'Z'
   ```
 
-- **Work in masses:** one silhouette, 2–3 large tonal planes, then sharp detail at the eye and muzzle.
-- **Let code fill strong outlines:** directional hatching, stippling, tiles, stitches, cut paper, strands or weave beat fifty uncertain highlight paths.
-- **Maintain ≥ 3:1 contrast** between the figure and its local background all the way round.
+- Try a few large tonal masses with detail concentrated at the eye and muzzle. Hatching, stippling, tiles, stitches, cut paper, strands or weave can give the drawing its character.
 
-## Exit check
+## Required exit check
 
-Inspect all five together in `test-results/draft/sheet.png`. Confirm no two share the same silhouette or drawing hand and all read at 90 px. Log any spots to tighten in `test-results/notes.md`, then open `docs/run/3-page.md`.
+Compare the five large studies, black shapes and 90 px previews together. Check that the figures read as bovines and have distinct silhouettes and drawing hands. Use 90 px as a diagnostic. The scored sizes apply to finished pages in Stage 4. Revise unclear figures, log remaining details in `test-results/notes.md`, then open `docs/run/3-page.md`.

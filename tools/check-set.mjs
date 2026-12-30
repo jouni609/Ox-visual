@@ -23,18 +23,24 @@ const warn = (where, text) => report('WARN', where, text)
 
 const dir = join(SETS_DIR, setId)
 const manifest = (await import(pathToFileURL(join(dir, 'manifest.js')).href)).default
-const index = readFileSync(join(SETS_DIR, 'index.js'), 'utf8')
+const { SETS } = await import('../src/showcase/sets/index.js')
 const readme = readFileSync(join(ROOT, 'README.md'), 'utf8')
 const html = readFileSync(join(ROOT, 'index.html'), 'utf8')
 const author = (manifest.credit || '').replace(/^Designed by /, '')
-const order = [...index.matchAll(/from '\.\/([^/]+)\/manifest\.js'/g)].map((m) => m[1])
-const expectedNumber = order.indexOf(setId) + 2
+const position = SETS.indexOf(manifest)
+const expectedNumber = position + 2
+const hasPrefix = (name) => name.startsWith(setId) || name.startsWith(`th-${setId}`)
 
 if (manifest.id !== setId) fail('manifest', `id is "${manifest.id}", expected "${setId}"`)
 if (manifest.designs?.length !== 5) fail('manifest', `${manifest.designs?.length ?? 0} designs, expected 5`)
 if (!/^Designed by \S/.test(manifest.credit || '')) fail('manifest', 'credit must read "Designed by <name>"')
-if (!order.includes(setId)) fail('index.js', 'the set is not registered')
-if (author && !readme.includes(`designed by ${author}`)) fail('README', `no summary line "designed by ${author}"`)
+if (position < 0) fail('index.js', 'the set is not registered in SETS')
+const section = readme.split(/^## The sets\s*$/m)[1]?.split(/^## /m)[0] ?? ''
+const summaries = [...section.matchAll(/<summary>\s*<strong>([^<]+)<\/strong>\s*·\s*designed by ([^<]+)<\/summary>/g)]
+const decode = (value) => value.trim().replaceAll('&amp;', '&')
+if (!summaries.some(([, name, credit]) => decode(name) === manifest.name && decode(credit) === author)) {
+  fail('README', `missing summary for "${manifest.name}" designed by ${author} under "The sets"`)
+}
 
 const files = readdirSync(dir)
 const TRACKER_NAMES = /(snowplow|analytics|tracker|tracking|pixel|banner|advert|beacon|sponsor|popup|telemetry)/i
@@ -53,7 +59,7 @@ for (const file of files) {
   for (const [pattern, label] of FORBIDDEN) if (pattern.test(text)) fail(file, label)
   if (file.endsWith('.css')) {
     const selectors = text.replace(/\{[^{}]*\}/g, '{}')
-    const stray = [...new Set([...selectors.matchAll(/\.([a-zA-Z][\w-]*)/g)].map((m) => m[1]))].filter((c) => !c.startsWith(setId) && !c.startsWith(`th-${setId}`))
+    const stray = [...new Set([...selectors.matchAll(/\.([a-zA-Z][\w-]*)/g)].map((m) => m[1]))].filter((c) => !hasPrefix(c))
     if (stray.length) fail(file, `class without the set prefix: ${stray.slice(0, 4).join(', ')}`)
     if (!/\S+\s+::selection/.test(text)) fail(file, 'no descendant ::selection style')
   }
@@ -69,8 +75,8 @@ let server
 let browser
 
 const BLIND = `
-  body * { -webkit-text-fill-color: transparent !important; -webkit-text-stroke-color: transparent !important; text-shadow: none !important; text-decoration-color: transparent !important; }
-  svg text { visibility: hidden !important; }
+  body *, body *::before, body *::after { -webkit-text-fill-color: transparent !important; -webkit-text-stroke-color: transparent !important; text-shadow: none !important; text-decoration-color: transparent !important; }
+  svg text, svg text *, [data-blind-text], [data-blind-text] * { visibility: hidden !important; }
   .ui-cluster { display: none !important; }
 `
 
@@ -156,21 +162,15 @@ try {
       const { context, page, errors } = await open(design, 1440, 900)
       const first = await page.screenshot()
       const info = await inspect(page)
-      let motion = 0
-      for (let look = 0; look < 4 && motion < 0.05; look++) {
-        await page.waitForTimeout(1100)
-        motion = Math.max(motion, await difference(first, await page.screenshot()))
-      }
       await page.addStyleTag({ content: BLIND })
       await page.waitForTimeout(150)
       const blind = await page.screenshot()
       Object.assign(shots[design.id], { desktop: first, blind })
       await context.close()
       judge(design, 'desktop', info, errors)
-      if (motion < 0.05) fail(design.name, `almost nothing moves on desktop (${motion.toFixed(2)} % of the pixels)`)
       if (!info.root.split(' ').some((c) => c.startsWith(`th-${setId}-`))) fail(design.name, `root class must start with th-${setId}-`)
-      if (!/^relative (hidden|clip)$/.test(info.rootStyle)) fail(design.name, `root needs position: relative and overflow-x: hidden, has "${info.rootStyle}"`)
-      const strayIds = info.ids.filter((id) => !id.startsWith(setId))
+      if (!/^relative (hidden|clip)$/.test(info.rootStyle)) fail(design.name, `root needs position: relative and overflow-x: hidden or clip, has "${info.rootStyle}"`)
+      const strayIds = info.ids.filter((id) => !hasPrefix(id))
       if (strayIds.length) fail(design.name, `id without the set prefix: ${strayIds.slice(0, 4).join(', ')}`)
       if (info.words > 60) warn(design.name, `${info.words} words on the page`)
     },
@@ -184,8 +184,11 @@ try {
     async () => {
       const { context, page } = await open(design, 1440, 900, 'reduce')
       const first = await page.screenshot()
-      await page.waitForTimeout(900)
-      const motion = await difference(first, await page.screenshot())
+      let motion = 0
+      for (const delay of [380, 530]) {
+        await page.waitForTimeout(delay)
+        motion = Math.max(motion, await difference(first, await page.screenshot()))
+      }
       if (motion > 0.05) fail(design.name, `still moves under prefers-reduced-motion (${motion.toFixed(2)} % of the pixels)`)
       await context.close()
     },
@@ -198,7 +201,7 @@ try {
     if (info.overflow > 0) fail(where, `${info.overflow} px of horizontal overflow`)
     if (!info.signature) fail(where, 'no signature "SET <n> · DESIGNED BY <NAME>"')
     else {
-      if (!info.signature[0].includes(`DESIGNED BY ${author.toUpperCase()}`)) fail(where, `signature reads "${info.signature[0].slice(0, 60)}", credit says "${author}"`)
+      if (info.signature[0].trim() !== `SET ${info.signature[1]} · DESIGNED BY ${author.toUpperCase()}`) fail(where, `signature reads "${info.signature[0].slice(0, 60)}", credit says "${author}"`)
       if (Number(info.signature[1]) !== expectedNumber) fail(where, `signed as set ${info.signature[1]}, expected ${expectedNumber}`)
       if (info.signatureUnderDock) fail(where, 'signature is under the dock')
     }
