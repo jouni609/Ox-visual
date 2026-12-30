@@ -1,0 +1,46 @@
+.th-ox-upturned-drift {
+  min-height: 100vh;
+  height: 100svh;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  isolation: isolate;
+  --paper: #b7f6bd;
+  --ink: #081d30;
+  background: linear-gradient(155deg,#aff5bf,#2eb394 42%,#057676 85%);
+  color:var(--ink);
+}
+.th-ox-upturned-drift > svg:first-child {
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  width:min(109vw,174vh);
+}
+.th-ox-upturned-drift h1 {
+  position:absolute;
+  left:5%;
+  top:2%;
+  margin:0;
+  font:italic 400 min(11.5vw,19vh)/1 'Instrument Serif',Georgia,serif;
+  letter-spacing:-.04em;
+  text-shadow: 0 0 .14em #b7f6bd, 0 0 .28em #b7f6bd;
+}
+.th-ox-upturned-drift small {
+  position:absolute;
+  left:5%;
+  bottom:5%;
+  font:600 13px 'Jost',sans-serif;
+  letter-spacing:.13em;
+  color:#fff9ce;
+  background: #093a41;
+  padding: .35em 1em;
+  transform:rotate(-2deg);
+  clip-path:polygon(0 11%,99% 0,98% 20%,100% 89%,18% 100%,1% 90%,2% 72%);
+}
+@media (max-aspect-ratio: 1/1) {
+  .th-ox-upturned-drift > svg:first-child { width:178vw; left:53%; top:46%; }
+  .th-ox-upturned-drift h1 { font-size:26vw; top:6%; }
+  .th-ox-upturned-drift small { bottom: max(19%,132px); }
+}
+.th-ox-upturned-drift ::selection { background: var(--ink); color: var(--paper); }

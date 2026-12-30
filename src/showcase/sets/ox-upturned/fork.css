@@ -1,0 +1,70 @@
+.th-ox-upturned-fork {
+  min-height: 100vh;
+  height: 100svh;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  isolation: isolate;
+  --paper: #ffda84;
+  --ink: #0b1121;
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+}
+.ox-upturned-sky {
+  position: absolute;
+  height: min(81vh, 68vw);
+  width: auto;
+  bottom: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.ox-upturned-billing {
+  position: absolute;
+  width: 100%;
+  top: 74%;
+  text-transform: uppercase;
+}
+.th-ox-upturned-fork h1 {
+  font: 400 min(13.2vh, 11vw)/1 Anton, Impact, sans-serif;
+  letter-spacing: -.025em;
+  transform: scaleX(1.25) skew(-7deg);
+  text-shadow: 0 .032em #b5362c, 0 .062em #632131;
+  margin: 0;
+}
+.th-ox-upturned-fork p, .th-ox-upturned-fork small {
+  width: fit-content;
+  display: block;
+  letter-spacing: .16em;
+  margin: 1.5vh auto 0;
+  font-size: clamp(13px, 1.95vh, 24px);
+  font-weight: 600;
+}
+.th-ox-upturned-fork small { font-size: 13px; margin-top: .65vh; }
+.th-ox-upturned-fork p span { display:block; }
+@media (min-aspect-ratio: 6/5) and (min-width: 931px) {
+  .ox-upturned-billing { top:73%; }
+  .th-ox-upturned-fork h1 { font-size:min(12.5vh,11vw); }
+  .th-ox-upturned-fork p, .th-ox-upturned-fork small {
+    margin:1.2vh auto 0 6%;
+    text-align:left;
+  }
+  .th-ox-upturned-fork p { font-size: min(2vh,1.5vw); }
+  .th-ox-upturned-fork small { font-size:min(1.6vh,1.15vw); margin-top:.4vh; }
+}
+@media (max-aspect-ratio: 6/5), (max-width: 930px) {
+  .ox-upturned-sky { bottom: 38%; height: 74vw; max-height: 62vh; }
+  .ox-upturned-billing { top: 59%; }
+  .th-ox-upturned-fork h1 { font-size: min(16vw,11vh); transform: skew(-7deg); }
+  .th-ox-upturned-fork p { max-width: 80%; line-height: 1.35; }
+}
+@media (max-aspect-ratio: 2/3) {
+  .ox-upturned-billing { inset: 0; padding-top: 5vh; }
+  .th-ox-upturned-fork h1 { font-size: min(29vw,14vh); line-height:.97; }
+  .th-ox-upturned-fork h1 span { display:block; }
+  .ox-upturned-sky { bottom: 31%; height: min(73vw,37vh); }
+  .th-ox-upturned-fork p { position:absolute; inset: 69% 0 auto; }
+  .th-ox-upturned-fork small { position:absolute; inset: 76% 0 auto; }
+}
+.th-ox-upturned-fork ::selection { background: var(--ink); color: var(--paper); }

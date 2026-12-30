@@ -1,0 +1,74 @@
+.th-ox-upturned-nine {
+  min-height: 100vh;
+  height: 100svh;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  isolation: isolate;
+  --paper: #103c38;
+  --ink: #f0cb83;
+  color: var(--ink);
+  font-family: 'Cinzel',Georgia,serif;
+  background: linear-gradient(110deg,#397563,#12322e 70%,#071f20);
+  display: grid;
+  place-items: center;
+}
+.th-ox-upturned-nine::before, .th-ox-upturned-nine::after {
+  content: '';
+  position:absolute;
+  width: 23%;
+  height: 110%;
+  background: repeating-linear-gradient(90deg, #0b2a25 0, #235146 20px, #1d443b 26px, #22554a 50px, #366d5b 57px, #0c302b 60px);
+  border: 20px ridge #224e45;
+  box-shadow: inset 6px 25px 24px #081e1e, 10px 4px 20px #021512bb;
+  opacity: .7;
+}
+.th-ox-upturned-nine::before { right: 85%; }
+.th-ox-upturned-nine::after { left: 85%; }
+.ox-upturned-rail {
+  width: 60%;
+  height: 88%;
+  background: radial-gradient(ellipse at 33% 0%, #286050, #103d38 57%, #092522);
+  position: relative;
+  box-shadow: inset 10px 18px 34px #021917, 0 0 0 5px #448670, 0 0 0 11px #0f332e, 0 0 0 14px #2c5e51, 0 0 0 25px #19483f, 0 0 0 28px #48816b, 5px 16px 21px 30px #001c19aa;
+}
+.ox-upturned-rail::before {
+  content: '';
+  position:absolute;
+  inset: 3.5%;
+  border: 1px solid #b98844;
+  outline: 1px solid #b98844;
+  outline-offset: 6px;
+}
+.ox-upturned-rail > svg:nth-child(-n+4) { position: absolute; width: min(12%,13vh); left:4%; top:4%; }
+.ox-upturned-rail > svg:nth-child(even) { left:auto; right:4%; transform:scaleX(-1); }
+.ox-upturned-rail > svg:nth-child(3) { top:auto; bottom:4%; transform:scaleY(-1); }
+.ox-upturned-rail > svg:nth-child(4) { top:auto; bottom:4%; transform:scale(-1); }
+.th-ox-upturned-nine h1, .th-ox-upturned-nine small {
+  position: absolute;
+  text-align: center;
+  width: 100%;
+  margin: 0;
+  font-weight: 600;
+  text-shadow: 1px 2px 2px #06120b;
+}
+.th-ox-upturned-nine h1 { top: 6%; font-size:min(7vh,7vw); letter-spacing:.08em; line-height:1.15; }
+.th-ox-upturned-nine small { bottom: 8%; font-size:clamp(11px,1vw,17px); letter-spacing:.11em; }
+.ox-upturned-metal {
+  width: 84%;
+  height: 73%;
+  position: absolute;
+  top: 15%;
+  left: 8%;
+  filter: drop-shadow(2px 3px 1px #0a110a) drop-shadow(9px 16px 9px #00100bbb);
+}
+@media (max-width: 930px), (max-aspect-ratio: 1/1) {
+  .th-ox-upturned-nine { padding-bottom: 125px; }
+  .th-ox-upturned-nine::before, .th-ox-upturned-nine::after { display:none; }
+  .ox-upturned-rail { width: 87%; }
+  .ox-upturned-rail::before { inset: 2%; }
+  .th-ox-upturned-nine h1 { top: 10%; font-size:min(13vw,8vh); }
+  .th-ox-upturned-nine small { bottom: 12%; letter-spacing:.02em; }
+  .ox-upturned-metal { width: 96%; left:2%; }
+}
+.th-ox-upturned-nine ::selection { background: var(--ink); color: var(--paper); }

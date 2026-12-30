@@ -1,0 +1,54 @@
+.th-ox-upturned-thaw {
+  min-height: 100vh;
+  height: 100svh;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  isolation: isolate;
+  --paper: #ffeaca;
+  --ink: #102f2c;
+  background: #8d2b1d;
+  background-image: repeating-linear-gradient(33deg,#ba4e36 0 2px,transparent 2px 6px);
+  display: grid;
+  place-items: center;
+  font-family: 'Archivo',sans-serif;
+  color: var(--paper);
+  padding-bottom: 5vh;
+}
+.ox-upturned-stamp {
+  width:min(90vw,140vh);
+  aspect-ratio: 1.65;
+  padding:min(2.6vw,4vh);
+  transform:rotate(-2deg);
+  background:var(--paper);
+  mask: radial-gradient(circle at 50% 0,transparent 26%,black 29%) center top/2.5% 2.5% repeat-x,
+    radial-gradient(circle at 50% 100%,transparent 26%,black 29%) center bottom/2.5% 2.5% repeat-x,
+    radial-gradient(circle at 0 50%,transparent 26%,black 29%) left center/1.5% 4.1667% repeat-y,
+    radial-gradient(circle at 100% 50%,transparent 26%,black 29%) right center/1.5% 4.1667% repeat-y,
+    linear-gradient(black,black) center/97.2% 95.2% no-repeat;
+  container-type:inline-size;
+}
+.ox-upturned-print {
+  height:100%;
+  position:relative;
+  border:.42cqw solid var(--ink);
+  outline:.21cqw solid var(--ink);
+  outline-offset:.54cqw;
+}
+.ox-upturned-print > svg { position:absolute; inset:0; width:100%; height:100%; }
+.ox-upturned-print > div, .th-ox-upturned-thaw h1, .th-ox-upturned-thaw small { position:absolute; z-index:1; line-height:1; }
+.ox-upturned-value { left:2%; top:1%; font: 800 12cqw 'Archivo',sans-serif; letter-spacing:-.08em; }
+.ox-upturned-post { right:2%; top:4%; font: 400 7cqw 'DM Serif Display',Georgia,serif; }
+.th-ox-upturned-thaw h1 { margin:0; bottom:1%; left:2%; font: 400 5.65cqw 'Alfa Slab One',Georgia,serif; text-transform:uppercase; }
+.th-ox-upturned-thaw small { bottom:4%; right:2%; letter-spacing:.11em; font-size:1.26cqw; font-weight:600; }
+@media (max-aspect-ratio: 1/1) {
+  .th-ox-upturned-thaw { padding-bottom:110px; }
+  .ox-upturned-stamp { width:93vw; aspect-ratio:.82; padding: 4vw; }
+  .ox-upturned-print { background:linear-gradient(#b53b22 60%,var(--ink) 60%); }
+  .ox-upturned-print > svg { top:23%; height:55%; }
+  .ox-upturned-post { font-size:14cqw; }
+  .ox-upturned-value { font-size:21cqw; }
+  .th-ox-upturned-thaw h1 { font-size:11cqw; bottom:9%; left:4%; }
+  .th-ox-upturned-thaw small { left:4%; font-size:3cqw; }
+}
+.th-ox-upturned-thaw ::selection { background: var(--ink); color: var(--paper); }
