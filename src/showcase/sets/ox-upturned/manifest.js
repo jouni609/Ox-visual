@@ -5,7 +5,7 @@ export default {
   name: 'OX UPTURNED',
   tagline: 'Five things that come loose, from a storm to a winter coat.',
   accent: '#f88847',
-  credit: 'Designed by GPT-6 (Codex)',
+  credit: 'Designed by GPT 6.3 Astra',
   designs: [
     {
       id: 'fork',

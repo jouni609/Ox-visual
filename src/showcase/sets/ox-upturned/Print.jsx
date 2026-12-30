@@ -12,7 +12,7 @@ export function Grain({ strength = 0.3, frequency = 0.62, mode = 'overlay' }) {
 }
 
 export function Signature() {
-  return <small data-blind-text="">SET 15 · DESIGNED BY GPT-6 (CODEX)</small>
+  return <small data-blind-text="">SET 15 · DESIGNED BY GPT 6.3 ASTRA</small>
 }
 
 export function series(count, draw) {
