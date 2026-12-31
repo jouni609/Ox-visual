@@ -1,0 +1,50 @@
+.th-ox-overtime-otto {
+  --blue: #1f49b6;
+  --yellow: #f7bf35;
+  --cream: #fdf8ea;
+  --ink: #17162a;
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: clip;
+  background: var(--blue);
+  color: var(--cream);
+  font-family: 'Jost', sans-serif;
+}
+.th-ox-overtime-otto ::selection { background: var(--yellow); color: var(--ink); }
+.ox-overtime-otto-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 24%; background: var(--yellow); }
+.ox-overtime-otto-ox { position: absolute; left: 1.6vw; bottom: 8.6vh; height: 88vh; width: min(62vw, 84.3vh); overflow: visible; }
+.ox-overtime-otto-words { position: absolute; right: 5vw; top: 6vh; text-align: left; }
+.ox-overtime-otto-script { margin: 0 0 -0.04em; font-family: 'Molle', cursive; font-style: italic; font-size: clamp(38px, 5.6vw, 88px); line-height: 1; color: var(--yellow); }
+.ox-overtime-otto-name { margin: 0; font-family: 'Bowlby One', sans-serif; font-weight: 400; font-size: min(18vw, 31vh); line-height: 0.82; text-transform: uppercase; }
+.ox-overtime-otto-name span { display: block; }
+.ox-overtime-otto-boxes { position: absolute; right: 7vw; bottom: 104px; width: min(22vw, 32vh); }
+.ox-overtime-otto-shop, .ox-overtime-otto-sign { position: absolute; margin: 0; left: 2.4vw; bottom: 18px; color: var(--ink); font-weight: 600; font-size: 16px; }
+.ox-overtime-otto-sign { left: calc(2.4vw + 230px); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; line-height: 24px; }
+.ox-overtime-otto-grain { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.17; }
+.ox-overtime-otto-hung { transform-box: view-box; transform-origin: 0 0; animation: ox-overtime-otto-hang 3.4s ease-in-out infinite; }
+.ox-overtime-otto-lift { transform-box: fill-box; transform-origin: 90% 5%; animation: ox-overtime-otto-lift 4.6s ease-in-out infinite; }
+.ox-overtime-otto-tail { transform-box: fill-box; transform-origin: 0 0; animation: ox-overtime-otto-swish 5.2s ease-in-out infinite; }
+.ox-overtime-otto-lid { opacity: 0; animation: ox-overtime-otto-blink 5.4s steps(1) infinite; }
+@keyframes ox-overtime-otto-hang { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(7deg); } 72% { transform: rotate(-6deg); } }
+@keyframes ox-overtime-otto-swish { 0%, 100% { transform: rotate(0deg); } 40% { transform: rotate(-9deg); } 70% { transform: rotate(-3deg); } }
+@keyframes ox-overtime-otto-lift { 0%, 40%, 100% { transform: rotate(0deg); } 56% { transform: rotate(5deg); } 66% { transform: rotate(1deg); } 78% { transform: rotate(5deg); } }
+@keyframes ox-overtime-otto-blink { 0%, 100% { opacity: 0; } 88% { opacity: 1; } 91% { opacity: 0; } }
+@media (max-width: 1200px) {
+  .ox-overtime-otto-shop { bottom: 36px; }
+  .ox-overtime-otto-sign { left: 2.4vw; bottom: 12px; font-size: 11px; letter-spacing: 0.02em; }
+}
+@media (max-width: 759px) {
+  .ox-overtime-otto-words { left: 20px; right: auto; top: 26px; }
+  .ox-overtime-otto-script { font-size: 38px; }
+  .ox-overtime-otto-name { font-size: 27vw; line-height: 0.95; }
+  .ox-overtime-otto-name span { display: inline; }
+  .ox-overtime-otto-floor { height: 236px; }
+  .ox-overtime-otto-ox { left: 2vw; width: 96vw; height: auto; bottom: 186px; }
+  .ox-overtime-otto-boxes { display: none; }
+  .ox-overtime-otto-shop { left: 20px; bottom: 154px; font-size: 15px; }
+  .ox-overtime-otto-sign { left: 20px; bottom: 132px; font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ox-overtime-otto-hung, .ox-overtime-otto-lift, .ox-overtime-otto-tail, .ox-overtime-otto-lid { animation: none; }
+}

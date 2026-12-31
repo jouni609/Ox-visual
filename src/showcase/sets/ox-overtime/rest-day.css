@@ -1,0 +1,22 @@
+.th-ox-overtime-rest {
+  --lacquer: #120b0a;
+  --straw: #f2c56a;
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--lacquer);
+  color: var(--straw);
+  font-family: 'Poiret One', sans-serif;
+}
+.th-ox-overtime-rest ::selection { background: var(--straw); color: var(--lacquer); }
+.ox-overtime-rest-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ox-overtime-rest-frame { position: absolute; inset: 0; border: 16px solid var(--lacquer); box-shadow: inset 0 0 0 3px #c8933c, inset 0 0 0 9px var(--lacquer), inset 0 0 0 10px #c8933c; pointer-events: none; }
+.ox-overtime-rest-plate { position: absolute; left: 16px; bottom: 16px; padding: 18px 34px 16px 28px; background: var(--lacquer); box-shadow: inset -3px 3px 0 #c8933c; }
+.ox-overtime-rest-name { margin: 0; font-weight: 400; font-size: clamp(40px, 4.4vw, 72px); line-height: 1; letter-spacing: 0.05em; text-transform: uppercase; -webkit-text-stroke: 0.8px var(--straw); }
+.ox-overtime-rest-sign { margin: 8px 0 0; font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 0.1em; }
+@media (max-width: 759px) {
+  .ox-overtime-rest-frame { border-width: 8px; }
+  .ox-overtime-rest-plate { left: 8px; right: 8px; bottom: 126px; padding: 14px 18px 12px; box-shadow: inset 0 3px 0 #c8933c, inset 0 -3px 0 #c8933c; }
+  .ox-overtime-rest-name { font-size: 38px; }
+  .ox-overtime-rest-sign { font-size: 11px; letter-spacing: 0.06em; }
+}

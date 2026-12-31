@@ -1,0 +1,44 @@
+.th-ox-overtime-deck {
+  --ink: #0a0d1f;
+  --light: #fff1cf;
+  --amber: #ffc266;
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--ink);
+  color: var(--light);
+  font-family: 'Michroma', sans-serif;
+}
+.th-ox-overtime-deck ::selection { background: var(--amber); color: var(--ink); }
+.ox-overtime-deck-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ox-overtime-deck-line {
+  position: absolute;
+  left: 3.4vw;
+  top: 6vh;
+  width: min(21vw, 300px);
+  margin: 0;
+  font-family: 'Jost', sans-serif;
+  font-weight: 500;
+  font-size: clamp(16px, 1.45vw, 23px);
+  line-height: 1.32;
+}
+.ox-overtime-deck-foot { position: absolute; left: 3.2vw; bottom: 5vh; }
+.ox-overtime-deck-title {
+  margin: 0 0 3vh;
+  font-size: clamp(48px, 5.7vw, 96px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  color: var(--amber);
+  -webkit-text-stroke: 1.5px var(--amber);
+}
+.ox-overtime-deck-bill, .ox-overtime-deck-sign { margin: 0; font-family: 'Jost', sans-serif; font-size: 14px; line-height: 1.6; }
+.ox-overtime-deck-sign { font-size: 12px; letter-spacing: 0.08em; }
+@media (max-width: 759px) {
+  .ox-overtime-deck-line { left: 20px; top: auto; bottom: 264px; width: 300px; font-size: 16px; }
+  .ox-overtime-deck-foot { left: 18px; bottom: 134px; }
+  .ox-overtime-deck-title { font-size: 38px; margin-bottom: 6px; }
+  .ox-overtime-deck-bill { font-size: 13px; }
+  .ox-overtime-deck-sign { font-size: 11px; }
+}

@@ -1,0 +1,64 @@
+.th-ox-overtime-furrow {
+  --ink: #2a2350;
+  --paper: #f8f6ea;
+  --green: #cfe8d3;
+  --case: #d9d3c2;
+  --p: 84vh;
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--case);
+  color: var(--ink);
+  font-family: 'Doto', monospace;
+  font-weight: 900;
+}
+.th-ox-overtime-furrow ::selection { background: var(--ink); color: var(--paper); }
+.ox-overtime-furrow-window { position: absolute; inset: 0 0 auto; height: var(--p); overflow: hidden; background: var(--paper); }
+.ox-overtime-furrow-paper {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--p) * 2);
+  background:
+    radial-gradient(circle at 24px calc(var(--p) / 42), #58534a 0 6px, rgba(88, 83, 74, 0.25) 6.5px 7.5px, transparent 8px) 0 0 / 48px calc(var(--p) / 21) repeat-y,
+    radial-gradient(circle at 24px calc(var(--p) / 42), #58534a 0 6px, rgba(88, 83, 74, 0.25) 6.5px 7.5px, transparent 8px) 100% 0 / 48px calc(var(--p) / 21) repeat-y,
+    linear-gradient(90deg, var(--paper) 48px, rgba(42, 35, 80, 0.22) 48px 49px, transparent 49px calc(100% - 49px), rgba(42, 35, 80, 0.22) calc(100% - 49px) calc(100% - 48px), var(--paper) calc(100% - 48px)),
+    repeating-linear-gradient(180deg, var(--green) 0 calc(var(--p) / 14), var(--paper) calc(var(--p) / 14) calc(var(--p) / 7));
+}
+.ox-overtime-furrow-strip { position: absolute; inset: 0 0 auto; }
+.ox-overtime-furrow-sheet { position: relative; height: var(--p); }
+.ox-overtime-furrow-sheet canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ox-overtime-furrow-title { position: absolute; left: 76px; top: 3.2vh; margin: 0; font-weight: 900; font-size: clamp(60px, min(8.3vw, 13.3vh), 136px); line-height: 0.94; letter-spacing: -0.02em; }
+.ox-overtime-furrow-title span { display: block; width: max-content; margin-right: 0; }
+.ox-overtime-furrow-title .ox-overtime-furrow-back { margin-left: auto; }
+.ox-overtime-furrow-back { transform: scaleX(-1); }
+.ox-overtime-furrow-rows { position: absolute; left: 76px; right: 76px; bottom: 6px; }
+.ox-overtime-furrow-row { display: flex; align-items: center; gap: 16px; margin: 0; font-size: 22px; line-height: 26px; }
+.ox-overtime-furrow-row i { flex: 1; height: 4px; background: radial-gradient(circle, var(--ink) 1.7px, transparent 2.1px) 0 50% / 14px 4px repeat-x; }
+.ox-overtime-furrow-machine {
+  position: absolute;
+  inset: var(--p) 0 0;
+  background: linear-gradient(180deg, #1e1c22 0 46px, #8f8a7c 46px 48px, #ece7d8 48px, var(--case) 60px, #bdb6a2);
+}
+.ox-overtime-furrow-rail { position: relative; height: 46px; background: linear-gradient(180deg, transparent 10px, #77747c 11px, #d8d6dc 14px, #55525a 18px, transparent 19px, transparent 30px, #4a4750 31px 33px, transparent 34px); }
+.ox-overtime-furrow-head { position: absolute; left: 0; top: -7px; width: 118px; height: 46px; border-radius: 5px 5px 3px 3px; background: linear-gradient(90deg, transparent 42%, #c8c5cc 42% 58%, transparent 58%) 0 0 / 100% 9px no-repeat, linear-gradient(180deg, #45424c, #0f0e12); box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5); }
+.ox-overtime-furrow-sign { position: absolute; left: 30px; top: 78px; margin: 0; font-family: 'DM Mono', monospace; font-weight: 500; font-size: 14px; letter-spacing: 0.04em; color: #2b2832; }
+@media (max-width: 1200px) {
+  .ox-overtime-furrow-sign { left: 20px; font-size: 11px; letter-spacing: 0; }
+}
+@media (max-width: 759px) {
+  .th-ox-overtime-furrow { --p: 76vh; }
+  .ox-overtime-furrow-paper {
+    background:
+      radial-gradient(circle at 7px calc(var(--p) / 42), #58534a 0 3px, transparent 3.6px) 0 0 / 14px calc(var(--p) / 21) repeat-y,
+      radial-gradient(circle at 7px calc(var(--p) / 42), #58534a 0 3px, transparent 3.6px) 100% 0 / 14px calc(var(--p) / 21) repeat-y,
+      repeating-linear-gradient(180deg, var(--green) 0 calc(var(--p) / 14), var(--paper) calc(var(--p) / 14) calc(var(--p) / 7));
+  }
+  .ox-overtime-furrow-title { left: 24px; top: 30px; font-size: 74px; }
+  .ox-overtime-furrow-rows { left: 24px; right: 24px; }
+  .ox-overtime-furrow-row { font-size: 17px; line-height: 21px; }
+  .ox-overtime-furrow-head { width: 72px; }
+  .ox-overtime-furrow-sign { left: 18px; top: 53px; font-size: 11px; }
+}
+@media (min-width: 760px) and (max-height: 780px) {
+  .ox-overtime-furrow-title { font-size: min(8.3vw, 10.6vh); }
+}
