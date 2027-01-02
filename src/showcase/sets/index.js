@@ -13,5 +13,6 @@ import oxByword from './ox-byword/manifest.js'
 import oxAlibi from './ox-alibi/manifest.js'
 import oxUpturned from './ox-upturned/manifest.js'
 import oxOvertime from './ox-overtime/manifest.js'
+import oxClaim from './ox-claim/manifest.js'
 
-export const SETS = [oxHide, oxImprint, oxCast, oxAfterimage, oxReliquary, oxEcho, oxAtLarge, oxKeepsake, oxSightings, oxProof, oxTelltale, oxByword, oxAlibi, oxUpturned, oxOvertime]
+export const SETS = [oxHide, oxImprint, oxCast, oxAfterimage, oxReliquary, oxEcho, oxAtLarge, oxKeepsake, oxSightings, oxProof, oxTelltale, oxByword, oxAlibi, oxUpturned, oxOvertime, oxClaim]

@@ -1,0 +1,215 @@
+.th-ox-claim-cowcatcher {
+  --ox-claim-cc-bg: #0c335e;
+  --ox-claim-cc-ink: #eef6ff;
+  --ox-claim-cc-dim: #a9d0f2;
+  --ox-claim-cc-stamp: #ff8e82;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: clip;
+  background: var(--ox-claim-cc-bg);
+  color: var(--ox-claim-cc-ink);
+  font-family: 'IBM Plex Mono', monospace;
+  display: flex;
+  padding: 18px;
+  box-sizing: border-box;
+}
+
+.th-ox-claim-cowcatcher ::selection {
+  background: var(--ox-claim-cc-ink);
+  color: var(--ox-claim-cc-bg);
+}
+
+.ox-claim-cc-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ox-claim-cc-sheet {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  border: 2px solid rgba(238, 246, 255, 0.72);
+  outline: 1px solid rgba(238, 246, 255, 0.32);
+  outline-offset: -8px;
+  padding: 24px 32px 24px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 6px;
+  box-sizing: border-box;
+}
+
+.ox-claim-cc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.ox-claim-cc-titleblock {
+  border-bottom: 1.5px solid rgba(238, 246, 255, 0.45);
+  padding-bottom: 10px;
+}
+
+.ox-claim-cc-patent {
+  margin: 0 0 2px;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  color: var(--ox-claim-cc-dim);
+}
+
+.ox-claim-cc-title {
+  margin: 0;
+  font-family: 'Texturina', serif;
+  font-size: clamp(2.4rem, 5vw, 4.1rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: 0.06em;
+  color: var(--ox-claim-cc-ink);
+}
+
+.ox-claim-cc-meta {
+  margin: 6px 0 0;
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  color: var(--ox-claim-cc-dim);
+}
+
+.ox-claim-cc-stamp {
+  border: 2px solid var(--ox-claim-cc-stamp);
+  border-radius: 4px;
+  padding: 7px 12px;
+  color: var(--ox-claim-cc-stamp);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.15;
+  transform: rotate(4deg);
+  background: rgba(11, 47, 87, 0.55);
+}
+
+.ox-claim-cc-stamp span {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+}
+
+.ox-claim-cc-stamp strong {
+  font-size: 1.15rem;
+  letter-spacing: 0.12em;
+}
+
+.ox-claim-cc-stage {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.ox-claim-cc-svg {
+  width: 100%;
+  max-width: 1080px;
+  height: auto;
+  max-height: 67vh;
+  display: block;
+  overflow: visible;
+}
+
+.ox-claim-cc-wheel {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: ox-claim-cc-spin 6s linear infinite;
+}
+
+.ox-claim-cc-steam {
+  transform-box: fill-box;
+  transform-origin: 10% 90%;
+  animation: ox-claim-cc-puff 3.8s ease-in-out infinite;
+}
+
+@keyframes ox-claim-cc-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes ox-claim-cc-puff {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.82;
+  }
+  50% {
+    transform: translate(6px, -6px) scale(1.05);
+    opacity: 0.96;
+  }
+}
+
+.ox-claim-cc-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  max-width: 56%;
+  padding-top: 8px;
+  border-top: 1px solid rgba(238, 246, 255, 0.36);
+}
+
+.ox-claim-cc-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  color: var(--ox-claim-cc-dim);
+}
+
+.ox-claim-cc-sig {
+  margin: 0;
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  color: var(--ox-claim-cc-ink);
+}
+
+@media (max-width: 720px) {
+  .th-ox-claim-cowcatcher {
+    padding: 10px 10px 128px;
+  }
+
+  .ox-claim-cc-sheet {
+    padding: 16px 14px 16px;
+    gap: 10px;
+  }
+
+  .ox-claim-cc-header {
+    flex-direction: column;
+  }
+
+  .ox-claim-cc-stamp {
+    align-self: flex-end;
+    transform: rotate(2deg);
+  }
+
+  .ox-claim-cc-svg {
+    max-height: 45vh;
+  }
+
+  .ox-claim-cc-footer {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ox-claim-cc-wheel,
+  .ox-claim-cc-steam {
+    animation: none;
+  }
+}
