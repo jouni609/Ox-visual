@@ -11,13 +11,13 @@
 }
 
 .sm-panel {
-  width: min(760px, 94vw);
-  max-height: 84vh;
+  width: min(820px, 94vw);
+  max-height: 88vh;
   overflow-y: auto;
   background: #141419;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 20px;
-  padding: 26px 26px 20px;
+  padding: 24px 26px 20px;
   color: #f4f2ee;
   font-family: 'Archivo', system-ui, sans-serif;
   box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.8);
@@ -27,7 +27,42 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 20px;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.sm-head-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sm-season-tabs {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  gap: 2px;
+}
+
+.sm-season-tabs button {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #9e988e;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.sm-season-tabs button:hover {
+  color: #f4f2ee;
+}
+
+.sm-season-tabs button.is-on {
+  background: #f4f2ee;
+  color: #141419;
 }
 
 .sm-head h2 {
@@ -164,9 +199,10 @@
 .sm-foot {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 12px;
   flex-wrap: wrap;
-  margin-top: 22px;
+  margin-top: 20px;
   padding-top: 14px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   font-size: 11px;

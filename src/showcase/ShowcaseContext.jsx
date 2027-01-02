@@ -1,7 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { SETS } from './sets/index.js'
+import { SEASON1_SETS } from './season1/index.js'
 
 const STORAGE_KEY = 'ox-showcase-v2'
+const ALL_SETS = [...SETS, ...SEASON1_SETS]
 
 const ShowcaseContext = createContext(null)
 
@@ -33,7 +35,9 @@ export function ShowcaseProvider({ children }) {
   const visibleSets = useMemo(() => SETS.filter((s) => !hidden.includes(s.id)), [hidden])
 
   const [setId, setSetIdState] = useState(() => {
-    if (saved.set && !saved.hidden?.includes(saved.set) && SETS.some((s) => s.id === saved.set)) return saved.set
+    if (saved.set && !saved.hidden?.includes(saved.set) && SETS.some((s) => s.id === saved.set)) {
+      return saved.set
+    }
     return defaultSetId
   })
 
@@ -41,10 +45,15 @@ export function ShowcaseProvider({ children }) {
     saved.last && typeof saved.last === 'object' ? saved.last : {},
   )
 
-  const activeSet = useMemo(
-    () => visibleSets.find((s) => s.id === setId) || visibleSets[0],
-    [visibleSets, setId],
+  const isSeason1 = useMemo(
+    () => SEASON1_SETS.some((s) => s.id === setId) && !SETS.some((s) => s.id === setId),
+    [setId],
   )
+
+  const activeSet = useMemo(() => {
+    if (isSeason1) return SEASON1_SETS.find((s) => s.id === setId) || visibleSets[0]
+    return visibleSets.find((s) => s.id === setId) || visibleSets[0]
+  }, [isSeason1, visibleSets, setId])
 
   const activeSetId = activeSet?.id
 
@@ -57,9 +66,10 @@ export function ShowcaseProvider({ children }) {
 
   useEffect(() => {
     try {
+      const persistedSet = SETS.some((s) => s.id === setId) ? setId : defaultSetId
       localStorage.setItem(
         STORAGE_KEY,
-        JSON.stringify({ set: setId, last: lastDesign, hidden, default: defaultSetId }),
+        JSON.stringify({ set: persistedSet, last: lastDesign, hidden, default: defaultSetId }),
       )
     } catch {
       /* storage unavailable */
@@ -68,8 +78,9 @@ export function ShowcaseProvider({ children }) {
 
   const setSet = useCallback(
     (nextId) => {
-      if (!visibleSets.some((s) => s.id === nextId)) return
-      setSetIdState(nextId)
+      if (visibleSets.some((s) => s.id === nextId) || SEASON1_SETS.some((s) => s.id === nextId)) {
+        setSetIdState(nextId)
+      }
     },
     [visibleSets],
   )
@@ -82,13 +93,15 @@ export function ShowcaseProvider({ children }) {
     [activeSet, activeSetId],
   )
 
+  const cyclePool = useMemo(() => (isSeason1 ? SEASON1_SETS : visibleSets), [isSeason1, visibleSets])
+
   const cycleSet = useCallback(
     (dir) => {
-      if (visibleSets.length < 2) return
-      const i = visibleSets.findIndex((s) => s.id === setId)
-      setSet(visibleSets[(i + dir + visibleSets.length) % visibleSets.length].id)
+      if (cyclePool.length < 2) return
+      const i = cyclePool.findIndex((s) => s.id === activeSetId)
+      setSet(cyclePool[(i + dir + cyclePool.length) % cyclePool.length].id)
     },
-    [visibleSets, setId, setSet],
+    [cyclePool, activeSetId, setSet],
   )
 
   const toggleSetVisible = useCallback(
@@ -112,12 +125,26 @@ export function ShowcaseProvider({ children }) {
     if (SETS.some((s) => s.id === targetId)) setDefaultSetId(targetId)
   }, [])
 
+  const jumpToDesign = useCallback((targetSetId, targetDesignId) => {
+    const targetSet = ALL_SETS.find((s) => s.id === targetSetId)
+    if (!targetSet) return
+    if (SETS.some((s) => s.id === targetSetId)) {
+      setHidden((prev) => (prev.includes(targetSetId) ? prev.filter((id) => id !== targetSetId) : prev))
+    }
+    setSetIdState(targetSetId)
+    if (targetDesignId && targetSet.designs.some((d) => d.id === targetDesignId)) {
+      setLastDesign((prev) => ({ ...prev, [targetSetId]: targetDesignId }))
+    }
+  }, [])
+
   const value = useMemo(
     () => ({
       sets: SETS,
-      visibleSets,
+      season1Sets: SEASON1_SETS,
+      visibleSets: cyclePool,
       activeSet,
       setId: activeSetId,
+      isSeason1,
       designId,
       setSet,
       setDesign,
@@ -126,11 +153,13 @@ export function ShowcaseProvider({ children }) {
       toggleSetVisible,
       defaultSetId,
       makeDefaultSet,
+      jumpToDesign,
     }),
     [
-      visibleSets,
+      cyclePool,
       activeSet,
       activeSetId,
+      isSeason1,
       designId,
       setSet,
       setDesign,
@@ -139,6 +168,7 @@ export function ShowcaseProvider({ children }) {
       toggleSetVisible,
       defaultSetId,
       makeDefaultSet,
+      jumpToDesign,
     ],
   )
 

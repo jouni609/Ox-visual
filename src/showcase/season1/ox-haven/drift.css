@@ -1,0 +1,145 @@
+.th-ox-haven-05 {
+  --oxh05-page: #e6e0c8;
+  --oxh05-sky: #cbe3dd;
+  --oxh05-sea: #4f7d6e;
+  --oxh05-bison: #9a8a6c;
+  --oxh05-bison-line: #5a4a3a;
+  --oxh05-ink: #3a3226;
+  --oxh05-selection: #a8b4a4;
+  --oxh05-selection-text: #101000;
+
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2.25rem);
+  font-family: 'Source Sans 3', sans-serif;
+  background: linear-gradient(180deg, var(--oxh05-sky), var(--oxh05-page) 55%, var(--oxh05-page));
+  color: var(--oxh05-ink);
+}
+
+.th-ox-haven-05::selection {
+  background: var(--oxh05-selection);
+  color: var(--oxh05-selection-text);
+}
+
+.th-ox-haven-05:focus-visible {
+  outline: 2px solid var(--oxh05-bison-line);
+  outline-offset: 4px;
+}
+
+.ox-haven-05-waves {
+  position: absolute;
+  top: 48%;
+  left: 0;
+  width: 100%;
+  height: 28%;
+}
+
+.ox-haven-05-wave {
+  fill: var(--oxh05-sea);
+  opacity: 0.62;
+}
+
+.ox-haven-05-bison {
+  display: block;
+  width: clamp(470px, 66vw, 800px);
+  height: auto;
+  z-index: 2;
+}
+
+.ox-haven-05-sil {
+  fill: var(--oxh05-bison);
+  stroke: var(--oxh05-bison-line);
+  stroke-width: 1.8;
+}
+
+.ox-haven-05-hump {
+  fill: none;
+  stroke: var(--oxh05-bison-line);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.ox-haven-05-leg,
+.ox-haven-05-backleg {
+  fill: var(--oxh05-bison);
+}
+
+.ox-haven-05-eye {
+  fill: var(--oxh05-bison-line);
+}
+
+.ox-haven-05-tail {
+  fill: none;
+  stroke: var(--oxh05-bison-line);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.ox-haven-05-birds {
+  position: absolute;
+  top: 10%;
+  left: 8%;
+  width: clamp(120px, 12vw, 170px);
+  height: auto;
+}
+
+.ox-haven-05-bird {
+  fill: var(--oxh05-bison-line);
+  opacity: 0.75;
+}
+
+.ox-haven-05-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.ox-haven-05-signature {
+  position: absolute;
+  left: 5%;
+  bottom: 1.25rem;
+  width: clamp(300px, 60vw, 620px);
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--oxh05-bison-line);
+  border-radius: 3px;
+}
+
+.ox-haven-05-signature-text {
+  display: block;
+  font-family: 'Bevan', sans-serif;
+  font-size: clamp(7px, 0.9vw, 10px);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--oxh05-bison-line);
+}
+
+.ox-haven-05-headline {
+  margin: 0;
+  font-family: 'Bevan', sans-serif;
+  font-size: clamp(3.2rem, 10vw, 6.4rem);
+  line-height: 0.9;
+}
+
+.ox-haven-05-subline {
+  margin: 0;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: clamp(0.85rem, 1.4vw, 1.05rem);
+  line-height: 1.5;
+  max-width: 48ch;
+  text-align: center;
+}
+
+@media (max-width: 375px) {
+  .ox-haven-05-headline {
+    font-size: clamp(2.2rem, 18vw, 3rem);
+  }
+  .ox-haven-05-bison {
+    width: 84vw;
+  }
+}

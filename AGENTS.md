@@ -52,7 +52,7 @@ Designs 01–04 each start from one finished sentence:
 - **Do not open:** other sets' folders or `docs/gallery/`. The manifest format is in `docs/run/3-page.md`.
 - **Code-drawn only:** inline SVG, Canvas 2D or WebGL. No image files, data-URI images, icon fonts, emoji, dingbats or network calls in designs. Google Fonts in `index.html` are allowed. Drafts, test screenshots and temporary files managed by the tools are outside this restriction.
 - **No interface:** no sliders, forms, inputs, toolbars, tabs or stat panels. At most one playful in-world interaction across the entire set, accessible by keyboard.
-- **Stack:** React 18, Vite, `framer-motion`, hand-written CSS, Google Fonts. No new packages. **No code comments** in any file you add.
+- **Stack:** React 19, Vite, `framer-motion`, hand-written CSS, Google Fonts (managed with Bun). No new packages. **No code comments** in any file you add.
 
 ## Tools
 
